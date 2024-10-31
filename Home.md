@@ -85,10 +85,12 @@ merged_data = pd.merge(orders, customer, on='customer_id', how='left')
 
 ## 5. Feature Selection
 
+```python
 # Feature selection for churn prediction (input features used to predict churn)
 features = ['open_count_last_30_days', 'login_count_last_30_days', 'checkout_count_last_30_days']
 X = customer[features]  # Features for model input
 y = customer['at_risk']  # Target variable (churn risk)
+```
 
 In this section, we define the features and the target variable:
 
@@ -98,6 +100,6 @@ In this section, we define the features and the target variable:
 
 ---
 
-# Conclusion:
-
+## Conclusion
 By completing **Step 1: Importing Libraries and Loading Datasets**, we have successfully set up the environment, cleaned the data, and prepared the features and target variable necessary for building and training our churn prediction model. Proceed to the next step, where we will explore data splitting, scaling, and model selection.
+---
