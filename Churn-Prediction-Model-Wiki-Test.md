@@ -615,3 +615,240 @@ These prioritized recommendations allow for targeted, actionable strategies tail
 
 ---
 
+## Step 6: Predicting Customer Lifetime Value (CLV)
+
+In this step, we implement a **RandomForestRegressor** model to predict Customer Lifetime Value (CLV) using a combination of recent customer activity data. CLV prediction helps in identifying high-value customers and understanding potential revenue from different customer segments. This model uses features based on customer engagement and activity frequency.
+
+### 1. Data Preprocessing
+
+To prepare the data for CLV prediction, we conduct feature engineering, handle outliers, and fill missing values.
+
+### Using Total Number of Purchases as a Proxy for CLV
+```python
+customer['total_checkout'] = (
+    customer['checkout_count_last_10_days'] +
+    customer['checkout_count_last_30_days'] +
+    customer['checkout_count_last_60_days']
+)
+```
+
+### Outlier Handling Using Isolation Forest
+We remove outliers in the `total_checkout` feature to prevent extreme values from skewing the model’s predictions.
+
+```python
+iso_forest = IsolationForest(contamination=0.01)  # Set contamination level based on data characteristics
+outliers = iso_forest.fit_predict(customer[['total_checkout']])
+customer_filtered = customer[outliers == 1]
+```
+
+### Feature Engineering
+1. **Engagement Rate**: Ratio of logins to opens, capturing customer engagement levels.
+2. **Average Checkout**: Average of checkout counts over the last 10, 30, and 60 days, providing a steady measure of recent purchasing behavior.
+
+```python
+customer_filtered['engagement_rate'] = (
+    customer_filtered['login_count_last_30_days'] / customer_filtered['open_count_last_30_days'].replace(0, np.nan)
+)
+customer_filtered['avg_checkout'] = customer_filtered['total_checkout'] / 3
+```
+
+### Handling Missing Values
+To handle customers with no opens, we replace missing values in `engagement_rate` with 0.
+
+```python
+customer_filtered['engagement_rate'].fillna(0, inplace=True)
+```
+
+### 2. Preparing Features and Target for the Model
+
+We select relevant features and define the target variable `total_checkout` as a proxy for CLV.
+
+```python
+X_clv = customer_filtered[['open_count_last_30_days', 'login_count_last_30_days', 'engagement_rate', 'avg_checkout']]
+y_clv = customer_filtered['total_checkout']
+```
+
+### 3. Train-Test Split
+
+We split the data into training and test sets, with 70% for training and 30% for testing.
+
+```python
+X_clv_train, X_clv_test, y_clv_train, y_clv_test = train_test_split(X_clv, y_clv, test_size=0.3, random_state=42)
+```
+
+### 4. Hyperparameter Tuning Using RandomizedSearchCV
+
+We perform hyperparameter tuning to optimize the **RandomForestRegressor** model. This includes tuning parameters such as the number of estimators, max depth, min samples split, and max features to improve model accuracy and generalizability.
+
+```python
+param_grid = {
+    'n_estimators': [100, 200, 300, 400, 500],
+    'max_depth': [None, 10, 20, 30, 40, 50],
+    'min_samples_split': [2, 5, 10],
+    'min_samples_leaf': [1, 2, 4],
+    'max_features': ['auto', 'sqrt', 'log2']
+}
+
+rf = RandomForestRegressor(random_state=42)
+random_search = RandomizedSearchCV(
+    estimator=rf, 
+    param_distributions=param_grid, 
+    n_iter=100, 
+    cv=5, 
+    verbose=0, 
+    random_state=42, 
+    n_jobs=-1
+)
+random_search.fit(X_clv_train, y_clv_train)
+
+# Get the best model from RandomizedSearchCV
+best_rf = random_search.best_estimator_
+```
+
+### 5. Train the Model Using the Best Hyperparameters
+
+With the optimized hyperparameters, we train the **RandomForestRegressor** on the training set.
+
+```python
+best_rf.fit(X_clv_train, y_clv_train)
+```
+
+### 6. Model Evaluation
+
+We evaluate the model on both the training and test sets, calculating metrics like R-squared, Mean Absolute Error (MAE), and Root Mean Squared Error (RMSE).
+
+### Cross-Validation for Model Performance
+
+```python
+cv_scores = cross_val_score(best_rf, X_clv_train, y_clv_train, cv=5, scoring='neg_mean_absolute_error')
+print(f"Cross-Validation MAE: {-cv_scores.mean():.2f}")
+``` 
+
+### Training Set Performance
+```python
+y_clv_train_pred = best_rf.predict(X_clv_train)
+
+r_squared_train = best_rf.score(X_clv_train, y_clv_train)
+mae_train = mean_absolute_error(y_clv_train, y_clv_train_pred)
+rmse_train = np.sqrt(mean_squared_error(y_clv_train, y_clv_train_pred))
+
+print("\nTraining Set:")
+print(f"R-squared: {r_squared_train:.2f}")
+print(f"Mean Absolute Error (MAE): {mae_train:.2f}")
+print(f"Root Mean Squared Error (RMSE): {rmse_train:.2f}")
+```
+
+### Test Set Performance
+```python
+y_clv_pred = best_rf.predict(X_clv_test)
+
+r_squared_test = best_rf.score(X_clv_test, y_clv_test)
+mae_test = mean_absolute_error(y_clv_test, y_clv_pred)
+rmse_test = np.sqrt(mean_squared_error(y_clv_test, y_clv_pred))
+
+print("\nTest Set:")
+print(f"R-squared: {r_squared_test:.2f}")
+print(f"Mean Absolute Error (MAE): {mae_test:.2f}")
+print(f"Root Mean Squared Error (RMSE): {rmse_test:.2f}")
+```
+<img width="316" alt="image" src="https://github.com/user-attachments/assets/72e93749-f3eb-4861-8c90-e8b47c230563">
+
+
+### 7. Visualization: Predicted vs Actual CLV
+
+To visualize model performance, we plot **Predicted CLV** vs. **Actual CLV**.
+
+```python
+plt.figure(figsize=(10, 6))
+plt.scatter(y_clv_test, y_clv_pred, alpha=0.5, label='Data points')  
+plt.plot([y_clv_test.min(), y_clv_test.max()],
+         [y_clv_test.min(), y_clv_test.max()], 'r--', label='Perfect Prediction')  
+plt.title('Predicted vs Actual CLV')
+plt.xlabel('Actual CLV')
+plt.ylabel('Predicted CLV')
+plt.grid(True)
+plt.legend()
+plt.show()
+```
+<img width="846" alt="image" src="https://github.com/user-attachments/assets/39d050bc-2d4f-483f-a0e4-3196676d93a9">
+
+### 8. Feature Importance Analysis
+
+We examine the importance of each feature in predicting CLV using feature importance scores from the model.
+
+```python
+importances = best_rf.feature_importances_
+feature_importances = pd.DataFrame({'feature': X_clv.columns, 'importance': importances}).sort_values('importance', ascending=False)
+
+plt.figure(figsize=(10, 6))
+sns.barplot(x='importance', y='feature', data=feature_importances)
+plt.title('Feature Importance')
+plt.show()
+```
+<img width="1007" alt="image" src="https://github.com/user-attachments/assets/2c1a9e60-b0de-4f28-9aa0-a2cb0aa6567a">
+
+### 9. High-Risk Customer Identification
+
+Define a threshold for high-risk customers based on the predicted CLV, focusing on those with lower lifetime value.
+
+```python
+average_predicted_clv = y_clv_pred.mean()
+high_risk_threshold = average_predicted_clv * 0.75
+
+X_clv_test_with_ids = pd.DataFrame(X_clv_test, columns=X_clv.columns)
+X_clv_test_with_ids['customer_id'] = customer_filtered.loc[X_clv_test.index, 'customer_id'].values
+X_clv_test_with_ids['predicted_clv'] = y_clv_pred
+
+X_clv_test_with_ids['high_risk'] = y_clv_pred < high_risk_threshold
+high_risk_customers = X_clv_test_with_ids[X_clv_test_with_ids['high_risk'] == True]
+
+print("\nNumber of High-Risk Customers:", high_risk_customers.shape[0])
+print(high_risk_customers[['customer_id', 'predicted_clv', 'high_risk']])
+```
+<img width="366" alt="image" src="https://github.com/user-attachments/assets/702579f0-aef2-4efe-a1a1-7e652ef36625">
+<img width="848" alt="image" src="https://github.com/user-attachments/assets/8a503ebe-5079-4f4a-b190-aeba55e994bc">
+
+### 10. SHAP Analysis for Model Interpretability
+
+To interpret feature influence on predictions, we use SHAP values, which provide insights into each feature’s contribution to CLV predictions.
+
+```python
+explainer = shap.TreeExplainer(best_rf)
+shap_values = explainer.shap_values(X_clv_test)
+
+shap.summary_plot(shap_values, X_clv_test)
+```
+<img width="771" alt="image" src="https://github.com/user-attachments/assets/e9151076-9d07-4cb0-8bc4-3bf4f7e5163f">
+
+### SHAP Analysis for Model Interpretability
+
+#### SHAP Values Explanation:
+
+- SHAP values are used to interpret the contribution of each feature to the model's predictions. Here’s a breakdown of the SHAP values for the top features:
+
+#### Feature 3 (avg_checkout):
+- SHAP values indicate that **avg_checkout** has the most significant impact on CLV predictions.
+- Low values of **avg_checkout** (shown in blue) are associated with lower predicted CLV, indicated by negative SHAP values on the left. This suggests that customers with fewer average checkouts are likely to have a lower lifetime value.
+- Conversely, higher values of **avg_checkout** (in red) are associated with higher CLV, pushing the SHAP values to the right. These customers tend to generate more purchases and thus contribute more to overall customer lifetime value.
+
+#### Feature 2 (login_count_last_30_days):
+- **login_count_last_30_days** also plays an important role in predicting CLV.
+- Customers with lower login counts (in blue) are linked to lower CLV, contributing to negative SHAP values on the left. This implies that customers who do not frequently log in are likely to generate less lifetime value.
+- Higher login counts (in red) are associated with positive SHAP values, indicating that more active customers (those who log in frequently) are likely to have a higher predicted CLV.
+
+#### Feature 1 (engagement_rate):
+- **engagement_rate** influences the model, though less significantly compared to **avg_checkout** and **login_count_last_30_days**.
+- Low values of **engagement_rate** (in blue) are linked to lower predicted CLV, suggesting that customers who engage less with the platform (low login-to-open ratio) tend to have lower lifetime value.
+- Higher **engagement_rate** (in red) positively affects CLV predictions, as more engaged customers (those who log in frequently compared to how often they open the platform) are more valuable to the business.
+
+#### Feature 0 (open_count_last_30_days):
+- **open_count_last_30_days** has the smallest impact on the model’s predictions.
+- SHAP values near zero for most instances suggest that this feature has a relatively weak influence on predicting CLV.
+- However, customers with very low **open_count_last_30_days** (in blue) still tend to have lower CLV, pushing SHAP values slightly negative. This indicates that a lack of activity in terms of opens can hint at a lower lifetime value in some cases.
+
+---
+
+### Conclusion:
+- The **RandomForestRegressor** model demonstrates strong predictive power for CLV with high R-squared and low error metrics on both training and test sets.
+- Features such as **avg_checkout** and **login_count_last_30_days** are the most significant in predicting CLV, while **open_count_last_30_days** has minimal influence.
+- High-risk customers, identified based on predicted CLV, represent an important segment for targeted retention strategies. SHAP analysis further clarifies the contributions of each feature to model predictions, offering actionable insights for enhancing customer engagement and maximizing lifetime value.
