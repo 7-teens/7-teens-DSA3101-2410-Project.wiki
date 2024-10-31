@@ -1,8 +1,9 @@
-# Step 1: Importing Libraries and Loading Datasets
+# Code Implementation Breakdown
+## Step 1: Importing Libraries and Loading Datasets
 
 This step covers the initial phase of setting up the environment, importing the necessary Python libraries, and loading the datasets that will be used throughout the project. The libraries used are essential for data manipulation, model training, evaluation, and interpretation.
 
-## 1. Importing Necessary Libraries
+### 1. Importing Necessary Libraries
 
 ```python
 # Importing necessary libraries
@@ -39,7 +40,7 @@ warnings.filterwarnings('ignore')
   
 - **Warnings Filter**: Suppresses irrelevant warnings to keep the output clean.
 
-## 2. Loading Datasets
+### 2. Loading Datasets
 
 ```python
 # Load the data
@@ -60,17 +61,17 @@ Each dataset is loaded using Pandas `read_csv()` function, which reads CSV files
 
 ---
 
-## Conclusion for Step 1:
+### Conclusion for Step 1:
 
 By completing **Step 1**, we have successfully imported all the necessary libraries and loaded the required datasets for our churn prediction model. These datasets will serve as the foundation for the subsequent data analysis and model building steps.
 
 ---
 
-# Step 2: Data Preprocessing
+## Step 2: Data Preprocessing
 
 After loading the datasets, the next step is to prepare the customer data for further analysis by performing essential preprocessing tasks.
 
-## 1. Data Cleaning and Preprocessing
+### 1. Data Cleaning and Preprocessing
 
 ```python
 # Convert 'last_login_day' and 'last_checkout_day' to numeric
@@ -85,7 +86,7 @@ customer['at_risk'] = (customer['last_login_day'] > 60) | (customer['last_checko
   
 - **At-Risk Label**: Customers who have been inactive for more than 60 days (no login or checkout activity) are flagged as "at-risk." This column will serve as the target variable (label) for our classification model.
 
-## 2. Merging Datasets
+### 2. Merging Datasets
 
 ```python
 # Merge customer data with order data to add order history information
@@ -94,7 +95,7 @@ merged_data = pd.merge(orders, customer, on='customer_id', how='left')
 
 - The **Customer Dataset** is merged with the **Orders Dataset** based on the `customer_id` key. This allows us to combine customer engagement information (logins, checkouts) with order history. The merged dataset will later be used to extract features for training the churn prediction model.
 
-## 3. Feature Selection
+### 3. Feature Selection
 
 ```python
 # Feature selection for churn prediction (input features used to predict churn)
@@ -111,6 +112,6 @@ In this section, we define the features and the target variable:
 
 ---
 
-## Conclusion for Step 2:
+### Conclusion for Step 2:
 
 In **Step 2**, we successfully preprocessed the customer data by cleaning, merging, and selecting the relevant features for the churn prediction model. These steps ensure that the dataset is in the correct format for model training and that we have identified meaningful features and target labels to accurately predict customer churn.
