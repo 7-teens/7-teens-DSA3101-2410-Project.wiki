@@ -852,3 +852,5 @@ shap.summary_plot(shap_values, X_clv_test)
 - The **RandomForestRegressor** model demonstrates strong predictive power for CLV with high R-squared and low error metrics on both training and test sets.
 - Features such as **avg_checkout** and **login_count_last_30_days** are the most significant in predicting CLV, while **open_count_last_30_days** has minimal influence.
 - High-risk customers, identified based on predicted CLV, represent an important segment for targeted retention strategies. SHAP analysis further clarifies the contributions of each feature to model predictions, offering actionable insights for enhancing customer engagement and maximizing lifetime value.
+
+---
