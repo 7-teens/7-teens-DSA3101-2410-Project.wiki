@@ -403,3 +403,215 @@ In this project, several machine learning models were tested, including **Logist
 - XGBoost provides not only excellent accuracy and recall but also actionable insights into which features drive customer churn. This makes it an ideal choice for businesses looking to proactively reduce churn and maximize customer lifetime value.
 
 ---
+
+## Step 5: Customer Segmentation (Clustering)
+
+In this step, we apply **KMeans clustering** to group customers based on their engagement behaviors over the last 30 days. Clustering enables us to identify distinct customer segments that differ in terms of activity levels, allowing for targeted retention and marketing strategies. The features used for clustering include:
+
+- **open_count_last_30_days**: Number of times a customer opened the app in the last 30 days.
+- **login_count_last_30_days**: Number of times a customer logged into the app in the last 30 days.
+- **checkout_count_last_30_days**: Number of checkouts performed by the customer in the last 30 days.
+
+### 1. Define Features and Normalize Data
+
+We start by defining the features used for clustering. To ensure the data is on a similar scale, we standardize it using `StandardScaler`. Standardization is crucial for clustering algorithms like KMeans, as it prevents features with larger ranges from disproportionately influencing the cluster formation.
+
+```python
+    # Ensure the necessary features are defined
+    features = ['open_count_last_30_days', 'login_count_last_30_days', 'checkout_count_last_30_days']
+
+    # Normalize data for clustering
+    scaler_clustering = StandardScaler()
+    customer_scaled = scaler_clustering.fit_transform(customer[features])
+
+```
+
+### 2. Apply KMeans Clustering
+
+```python
+With the standardized data, we apply KMeans clustering. Here, we specify `n_clusters=3` to create three distinct segments of customers based on their engagement levels. The `random_state` is set for reproducibility.
+
+    # KMeans clustering to group customers based on engagement
+    n_clusters = 3 
+    kmeans = KMeans(n_clusters=n_clusters, random_state=42)
+    customer['cluster'] = kmeans.fit_predict(customer_scaled)
+```
+
+### 3. Visualize Customer Clusters and At-Risk Customers
+
+```python
+To gain insights into the clustering results, we visualize the customer segments along with their at-risk status. This allows us to identify which clusters may have a higher proportion of at-risk customers, providing a clear view of engagement patterns.
+
+    # Ensure 'at_risk' is a boolean column
+    customer['at_risk'] = customer['at_risk'].astype(bool)
+
+    # Visualize customer clusters and at-risk customers
+    plt.figure(figsize=(10, 6))
+    sns.scatterplot(data=customer, 
+                    x='open_count_last_30_days', 
+                    y='checkout_count_last_30_days', 
+                    hue='cluster', 
+                    palette='Set1', 
+                    style='at_risk',  
+                    markers={True: 'X', False: 'o'},  
+                    alpha=0.6)
+
+    # Adding labels and title for better readability
+    plt.title('Customer Segmentation with Churn Risk')
+    plt.xlabel('Open Count in Last 30 Days')
+    plt.ylabel('Checkout Count in Last 30 Days')
+    plt.legend(title='Cluster & Churn Risk', loc='upper right')
+    plt.grid(True)
+    plt.show()
+```
+
+### 4. Analyze Cluster Characteristics
+
+By analyzing the characteristics of each cluster, we can understand the behaviors of different customer segments. This analysis provides valuable insights that can inform targeted marketing and retention strategies.
+
+```python
+    # Analyze cluster characteristics
+    for cluster in range(n_clusters):
+        print(f"\nCluster {cluster} Characteristics:")
+        print(customer[customer['cluster'] == cluster][features].describe())
+```
+
+---
+<img width="903" alt="image" src="https://github.com/user-attachments/assets/f78cb98c-252c-457a-aa90-c9c144f1dcb7">
+<img width="487" alt="image" src="https://github.com/user-attachments/assets/3934c81d-c97a-4066-bcb9-0caf4e3b2e80">
+<img width="493" alt="image" src="https://github.com/user-attachments/assets/af912acb-198a-4c73-aec1-f9f5e764a49e">
+<img width="484" alt="image" src="https://github.com/user-attachments/assets/ecb8e6c8-a5bb-4aea-abc7-dadf56912f20">
+
+### Explanation of Customer Segmentation Analysis
+
+The customer segmentation resulted in three distinct clusters, differentiated based on customer activity over the last 30 days. Below is a detailed breakdown of each cluster and the insights derived from their behavioral patterns:
+
+#### Cluster 0: Moderately Engaged Customers
+- **Open Count**: Average of 7.86 opens in the last 30 days.
+- **Login Count**: Median of 5.5 logins, with a range extending up to 78.
+- **Checkout Count**: Relatively low, with a mean of 1.67 checkouts.
+
+**Insight**:  
+Customers in this cluster exhibit moderate engagement, with frequent logins but relatively few checkouts. These customers may benefit from personalized recommendations or targeted promotions to increase their conversion rates.
+
+#### Cluster 1: Low-Engagement / At-Risk Customers
+- **Open Count**: Very low, with a median of 0 opens in the last 30 days.
+- **Login Count**: Median of 2 logins, but a significant portion have logged in less or not at all.
+- **Checkout Count**: Low, with a median of 0 and a maximum of 31 checkouts.
+
+**Insight**:  
+This segment represents customers who are at risk of churning due to very low engagement. They have minimal interaction with the platform. Reactivation campaigns (e.g., special offers, reminders, or incentives) are needed to re-engage these users before they churn entirely.
+
+#### Cluster 2: Highly Engaged / High-Value Customers
+- **Open Count**: Average of 2.24 opens, with some customers reaching as high as 13.
+- **Login Count**: High engagement with a median of 70 logins, and some customers logging in as much as 522 times.
+- **Checkout Count**: Strong purchasing behavior, with a median of 15.5 checkouts and up to 286 checkouts in the last 30 days.
+
+**Insight**:  
+These are the most valuable customers. Their high activity suggests loyalty and regular engagement with the platform. Retention strategies like loyalty programs, exclusive offers, or premium customer service can help maintain and enhance their engagement.
+
+---
+
+### Key Takeaways
+- **Clear Segmentation**: The segmentation successfully identifies three distinct groups with varying behaviors, allowing for tailored engagement strategies.
+- **Cluster 1 (At-Risk)**: Customers in this group are at risk of churn. Efforts should be focused on re-engaging them through targeted marketing and personalized offers.
+- **Cluster 2 (High-Value)**: This cluster comprises loyal and active customers. Retention efforts (e.g., loyalty rewards) should prioritize keeping this group engaged and satisfied.
+
+---
+
+## Recommendations for Future Action
+
+#### 1. **Cluster 0: Moderately Engaged Customers**
+   - **Objective**: Increase conversion and purchasing frequency by moving these customers from engagement to transaction.
+
+   **Priority Actions**:
+   
+   - **Personalized Product Recommendations**:
+     - Use browsing and engagement history to suggest products that are highly relevant to individual preferences. Display recommendations on the home page, in email newsletters, or via app notifications.
+     - Highlight products that align with their recent interactions but add an element of discovery, such as trending items or new arrivals in their preferred categories.
+   
+   - **Upsell & Cross-Sell Strategies**:
+     - Implement cross-selling recommendations at checkout to introduce additional relevant items based on their cart contents. For example, offer accessory products or related items they might find useful.
+     - Use upsell techniques by suggesting premium or higher-value versions of products they have previously purchased or shown interest in.
+   
+   - **Loyalty Program Enrollment**:
+     - Encourage enrollment in a loyalty program by highlighting potential benefits such as rewards points, exclusive discounts, or early access to new products.
+     - Emphasize how frequent purchases or engagement can lead to additional rewards, which may motivate them to engage more deeply with the platform.
+
+   - **Dynamic Content and Interactive Features**:
+     - Increase engagement by offering dynamic content (e.g., product videos, customer reviews) that enhances the browsing experience. Interactive content like quizzes or product match finders can make the experience more engaging.
+     - Promote user-generated content by encouraging reviews or ratings for previously purchased items, fostering a sense of community and enhancing the likelihood of repeat purchases.
+
+---
+#### 2. **Cluster 1: Low-Engagement / At-Risk Customers**
+   - **Objective**: Prevent churn by re-engaging these customers with targeted incentives and outreach.
+   
+   **Priority Actions**:
+   
+   - **Reactivation Campaigns with Time-Sensitive Offers**:
+     - Deploy reactivation campaigns with exclusive, time-limited offers such as discounts, free trials, or special promotions. These can create urgency and encourage immediate engagement.
+     - Experiment with A/B testing to identify which incentives (e.g., discount percentage, personalized offers) generate the highest re-engagement rates.
+   
+   - **Personalized Reminders & Notifications**:
+     - Set up automated reminders tailored to these customers, such as "We miss you!" emails, app notifications about new or popular products, or low-stock alerts on items they previously viewed.
+     - Highlight features or services they haven’t utilized to create new interest and engagement.
+   
+   - **Customer Feedback Collection**:
+     - Send brief surveys to understand why these customers are disengaged. Collecting insights on their pain points or preferences can guide tailored interventions.
+     - Consider offering a small incentive for completing the survey (e.g., a discount coupon), which can serve the dual purpose of gathering feedback and driving immediate engagement.
+
+   - **Enhanced Onboarding or Re-Onboarding Experience**:
+     - For returning customers who re-engage, implement a “welcome back” experience. This could include an onboarding sequence that introduces them to new features or highlights what’s changed.
+     - Include tutorials or guided tours for customers who show minimal engagement, ensuring they understand how to maximize value from the platform.
+
+---
+
+#### 3. **Cluster 2: Highly Engaged / High-Value Customers**
+   - **Objective**: Retain and reward loyalty by deepening engagement and creating exclusive experiences.
+
+   **Priority Actions**:
+   
+   - **Exclusive Loyalty Rewards & VIP Program**:
+     - Establish a VIP program for high-value customers, offering exclusive perks such as free shipping, priority customer service, or early access to sales.
+     - Provide tailored offers or access to exclusive items as a reward for loyalty, reinforcing their connection to the brand.
+   
+   - **Personalized Engagement Based on Purchase History**:
+     - Utilize advanced recommendation algorithms to offer highly personalized product suggestions that align with their tastes and purchasing behavior.
+     - Celebrate milestones (e.g., anniversaries of first purchase, spending thresholds) with unique gifts or discounts, making them feel valued and appreciated.
+   
+   - **Content-Driven Retention (E.g., Tutorials, Insider Tips)**:
+     - For products that require some expertise, offer tutorials, insider tips, or “how-to” guides. For example, if they frequently purchase high-tech gadgets, offer advanced usage tips to increase product satisfaction.
+     - Create a content hub or monthly newsletter focused on their product preferences to enhance brand attachment through valuable content.
+   
+   - **Gather Insights to Enhance Experience**:
+     - Conduct in-depth customer interviews or focus groups with a subset of high-value customers to understand what they love most about the brand and identify areas for improvement.
+     - Use insights gathered to refine strategies and offerings, ensuring they continue to meet or exceed expectations.
+
+---
+
+### General Recommendations Across All Clusters
+
+1. **Behavioral Segmentation-Driven Marketing**:
+   - Use the segmentation model as a foundation for dynamic marketing. Tailor email, push notifications, and in-app messaging based on each customer’s engagement cluster, ensuring they receive content and offers that align with their activity level.
+
+2. **Regularly Update Segmentation Model**:
+   - Customer behaviors and preferences evolve, so it's essential to update the segmentation periodically to capture changing patterns. Regular updates to the model ensure marketing strategies remain relevant and effective.
+
+3. **Real-Time Monitoring and Alerts**:
+   - Implement real-time monitoring to detect significant behavioral shifts, such as a high-value customer becoming less active. Set up alerts that trigger targeted campaigns when specific changes are detected, allowing proactive engagement.
+
+4. **Continuous A/B Testing of Engagement Strategies**:
+   - Regularly test different messaging strategies, discount types, and campaign structures to optimize engagement for each segment. Monitor the impact on key metrics like conversion rates, average order value, and churn reduction.
+
+---
+
+### Summary
+
+These prioritized recommendations allow for targeted, actionable strategies tailored to each customer segment. By implementing these actions, you can enhance engagement, improve retention, and maximize customer lifetime value across different segments:
+
+- **Cluster 0**: Encourage moderate users to increase engagement and purchasing frequency through recommendations, loyalty programs, and interactive features.
+- **Cluster 1**: Reactivate at-risk customers with immediate incentives and reminders.
+- **Cluster 2**: Reward high-value customers with exclusive offers, VIP treatment, and tailored content to reinforce loyalty and satisfaction.
+
+---
+
