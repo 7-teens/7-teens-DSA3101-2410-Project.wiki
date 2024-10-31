@@ -6,19 +6,19 @@ This step covers the initial phase of setting up the environment, importing the 
 
 ```python
 # Importing necessary libraries
-import numpy as np
-import pandas as pd
-import matplotlib.pyplot as plt
-import seaborn as sns
-from sklearn.ensemble import RandomForestRegressor
-from sklearn.model_selection import train_test_split, RandomizedSearchCV, cross_val_score
-from sklearn.metrics import mean_absolute_error, accuracy_score, roc_auc_score, precision_score, recall_score, f1_score
-from sklearn.preprocessing import StandardScaler
-from imblearn.over_sampling import SMOTE
-import shap
-from xgboost import XGBClassifier
-import warnings
-warnings.filterwarnings('ignore')
+import numpy as np  
+import pandas as pd  
+import matplotlib.pyplot as plt  
+import seaborn as sns  
+from sklearn.ensemble import RandomForestRegressor  
+from sklearn.model_selection import train_test_split, RandomizedSearchCV, cross_val_score  
+from sklearn.metrics import mean_absolute_error, accuracy_score, roc_auc_score, precision_score, recall_score, f1_score  
+from sklearn.preprocessing import StandardScaler  
+from imblearn.over_sampling import SMOTE  
+import shap  
+from xgboost import XGBClassifier  
+import warnings  
+warnings.filterwarnings('ignore')  
 ```
 
 - **Numpy and Pandas**: These are standard libraries for data manipulation. **Numpy** is used for numerical computations, while **Pandas** is used for data manipulation and analysis in tabular formats (dataframes).
@@ -43,9 +43,9 @@ warnings.filterwarnings('ignore')
 
 ```python
 # Load the data
-orders = pd.read_csv("../Cleaned_Datasets/orders_generated.csv", index_col=0)  # order data
-customer = pd.read_csv("../Cleaned_Datasets/customer_SG_only.csv", index_col=0)  # customer data
-products = pd.read_csv("../Cleaned_Datasets/products_cleaned.csv", index_col=0)  # product data
+orders = pd.read_csv("../Cleaned_Datasets/orders_generated.csv", index_col=0)  # order data  
+customer = pd.read_csv("../Cleaned_Datasets/customer_SG_only.csv", index_col=0)  # customer data  
+products = pd.read_csv("../Cleaned_Datasets/products_cleaned.csv", index_col=0)  # product data  
 ```
 
 In this project, we use three datasets:
@@ -58,38 +58,49 @@ In this project, we use three datasets:
 
 Each dataset is loaded using Pandas `read_csv()` function, which reads CSV files into DataFrames. The `index_col=0` argument ensures that the first column is used as the index.
 
-## 3. Data Cleaning and Preprocessing
+---
+
+## Conclusion for Step 1:
+
+By completing **Step 1**, we have successfully imported all the necessary libraries and loaded the required datasets for our churn prediction model. These datasets will serve as the foundation for the subsequent data analysis and model building steps.
+
+---
+
+# Step 2: Data Preprocessing
+
+After loading the datasets, the next step is to prepare the customer data for further analysis by performing essential preprocessing tasks.
+
+## 1. Data Cleaning and Preprocessing
 
 ```python
 # Convert 'last_login_day' and 'last_checkout_day' to numeric
-customer['last_login_day'] = pd.to_numeric(customer['last_login_day'], errors='coerce')
-customer['last_checkout_day'] = pd.to_numeric(customer['last_checkout_day'], errors='coerce')
+customer['last_login_day'] = pd.to_numeric(customer['last_login_day'], errors='coerce')  
+customer['last_checkout_day'] = pd.to_numeric(customer['last_checkout_day'], errors='coerce')  
 
 # Marking at-risk customers based on inactivity (>60 days)
-customer['at_risk'] = (customer['last_login_day'] > 60) | (customer['last_checkout_day'] > 60)
+customer['at_risk'] = (customer['last_login_day'] > 60) | (customer['last_checkout_day'] > 60)  
 ```
-Before starting model training, we clean and preprocess the data:
 
 - **Converting Columns to Numeric**: The columns `last_login_day` and `last_checkout_day` are converted to numeric types using `pd.to_numeric()` to ensure that the data is in the correct format for analysis.
   
 - **At-Risk Label**: Customers who have been inactive for more than 60 days (no login or checkout activity) are flagged as "at-risk." This column will serve as the target variable (label) for our classification model.
 
-## 4. Merging Datasets
+## 2. Merging Datasets
 
 ```python
 # Merge customer data with order data to add order history information
-merged_data = pd.merge(orders, customer, on='customer_id', how='left')
+merged_data = pd.merge(orders, customer, on='customer_id', how='left')  
 ```
 
 - The **Customer Dataset** is merged with the **Orders Dataset** based on the `customer_id` key. This allows us to combine customer engagement information (logins, checkouts) with order history. The merged dataset will later be used to extract features for training the churn prediction model.
 
-## 5. Feature Selection
+## 3. Feature Selection
 
 ```python
 # Feature selection for churn prediction (input features used to predict churn)
-features = ['open_count_last_30_days', 'login_count_last_30_days', 'checkout_count_last_30_days']
-X = customer[features]  # Features for model input
-y = customer['at_risk']  # Target variable (churn risk)
+features = ['open_count_last_30_days', 'login_count_last_30_days', 'checkout_count_last_30_days']  
+X = customer[features]  # Features for model input  
+y = customer['at_risk']  # Target variable (churn risk)  
 ```
 
 In this section, we define the features and the target variable:
@@ -100,6 +111,6 @@ In this section, we define the features and the target variable:
 
 ---
 
-## Conclusion:
+## Conclusion for Step 2:
 
-By completing **Step 1: Importing Libraries and Loading Datasets**, we have successfully set up the environment, cleaned the data, and prepared the features and target variable necessary for building and training our churn prediction model. Proceed to the next step, where we will explore data splitting, scaling, and model selection.
+In **Step 2**, we successfully preprocessed the customer data by cleaning, merging, and selecting the relevant features for the churn prediction model. These steps ensure that the dataset is in the correct format for model training and that we have identified meaningful features and target labels to accurately predict customer churn.
