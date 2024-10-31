@@ -1,5 +1,3 @@
-# Enhancing Customer Retention and Lifetime Value through Churn Prediction and Retention Strategy Analysis
-
 1. [What Is the Project Overview?](#what-is-the-project-overview)
 - This section provides a high-level summary of the project's objectives, scope, and intended impact on customer retention and lifetime value.
 
