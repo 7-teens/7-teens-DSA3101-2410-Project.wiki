@@ -1,5 +1,5 @@
 1. [What Is the Project Overview?](#what-is-the-project-overview)
-- This section provides a high-level summary of the project's objectives, scope, and intended impact on customer retention and lifetime value.
+- This section provides a summary of the project's purpose, key phases, and overall approach to improving customer retention and lifetime value through data science and machine learning.
 
 2. [What Are the Project Objectives?](#what-are-the-project-objectives)
 - Project objectives are broken down into both business and machine learning goals to align with the needs of e-commerce retention strategies.
