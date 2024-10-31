@@ -1,4 +1,7 @@
 # Code Implementation Breakdown
+
+For further code implementation, please refer to the [Churn Prediction Model Notebook](https://github.com/7-teens/7-teens-DSA3101-2410-Project/blob/main/Churn%20Prediction%20Model/churnmodel.ipynb) in the GitHub repository.
+
 ## Step 1: Importing Libraries and Loading Datasets
 
 This step covers the initial phase of setting up the environment, importing the necessary Python libraries, and loading the datasets that will be used throughout the project. The libraries used are essential for data manipulation, model training, evaluation, and interpretation.
