@@ -294,11 +294,11 @@ print(f"\nPredicted churn rate: {predicted_churn_rate:.2f}%")
 
 ### Current Churn Rate in Dataset:
 - **Churn Rate**: 51.15%
-  - Reflects the percentage of customers in the dataset flagged as 'at risk' due to inactivity.
+  - The current churn rate reflects the percentage of customers in the dataset who are classified as 'at risk' based on more than 60 days of inactivity.
 
 ### Predicted Churn Rate:
 - **Predicted Churn Rate**: 66.57%
-  - Represents the proportion of customers the model predicts as at risk.
+  - The predicted churn rate is calculated from the model's predictions, representing the percentage of customers the model identifies as being at risk of churn based on recent activity patterns.
 
 ---
 
