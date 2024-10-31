@@ -100,6 +100,6 @@ In this section, we define the features and the target variable:
 
 ---
 
-## Conclusion
+## Conclusion:
+
 By completing **Step 1: Importing Libraries and Loading Datasets**, we have successfully set up the environment, cleaned the data, and prepared the features and target variable necessary for building and training our churn prediction model. Proceed to the next step, where we will explore data splitting, scaling, and model selection.
----
