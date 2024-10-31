@@ -1,5 +1,11 @@
-# Enhancing Customer Retention and Lifetime Value through Churn Prediction and Retention Strategy Analysis
+1. [What Is the Project Overview?](#what-is-the-project-overview)
+2. [What Are the Project Objectives?](#what-are-the-project-objectives)
+3. [How Was the Code Implemented?](#how-was-the-code-implemented)
+4. [How Can We Improve Customer Retention and Lifetime Value?](#how-can-we-improve-customer-retention-and-lifetime-value)
+5. [How Do We Meet the Business and ML Objectives?](#how-do-we-meet-the-business-and-ml-objectives)
+6. [What Are the Recommendations for Further Action?](#what-are-the-recommendations-for-further-action)
 
+<a name="what-is-the-project-overview"></a>
 # Project Overview
 
 In today's competitive e-commerce landscape, customer retention has become as critical as customer acquisition. As companies invest heavily in acquiring new users, retaining these customers has proven to be a more cost-effective way of sustaining profitability and driving long-term growth. This project focuses on the strategic use of data science and machine learning to improve customer retention, predict customer lifetime value (CLV), and guide business interventions that enhance user loyalty.
@@ -11,7 +17,7 @@ The project is structured around key phases:
 4. **Retention Strategy Evaluation**: Evaluating current retention strategies based on engagement metrics and making data-driven recommendations to further reduce churn.
 
 ---
-
+<a name="what-are-the-project-objectives"></a>
 # Defining Project Objectives
 
 ### 1. Business Objective: Reduce customer churn rate by 15% within the next 6 months.
@@ -70,6 +76,7 @@ In the **e-commerce industry**, companies face continuous pressure to retain cus
 
 ---
 
+<a name="how-was-the-code-implemented"></a>
 # Code Implementation Breakdown
 
 For further code implementation, please refer to the [Churn Prediction Model Notebook](https://github.com/7-teens/7-teens-DSA3101-2410-Project/blob/main/Churn%20Prediction%20Model/churnmodel.ipynb) in the GitHub repository.
@@ -1269,7 +1276,7 @@ plt.show()
 By following these recommendations, the business can improve the engagement and retention of high-value at-risk customers, ensuring that they continue to contribute to revenue while building a stronger, long-term relationship with this valuable segment.
 
 ---
-
+<a name="how-can-we-improve-customer-retention-and-lifetime-value"></a>
 # Addressing the Question: How Can We Improve Customer Retention and Lifetime Value?
 
 The model focuses on two primary aspects to address customer retention and lifetime value (CLV):
@@ -1300,8 +1307,6 @@ The model focuses on two primary aspects to address customer retention and lifet
 ---
 
 ### How Does the Model Help Improve Retention and Customer Lifetime Value (CLV)?
-
-
 
 #### 1. Personalized Retention Strategies
 - The model segments customers based on their engagement behavior and lifetime value, enabling businesses to tailor retention efforts:
@@ -1339,7 +1344,7 @@ The model focuses on two primary aspects to address customer retention and lifet
 The model equips the business with a **data-driven approach** to improving customer retention and lifetime value. It identifies key engagement patterns, predicts at-risk customers, and highlights high-value customers who need prioritized retention efforts. By acting on these insights, the business can reduce churn, maximize revenue, and foster long-term customer loyalty.
 
 ---
-
+<a name="how-do-we-meet-the-business-and-ml-objectives"></a>
 # Meeting the Business and ML Objectives
 
 ## Business Objective: Reduce customer churn rate by 15% within the next 6 months.
@@ -1420,7 +1425,9 @@ This model not only meets but **exceeds the industry standards** for customer ch
 By continuously monitoring customer engagement trends and offering **real-time insights** into customer behavior, the business is well-positioned to meet and **surpass** the **15% churn reduction target within 6 months**. Through personalized retention strategies and optimized resource allocation, the model provides the tools needed to ensure **sustained long-term profitability and growth**.
 
 ---
+# Enhancing Customer Retention and Lifetime Value through Churn Prediction and Retention Strategy Analysis
 
+<a name="what-are-the-recommendations-for-further-action"></a>
 # Recommendations for Further Action
 
 ## Business Strategy Recommendations
