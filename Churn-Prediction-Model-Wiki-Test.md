@@ -276,6 +276,7 @@ print(f"\nPredicted churn rate: {predicted_churn_rate:.2f}%")
 ---
 
 ## Model Performance Summary
+<img width="461" alt="image" src="https://github.com/user-attachments/assets/c583e33b-710c-46da-9372-3f1dc759862b">
 
 ### XGBoost Model Performance on Training Data:
 - **Accuracy**: 0.82
@@ -323,6 +324,7 @@ importance_df = importance_df.sort_values('importance', ascending=False)
 
 #### Top Factors Contributing to Churn:
 <img width="872" alt="image" src="https://github.com/user-attachments/assets/6c40fbc9-c708-495a-9d91-7c0e7cbc6240">
+<img width="356" alt="image" src="https://github.com/user-attachments/assets/c14cdd69-9dd7-4441-bf62-b1f8dc76505c">
 
 The top three features are as follows:
 
