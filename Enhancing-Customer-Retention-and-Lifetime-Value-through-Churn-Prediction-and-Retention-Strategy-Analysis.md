@@ -1522,3 +1522,19 @@ By continuously monitoring customer engagement trends and offering **real-time i
 By implementing these business and machine learning recommendations, the company can further optimize its retention strategies, improve customer lifetime value, and sustain long-term growth. The business can quickly act on the model’s insights through personalized retention campaigns and continuous monitoring, while the machine learning team can refine the model using advanced techniques like ensemble learning, Bayesian Optimization, and time-series analysis to ensure it stays ahead of industry standards. These recommendations are backed by strong evidence and rationale, making them high-impact interventions for future success.
 
 ---
+
+# Appendices
+
+## Appendix A: Data Dictionary
+**customer_SG_only.csv**
+
+<img width="700" alt="image" src="https://github.com/user-attachments/assets/7a49b408-ca3a-4ca9-bdda-5e6cc26544ab">
+
+**orders_generated.csv**
+
+<img width="700" alt="image" src="https://github.com/user-attachments/assets/93eebedf-be6a-4c04-892f-5a872251da45">
+
+**products_cleaned.csv**
+
+<img width="700" alt="image" src="https://github.com/user-attachments/assets/662979f7-26e3-46b3-8ab6-266f237e57d7">
+
