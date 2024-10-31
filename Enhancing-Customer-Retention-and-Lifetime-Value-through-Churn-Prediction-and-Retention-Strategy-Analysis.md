@@ -1643,15 +1643,61 @@ Adapting to new insights and learning from trial-and-error were central to the t
 ## Appendix A: Data Dictionary
 **customer_SG_only.csv**
 
-<img width="700" alt="image" src="https://github.com/user-attachments/assets/7a49b408-ca3a-4ca9-bdda-5e6cc26544ab">
+| Column Name                  | Description                                                                                       | Type       | Range/Values                                 |
+|------------------------------|---------------------------------------------------------------------------------------------------|------------|----------------------------------------------|
+| **customer_id**              | Unique identifier for each customer                                                              | String     | Alphanumeric                                |
+| **subject_line_length**      | Length of email subject lines sent to the customer                                               | Integer    | 0 - 100                                     |
+| **last_open_day**            | Days since last email open                                                                       | Integer    | 0 - 365                                     |
+| **last_login_day**           | Days since last login                                                                           | Integer    | 0 - 365                                     |
+| **last_checkout_day**        | Days since last checkout                                                                        | Integer    | 0 - 365                                     |
+| **open_count_last_10_days**  | Number of opens in the last 10 days                                                              | Integer    | 0 - 50                                      |
+| **open_count_last_30_days**  | Number of opens in the last 30 days                                                              | Integer    | 0 - 150                                     |
+| **open_count_last_60_days**  | Number of opens in the last 60 days                                                              | Integer    | 0 - 300                                     |
+| **login_count_last_10_days** | Number of logins in the last 10 days                                                             | Integer    | 0 - 50                                      |
+| **login_count_last_30_days** | Number of logins in the last 30 days                                                             | Integer    | 0 - 150                                     |
+| **login_count_last_60_days** | Number of logins in the last 60 days                                                             | Integer    | 0 - 300                                     |
+| **checkout_count_last_10_days** | Number of checkouts in the last 10 days                                                     | Integer    | 0 - 50                                      |
+| **checkout_count_last_30_days** | Number of checkouts in the last 30 days                                                     | Integer    | 0 - 150                                     |
+| **checkout_count_last_60_days** | Number of checkouts in the last 60 days                                                     | Integer    | 0 - 300                                     |
+| **open_flag**                | Indicator if the customer has opened any emails recently                                         | Boolean    | 0 (No), 1 (Yes)                             |
+| **row_id**                   | Unique row identifier                                                                           | Integer    | Unique for each record                      |
+| **attr_1, attr_2, attr_3**   | Custom attributes for segmentation                                                               | String     | Variable (e.g., loyalty tier)               |
+| **age**                      | Customer age                                                                                    | Integer    | 18 - 99                                     |
+| **domain**                   | Email domain of the customer                                                                     | String     | Various email providers                     |
+| **checkout_count_last_1_year** | Number of checkouts in the last 1 year                                                       | Integer    | 0 - 500                                     |
+
 
 **orders_generated.csv**
+| Column Name        | Description                                 | Type       | Range/Values              |
+|--------------------|---------------------------------------------|------------|---------------------------|
+| **order_id**       | Unique identifier for each order            | String     | Alphanumeric              |
+| **order_time**     | Date and time of the order                  | DateTime   | YYYY-MM-DD HH:MM          |
+| **product_id**     | Unique identifier for each product          | String     | Alphanumeric              |
+| **customer_id**    | Unique identifier for each customer         | String     | Alphanumeric              |
 
-<img width="700" alt="image" src="https://github.com/user-attachments/assets/93eebedf-be6a-4c04-892f-5a872251da45">
 
 **products_cleaned.csv**
 
-<img width="700" alt="image" src="https://github.com/user-attachments/assets/662979f7-26e3-46b3-8ab6-266f237e57d7">
+| Column Name             | Description                                                      | Type       | Range/Values                                 |
+|-------------------------|------------------------------------------------------------------|------------|----------------------------------------------|
+| **price_ori**           | Original price of the product                                   | Float      | 0.00 - 1000.00                              |
+| **item_category_detail**| Detailed category of the product                                | String     | Variable (e.g., "Electronics")              |
+| **title**               | Product title                                                   | String     | Variable                                    |
+| **item_rating**         | Average rating of the product                                   | Float      | 0.0 - 5.0                                   |
+| **seller_name**         | Name of the seller/vendor                                       | String     | Variable                                    |
+| **price_actual**        | Discounted or current price                                     | Float      | 0.00 - 1000.00                              |
+| **total_rating**        | Total number of ratings received                                | Integer    | 0 - 10,000                                  |
+| **total_sold**          | Total units sold                                                | Integer    | 0 - 100,000                                 |
+| **favorite**            | Number of times the product was marked as a favorite            | Integer    | 0 - 10,000                                  |
+| **desc**                | Description of the product                                      | String     | Variable                                    |
+| **Stock**               | Current stock level of the product                              | Integer    | 0 - 10,000                                  |
+| **Ships_From**          | Location from where the product ships                           | String     | Variable (e.g., "Singapore")                |
+| **product_id**          | Unique identifier for each product                              | String     | Alphanumeric                                |
+| **main_category**       | Main category of the product                                    | String     | Variable (e.g., "Fashion")                  |
+| **mid_category**        | Mid-level category of the product                               | String     | Variable (e.g., "Men's Clothing")           |
+| **sub_category**        | Sub-category of the product                                     | String     | Variable (e.g., "T-Shirts")                 |
+
+---
 
 ## Appendix B: Technical Explanations
 
@@ -1716,23 +1762,25 @@ The SHAP analysis guided the refinement of retention strategies, allowing the bu
 
 ## Appendix C: Technical Glossary
 
-| Term                 | Definition                                                                                                                   | Type                        | Range/Values                                                                                                           |
-|----------------------|-------------------------------------------------------------------------------------------------------------------------------|-----------------------------|------------------------------------------------------------------------------------------------------------------------|
-| **CLV**              | Customer Lifetime Value - the projected revenue a customer will generate during their relationship with the business.        | Float                       | Continuous                                                                                                             |
-| **Churn**            | The rate at which customers discontinue their relationship with a business.                                                  | Percentage                  | 0-100%                                                                                                                 |
-| **Precision**        | The ratio of true positive predictions to all positive predictions made by the model.                                        | Float                       | 0-1                                                                                                                    |
-| **Recall**           | The ratio of true positive predictions to all actual positives in the data.                                                  | Float                       | 0-1                                                                                                                    |
-| **RandomForestRegressor** | An ensemble learning method that builds multiple decision trees for regression tasks.                               | Model                       | Parameters: n_estimators, max_depth, min_samples_split                                                                 |
-| **XGBoost**          | Optimized gradient-boosting algorithm known for high performance in classification and regression.                          | Model                       | Parameters: learning_rate, max_depth, scale_pos_weight                                                                 |
-| **Accuracy**         | The proportion of true results (both true positives and true negatives) in total predictions.                               | Float                       | 0-1                                                                                                                    |
-| **F1 Score**         | The harmonic mean of precision and recall, used as a single metric to balance both.                                         | Float                       | 0-1                                                                                                                    |
-| **AUC-ROC**          | Area Under the Receiver Operating Characteristic Curve - measures the model’s ability to distinguish between classes.       | Float                       | 0-1                                                                                                                    |
-| **SMOTE**            | Synthetic Minority Over-sampling Technique for addressing class imbalance by creating synthetic samples for minority class. | Oversampling Technique      | -                                                                                                                      |
-| **Engagement Rate**  | Calculated as the ratio of logins to opens, representing customer interaction levels.                                       | Ratio                       | Continuous                                                                                                             |
-| **Hyperparameter Tuning** | The process of selecting the best parameters for a model to optimize its performance.                                | Model Optimization Technique | Common methods: GridSearchCV, RandomizedSearchCV                                                                       |
-| **SHAP Values**      | SHapley Additive exPlanations - interpretable metrics to identify the influence of each feature on model predictions.       | Interpretability Technique  | -                                                                                                                      |
-| **Mean Absolute Error (MAE)** | Average of the absolute errors between predicted and actual values.                                        | Float                       | Continuous                                                                                                             |
-| **Root Mean Squared Error (RMSE)** | The square root of the average of squared differences between predicted and observed values.       | Float                       | Continuous                                                                                                             |
-| **Cross-Validation** | Method for assessing model performance by splitting data into multiple training and testing sets.                         | Model Validation Technique   | Common methods: k-fold, leave-one-out                                                                                 |
+| Term                      | Definition                                                                                                                   | Type                        | Range/Values                                                                                                           |
+|---------------------------|-------------------------------------------------------------------------------------------------------------------------------|-----------------------------|------------------------------------------------------------------------------------------------------------------------|
+| **Accuracy**              | The proportion of true results (both true positives and true negatives) in total predictions.                               | Float                       | 0-1                                                                                                                    |
+| **AUC-ROC**               | Area Under the Receiver Operating Characteristic Curve - measures the model’s ability to distinguish between classes.       | Float                       | 0-1                                                                                                                    |
+| **Churn**                 | The rate at which customers discontinue their relationship with a business.                                                  | Percentage                  | 0-100%                                                                                                                 |
+| **CLV**                   | Customer Lifetime Value - the projected revenue a customer will generate during their relationship with the business.        | Float                       | Continuous                                                                                                             |
+| **Cross-Validation**      | Method for assessing model performance by splitting data into multiple training and testing sets.                           | Model Validation Technique   | Common methods: k-fold, leave-one-out                                                                                 |
+| **Engagement Rate**       | Calculated as the ratio of logins to opens, representing customer interaction levels.                                       | Ratio                       | Continuous                                                                                                             |
+| **F1 Score**              | The harmonic mean of precision and recall, used as a single metric to balance both.                                         | Float                       | 0-1                                                                                                                    |
+| **Hyperparameter Tuning** | The process of selecting the best parameters for a model to optimize its performance.                                       | Model Optimization Technique | Common methods: GridSearchCV, RandomizedSearchCV                                                                       |
+| **KMeans Clustering**     | A clustering algorithm that partitions data into a specified number of clusters by minimizing variance within each cluster. | Clustering Algorithm         | Parameters: n_clusters, max_iter, random_state                                                                         |
+| **Mean Absolute Error (MAE)** | Average of the absolute errors between predicted and actual values.                                                  | Float                       | Continuous                                                                                                             |
+| **Precision**             | The ratio of true positive predictions to all positive predictions made by the model.                                        | Float                       | 0-1                                                                                                                    |
+| **RandomForestRegressor** | An ensemble learning method that builds multiple decision trees for regression tasks.                                       | Model                       | Parameters: n_estimators, max_depth, min_samples_split                                                                 |
+| **Recall**                | The ratio of true positive predictions to all actual positives in the data.                                                  | Float                       | 0-1                                                                                                                    |
+| **Root Mean Squared Error (RMSE)** | The square root of the average of squared differences between predicted and observed values.               | Float                       | Continuous                                                                                                             |
+| **SHAP Values**           | SHapley Additive exPlanations - interpretable metrics to identify the influence of each feature on model predictions.       | Interpretability Technique  | -                                                                                                                      |
+| **SMOTE**                 | Synthetic Minority Over-sampling Technique for addressing class imbalance by creating synthetic samples for minority class. | Oversampling Technique      | -                                                                                                                      |
+| **Variance**              | A measure of the spread between numbers in a dataset, indicating how much the values differ from the mean.                   | Statistical Metric          | Continuous                                                                                                             |
+| **XGBoost**               | Optimized gradient-boosting algorithm known for high performance in classification and regression.                          | Model                       | Parameters: learning_rate, max_depth, scale_pos_weight                                                                 |
 
 ---
