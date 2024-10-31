@@ -1,3 +1,5 @@
+# Enhancing Customer Retention and Lifetime Value through Churn Prediction and Retention Strategy Analysis
+
 1. [What Is the Project Overview?](#what-is-the-project-overview)
 2. [What Are the Project Objectives?](#what-are-the-project-objectives)
 3. [How Was the Code Implemented?](#how-was-the-code-implemented)
