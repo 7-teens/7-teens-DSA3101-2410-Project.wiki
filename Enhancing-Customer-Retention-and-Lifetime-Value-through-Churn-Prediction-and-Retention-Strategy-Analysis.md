@@ -19,7 +19,7 @@
 7. [What Are the Pathways for Further Research and Model Enhancement?](#what-are-the-pathways-for-further-research-and-model-enhancement)  
 - This section explores future directions to enhance feature engineering, improve model algorithms, integrate real-time data, refine retention strategies, expand dataset scope, boost interpretability, and establish continuous monitoring, ensuring the model’s long-term effectiveness.
 
-8. [Reflection on Project Challenges and Solutions](#reflection-on-project-challenges-and-solutions)  
+8. [What Were the Key Challenges and Lessons Learned?](#what-were-the-key-challenges-and-lessons-learned)
 - This section reflects on the challenges faced during the project, including data collection, model selection, feature engineering, and interpretability, along with the solutions and insights gained from overcoming these obstacles.
 
 ---
@@ -1615,7 +1615,7 @@ By implementing these business and machine learning recommendations, the company
 
 ---
 
-<a name="reflection-on-project-challenges-and-solutions"></a>
+<a name="what-were-the-key-challenges-and-lessons-learned"></a>
 # Reflection on Project Challenges and Solutions
 
 ### 1. Challenges Faced in Data Collection and Processing
