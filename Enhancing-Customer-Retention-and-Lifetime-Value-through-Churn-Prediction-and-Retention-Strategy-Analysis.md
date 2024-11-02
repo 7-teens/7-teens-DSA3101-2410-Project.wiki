@@ -1637,6 +1637,47 @@ Collaboration and division of tasks were essential in addressing challenges. The
 Adapting to new insights and learning from trial-and-error were central to the team's success. Initial models exhibited high accuracy but faced issues with recall, leading the team to explore additional techniques like **SMOTE** for class imbalance and **SHAP** for interpretability. This iterative process of refinement and the willingness to experiment enabled the team to overcome technical obstacles and enhance model reliability.
 
 ---
+# References
+
+1. **Khandelwal, N.** (2020, July 16). *A Brief Introduction to XGBoost*. Medium. Retrieved from [https://towardsdatascience.com/a-brief-introduction-to-xgboost-3eaee2e3e5d6](https://towardsdatascience.com/a-brief-introduction-to-xgboost-3eaee2e3e5d6)
+
+2. **Peng, K., Peng, Y., & Li, W.** (2023). Research on customer churn prediction and model interpretability analysis. *PLOS ONE, 18*(12), e0289724. Retrieved from [https://doi.org/10.1371/journal.pone.0289724](https://doi.org/10.1371/journal.pone.0289724)
+
+3. **Wagh, S. K., Andhale, A. A., Wagh, K. S., Pansare, J. R., Ambadekar, S. P., & Gawande, S. H.** (2023). Customer Churn Prediction in Telecom Sector using Machine Learning Techniques. *Results in Control and Optimization, 14*, 100342. Retrieved from [https://doi.org/10.1016/j.rico.2023.100342](https://doi.org/10.1016/j.rico.2023.100342)
+
+4. **Telang, A.** (n.d.). *How can machine learning help in Churn prediction for DeJong and Laan?* University of Twente. Retrieved November 2, 2024, from [http://essay.utwente.nl/92822/1/Telang_BA_BMS.pdf](http://essay.utwente.nl/92822/1/Telang_BA_BMS.pdf)
+
+5. **Tseng, G.** (2018, November 29). *Gradient Boosting and XGBoost*. Medium. Retrieved from [https://medium.com/@gabrieltseng/gradient-boosting-and-xgboost-c306c1bcfaf5](https://medium.com/@gabrieltseng/gradient-boosting-and-xgboost-c306c1bcfaf5)
+
+6. **Ashtari, H.** (2024, February 21). XGBoost vs. Random Forest vs. Gradient Boosting: Differences. *Spiceworks*. Retrieved from [https://www.spiceworks.com/tech/artificial-intelligence/articles/xgboost-vs-random-forest-vs-gradient-boosting/](https://www.spiceworks.com/tech/artificial-intelligence/articles/xgboost-vs-random-forest-vs-gradient-boosting/)
+
+7. **AnalytixLabs.** (2023, December 26). *Random Forest Regression — How it Helps in Predictive Analytics?* Medium. Retrieved from [https://medium.com/@byanalytixlabs/random-forest-regression-how-it-helps-in-predictive-analytics-01c31897c1d4](https://medium.com/@byanalytixlabs/random-forest-regression-how-it-helps-in-predictive-analytics-01c31897c1d4)
+
+8. **Dutta, A.** (2019, June 14). *Random Forest Regression in Python*. GeeksforGeeks. Retrieved from [https://www.geeksforgeeks.org/random-forest-regression-in-python/](https://www.geeksforgeeks.org/random-forest-regression-in-python/)
+
+9. **Scikit-Learn Documentation**. (2024). *RandomForestRegressor*. Retrieved from [https://scikit-learn.org/dev/modules/generated/sklearn.ensemble.RandomForestRegressor.html](https://scikit-learn.org/dev/modules/generated/sklearn.ensemble.RandomForestRegressor.html)
+
+10. **Beheshti, N.** (2022, March 2). *Random Forest Regression*. Medium. Retrieved from [https://towardsdatascience.com/random-forest-regression-5f605132d19d](https://towardsdatascience.com/random-forest-regression-5f605132d19d)
+
+11. **IBM**. (2023). *What Is Random Forest?* IBM. Retrieved from [https://www.ibm.com/topics/random-forest](https://www.ibm.com/topics/random-forest)
+
+12. **Explainable Machine Learning, Game Theory, and Shapley Values: A technical review**. (n.d.). Statistics Canada. Retrieved from [https://www.statcan.gc.ca/en/data-science/network/explainable-learning](https://www.statcan.gc.ca/en/data-science/network/explainable-learning)
+
+13. **Caelen, O.** (2022, December 20). *What is the Shapley value?* The Modern Scientist. Retrieved from [https://medium.com/the-modern-scientist/what-is-the-shapley-value-8ca624274d5a](https://medium.com/the-modern-scientist/what-is-the-shapley-value-8ca624274d5a)
+
+14. **Louhichi, M., Nesmaoui, R., Mbarek, M., & Lazaar, M.** (2023). Shapley Values for Explaining the Black Box Nature of Machine Learning Model Clustering. *Procedia Computer Science, 220*, 806–811. Retrieved from [https://doi.org/10.1016/j.procs.2023.03.107](https://doi.org/10.1016/j.procs.2023.03.107)
+
+15. **Ikotun, A. M., Ezugwu, A. E., Abualigah, L., Abuhaija, B., & Heming, J.** (2022). K-means Clustering Algorithms: a Comprehensive Review, Variants Analysis, and Advances in the Era of Big Data. *Information Sciences, 622*, 622–635. Retrieved from [https://doi.org/10.1016/j.ins.2022.11.139](https://doi.org/10.1016/j.ins.2022.11.139)
+
+16. **Sharma, P.** (2019, August 19). *The Most Comprehensive Guide to K-Means Clustering You’ll Ever Need*. Analytics Vidhya. Retrieved from [https://www.analyticsvidhya.com/blog/2019/08/comprehensive-guide-k-means-clustering/](https://www.analyticsvidhya.com/blog/2019/08/comprehensive-guide-k-means-clustering/)
+
+17. **KMeans**. (2024). Scikit-Learn Documentation. Retrieved from [https://scikit-learn.org/1.5/modules/generated/sklearn.cluster.KMeans.html](https://scikit-learn.org/1.5/modules/generated/sklearn.cluster.KMeans.html)
+
+18. **W3Schools**. (n.d.). *Python Machine Learning - K-means*. Retrieved from [https://www.w3schools.com/python/python_ml_k-means.asp](https://www.w3schools.com/python/python_ml_k-means.asp)
+
+19. **Garbade, M.** (2018, September 12). *Understanding K-means Clustering in Machine Learning*. Towards Data Science. Retrieved from [https://towardsdatascience.com/understanding-k-means-clustering-in-machine-learning-6a6e67336aa1](https://towardsdatascience.com/understanding-k-means-clustering-in-machine-learning-6a6e67336aa1)
+
+---
 
 # Appendices
 
