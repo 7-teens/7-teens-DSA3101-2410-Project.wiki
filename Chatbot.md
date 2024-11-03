@@ -674,7 +674,268 @@ chatbot()
 
 This chatbot function serves as the core interaction loop, handling various types of queries, storing response times, collecting user feedback, and leveraging the LLM to provide a responsive and user-friendly experience.
 
+---
 
+# Integration of FastAPI for Enhanced Chatbot Functionality
+
+The integration of FastAPI has transformed the chatbot into a comprehensive, efficient, and scalable solution. This integration leverages asynchronous processing to enhance performance, handling diverse user queries, such as retrieving customer details, order status, and product recommendations. Additionally, it incorporates feedback collection and metrics tracking for ongoing evaluation and improvement.
+
+### **1. FastAPI Framework Setup**
+
+FastAPI was chosen for its high performance and ability to handle asynchronous requests, making it ideal for a chatbot requiring rapid and concurrent responses. The FastAPI application is initialized as follows:
+
+- Import necessary FastAPI libraries and initialize an app instance.
+
+    ```python
+    from fastapi import FastAPI
+    from pydantic import BaseModel
+
+    app = FastAPI()
+    ```
+
+This instance serves as the main interface for handling user interactions through various API endpoints.
+
+### **2. Loading and Preprocessing Data**
+
+To support data-driven interactions, customer, order, and product data are loaded from CSV files. These files are read into pandas DataFrames for efficient querying and manipulation.
+
+- Load datasets from CSV files, and ensure 'customer_id' columns are of string type to avoid mismatches.
+
+    ```python
+    import pandas as pd
+    import os
+
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    customers_df = pd.read_csv(os.path.join(base_dir, "../Cleaned_Datasets/customer_SG_only.csv"), index_col=0)
+    orders_df = pd.read_csv(os.path.join(base_dir, "../Cleaned_Datasets/orders_generated.csv"), index_col=0)
+    products_df = pd.read_csv(os.path.join(base_dir, "../Cleaned_Datasets/products_cleaned.csv"), index_col=0)
+
+    customers_df['customer_id'] = customers_df['customer_id'].astype(str)
+    orders_df['customer_id'] = orders_df['customer_id'].astype(str)
+    ```
+
+These DataFrames allow the chatbot to seamlessly access and filter data based on user queries.
+
+### **3. Chatbot and General Conversation with DialoGPT**
+
+To handle general conversational interactions, the chatbot uses the pre-trained DialoGPT model. The asynchronous nature of FastAPI enhances response time and allows for context-driven dialogue.
+
+- Load the DialoGPT model and define the function to generate conversational responses.
+
+    ```python
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+    import torch
+
+    model_name = "microsoft/DialoGPT-medium"
+    tokenizer = AutoTokenizer.from_pretrained(model_name)
+    model = AutoModelForCausalLM.from_pretrained(model_name)
+
+    def chat_with_dialoGPT(user_input, chat_history_ids=None):
+        new_input_ids = tokenizer.encode(user_input + tokenizer.eos_token, return_tensors='pt')
+        bot_input_ids = torch.cat([torch.tensor(chat_history_ids), new_input_ids], dim=-1) if chat_history_ids else new_input_ids
+        
+        chat_history_ids = model.generate(
+            bot_input_ids, max_length=1000, do_sample=True, top_p=0.92, top_k=50, pad_token_id=tokenizer.eos_token_id
+        )
+        response = tokenizer.decode(chat_history_ids[:, bot_input_ids.shape[-1]:][0], skip_special_tokens=True)
+        return response, chat_history_ids.tolist()
+    ```
+
+This function generates a conversational response, using DialoGPT to maintain a friendly and interactive dialogue with the user.
+
+### **4. Core API Endpoints**
+
+The API structure includes various endpoints to handle specific user requests, such as retrieving customer details, checking order statuses, and providing product recommendations.
+
+### Chat Endpoint (/chat/)
+
+- The `/chat/` endpoint processes user inputs, detects intent, and generates responses tailored to the identified intent. It routes requests to the appropriate handler function based on intent (e.g., retrieving customer info, checking order status).
+
+    ```python
+    from fastapi import Request
+
+    class ChatRequest(BaseModel):
+        user_input: str
+        chat_history_ids: list = None
+
+    @app.post("/chat/")
+    async def chat_with_bot(request: ChatRequest):
+        user_input = request.user_input
+        chat_history_ids = request.chat_history_ids or None
+
+        intent, entities = detect_intent_and_entities(user_input)
+        
+        if intent == "customer_query":
+            response = get_customer_info(entities["customer_id"])
+        elif intent == "order_query":
+            response = get_order_status(entities["order_id"])
+        elif intent in ["product_price", "product_rating"]:
+            product_name = entities.get("product_name")
+            response = get_product_info(product_name, info_type=intent.split("_")[1])
+        elif intent == "recommendation":
+            response = recommend_products(entities["customer_id"])
+        else:
+            response, chat_history_ids = chat_with_dialoGPT(user_input, chat_history_ids)
+
+        return {"response": response, "chat_history_ids": chat_history_ids if intent == "general" else None}
+    ```
+
+This endpoint allows the chatbot to dynamically determine the type of query and respond accordingly, whether by accessing customer information, checking an order, or recommending products.
+
+### Feedback Endpoint (/feedback/)
+
+- The `/feedback/` endpoint captures user feedback after interactions, enabling ongoing assessment of user satisfaction.
+
+    ```python
+    class FeedbackRequest(BaseModel):
+        rating: int
+
+    @app.post("/feedback/")
+    async def collect_feedback(feedback: FeedbackRequest):
+        if not (1 <= feedback.rating <= 5):
+            raise HTTPException(status_code=400, detail="Rating must be between 1 and 5.")
+        feedback_scores.append(feedback.rating)
+        return {"message": f"Thank you for your feedback! You rated this session {feedback.rating}/5."}
+    ```
+
+This endpoint validates the rating (1 to 5) and stores it in a list for performance analysis.
+
+### Metrics Endpoint (/metrics/)
+
+- The `/metrics/` endpoint provides an overview of the chatbot’s performance, including metrics such as average response time and feedback score, which help in identifying areas for improvement.
+
+    ```python
+    @app.get("/metrics/")
+    async def get_metrics():
+        avg_response_time = sum(response_times) / len(response_times) if response_times else 0
+        avg_feedback_score = sum(feedback_scores) / len(feedback_scores) if feedback_scores else 0
+        
+        return {
+            "average_response_time": avg_response_time,
+            "average_feedback_score": avg_feedback_score,
+            "total_feedback_count": len(feedback_scores)
+        }
+    ```
+
+This endpoint aggregates and returns metrics data, which is essential for monitoring chatbot efficacy and user satisfaction.
+
+### **5. Example API Interaction Workflow**
+
+To illustrate the chatbot’s capabilities, here’s an example interaction workflow using the FastAPI integration:
+
+**Example Workflow**: The user requests the "price of Apple Pencil."
+
+1. **User Interaction**: The user inputs, "What is the price of Apple Pencil?"
+2. **Intent Detection**: The `/chat/` endpoint detects a "product_price" intent and identifies "Apple Pencil" as the product.
+3. **Data Querying**: The `get_product_info` function is called, querying the product dataset for the price of "Apple Pencil."
+4. **Response Generation**: The bot responds with, "The Apple Pencil is priced at $99," or another relevant price based on the data.
+5. **Feedback Collection**: If the user provides feedback on the interaction via the `/feedback/` endpoint, it is recorded for further analysis.
+
+### **6. Using the API**
+
+Here is a step-by-step guide on how to start and use the API.
+
+### Step 1: Start the API Server
+
+- **Open a Terminal**: Open your terminal or command prompt.
+- **Navigate to Your Project Directory**: Change the directory to where your FastAPI code is located.
+
+    ```bash
+    cd /path/to/your/project/directory
+    ```
+    
+- **Run the Uvicorn Server**: Start the server using the following command:
+
+    ```bash
+    uvicorn Chatbot.chatbot_api:app --reload --port 8001
+    ```
+
+  Here, `Chatbot.chatbot_api:app` refers to the file and app instance where your FastAPI code is located. Adjust this if your file structure or app name is different.
+
+<img width="1440" alt="image" src="https://github.com/user-attachments/assets/5aaa6f9d-bd6d-4571-b6e9-13e1d0a3a19e">
+
+### Step 2: Access the API Documentation
+
+- **Open the Swagger UI**: In your web browser, go to `http://127.0.0.1:8001/docs`.
+- This is the interactive API documentation automatically generated by FastAPI using Swagger UI.
+
+<img width="1440" alt="image" src="https://github.com/user-attachments/assets/db79c0cb-1dc8-4b63-839c-0b3b39117a5a">
+
+### Step 3: Test the Endpoints
+
+In the Swagger UI, you’ll see the available endpoints (`/chat/`, `/feedback/`, `/metrics/`, etc.). Here’s how to use each one:
+
+- **A. Testing the `/chat/` Endpoint**
+  - Locate the `/chat/` Endpoint: Scroll down to find the `POST /chat/` endpoint.
+  - Click **Try it out** to enable input fields.
+  - Enter Input Parameters:
+    - `user_input`: Enter the text you want to send to the chatbot, such as "What's the price of Apple Pencil?".
+    - `chat_history_ids`: Leave this empty for the first question, as it is used for tracking chat context.
+  - Click **Execute** to send the request to the API.
+  - View the Response: Check the "Response body" section to see the chatbot’s response. You’ll see fields like "response" and "chat_history_ids".
+  - For follow-up questions, copy `chat_history_ids` from the response and use it as input for the next request to maintain the conversation context.
+
+<img width="1440" alt="image" src="https://github.com/user-attachments/assets/3a611fdc-b394-42c1-9484-16957ec7ab0b">
+
+<img width="1440" alt="image" src="https://github.com/user-attachments/assets/b8f72cc5-2745-4746-8ae0-b236584f2732">
+
+<img width="1440" alt="image" src="https://github.com/user-attachments/assets/c3a7e110-94b3-4ad1-93f2-9f43e828a838">
+
+
+- **B. Testing the `/feedback/` Endpoint**
+  - Locate the `/feedback/` Endpoint: Find `POST /feedback/`.
+  - Click **Try it out**.
+  - Enter Feedback:
+    - `rating`: Enter a rating from 1 to 5 to provide feedback on the chatbot session.
+  - Click **Execute**.
+  - View the Response: You should see a confirmation message like "Thank you for your feedback! You rated this session 5/5.".
+
+<img width="1440" alt="image" src="https://github.com/user-attachments/assets/f997cc64-7f5b-4404-a9c3-93d2682923bc">
+
+<img width="1440" alt="image" src="https://github.com/user-attachments/assets/7f49dc36-0b27-4c5d-b231-013b2be1579b">
+
+<img width="1440" alt="image" src="https://github.com/user-attachments/assets/f69c8d0f-a226-4f94-8af1-9ae87a31380e">
+
+- **C. Testing the `/metrics/` Endpoint**
+  - Locate the `/metrics/` Endpoint: Find `GET /metrics/`.
+  - Click **Try it out**.
+  - Click **Execute**.
+  - View the Metrics: In the response, you should see data like `average_response_time`, `average_feedback_score`, and `total_feedback_count`.
+    - `average_response_time` will show the average time taken to process chat responses.
+    - `average_feedback_score` will reflect the average of all feedback ratings.
+    - `total_feedback_count` will display the number of feedback submissions.
+
+<img width="1440" alt="image" src="https://github.com/user-attachments/assets/2b7bd82b-bb64-42aa-afad-b72943dc29eb">
+
+<img width="1439" alt="image" src="https://github.com/user-attachments/assets/e1228cdd-1345-451e-993b-bd2281043501">
+
+<img width="1440" alt="image" src="https://github.com/user-attachments/assets/6af3f430-1566-4603-ba90-032301377de6">
+
+### Step 4: Stop the Server
+
+When you’re done testing, go back to the terminal and press **CTRL+C** to stop the Uvicorn server.
+
+<img width="1440" alt="image" src="https://github.com/user-attachments/assets/ac6f47d3-7d27-4fc2-9371-f3e60bd41b21">
+
+### **7. Benefits of FastAPI Integration**
+
+Integrating FastAPI has brought significant improvements to the chatbot system. Here’s a detailed breakdown of the advantages:
+
+1. **Modularity and Maintainability**: FastAPI's endpoint structure enables a modular approach, where each functionality (e.g., chat, feedback, metrics) is encapsulated in separate endpoints. This improves maintainability by isolating each function, making it easier to update or modify without affecting the overall system.
+
+2. **Enhanced Performance with Asynchronous Processing**: FastAPI natively supports asynchronous processing, which is critical for handling concurrent user requests in real-time. This allows the chatbot to efficiently manage multiple interactions simultaneously, reducing wait times and enhancing user experience.
+
+3. **Real-Time Feedback and Continuous Improvement**: The feedback mechanism enables real-time collection of user ratings, providing a direct measure of user satisfaction. This feedback loop allows the chatbot to be iteratively improved based on user responses, helping to identify and address potential pain points.
+
+4. **Scalability for Future Expansion**: With FastAPI’s flexibility, additional features can be easily added as new endpoints. For instance, new endpoints for handling returns or tracking loyalty points could be integrated without disrupting existing functionalities, allowing for future expansion of the chatbot's capabilities.
+
+5. **Data-Driven Interactions with Context Awareness**: The chatbot’s context-tracking system retains information on recent interactions (e.g., last queried product or customer). This enables the bot to provide more relevant and contextually aware responses, contributing to a more personalized user experience.
+
+6. **Detailed Analytics and Monitoring**: The `/metrics/` endpoint allows real-time monitoring of response times and average feedback scores, providing insights into the chatbot’s performance. This data supports data-driven decisions to optimize the bot’s responsiveness and accuracy over time.
+
+In summary, the integration of FastAPI transforms the chatbot into a robust, scalable, and efficient tool capable of managing complex interactions and delivering a high-quality user experience. The API-based architecture enhances modularity, maintainability, and scalability, laying a solid foundation for future improvements and expansions.
+
+---
 
 
 
