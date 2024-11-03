@@ -678,6 +678,8 @@ This chatbot function serves as the core interaction loop, handling various type
 
 # Integration of FastAPI for Enhanced Chatbot Functionality
 
+For further code implementation, please refer to the [Chatbot API Python file](https://github.com/7-teens/7-teens-DSA3101-2410-Project/blob/main/Chatbot/chatbot_api.py) in the GitHub repository.
+
 The integration of FastAPI has transformed the chatbot into a comprehensive, efficient, and scalable solution. This integration leverages asynchronous processing to enhance performance, handling diverse user queries, such as retrieving customer details, order status, and product recommendations. Additionally, it incorporates feedback collection and metrics tracking for ongoing evaluation and improvement.
 
 ### **1. FastAPI Framework Setup**
