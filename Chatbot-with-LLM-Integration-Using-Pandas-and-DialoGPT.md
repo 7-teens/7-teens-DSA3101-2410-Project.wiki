@@ -1,3 +1,156 @@
+# Table of Contents
+
+1. [Project Overview](#project-overview)  
+   - A summary of the project's purpose and the overall approach to creating a conversational AI chatbot for an e-commerce platform using LLM technology.
+
+2. [Project Objectives](#project-objectives)  
+   - Detailed objectives focusing on business efficiency, customer experience, and technical reliability, emphasizing how the chatbot meets the e-commerce platform’s needs.
+
+3. [Code Implementation Breakdown](#code-implementation-breakdown)  
+   - An overview of the code structure, including data handling, intent recognition, response generation, and model integration. This section outlines key components and processes used in the chatbot’s development.
+
+4. [Integration of FastAPI for Enhanced Chatbot Functionality](#integration-of-fastapi-for-enhanced-chatbot-functionality)  
+   - Explanation of how FastAPI was utilized to handle API endpoints, manage asynchronous requests, and enhance scalability, creating a robust interface for the chatbot.
+
+5. [Leveraging Large Language Models (LLMs) for Personalized Customer Support](#leveraging-large-language-models-for-personalized-customer-support)  
+   - A detailed look at the use of DialoGPT or other LLMs for generating human-like responses, maintaining conversational context, and providing personalized support. Evaluation of the chatbot’s effectiveness in improving customer experience.
+
+6. [Potential Benefits of this Chatbot for the E-commerce Platform and Customers](#potential-benefits-of-this-chatbot-for-the-e-commerce-platform-and-customers)  
+   - An analysis of the benefits this chatbot provides for both the business and its customers, including improved support efficiency, 24/7 availability, and personalized customer interactions.
+
+7. [Challenges Encountered During Development and How They Were Addressed](#challenges-encountered-during-development-and-how-they-were-addressed)  
+   - Reflection on the key challenges faced, such as intent detection accuracy, context management, and system performance, with insights into the solutions implemented to overcome these obstacles.
+
+8. [Industry Analysis and Competitor Landscape](#industry-analysis-and-competitor-landscape)  
+   - A comprehensive look at the current industry standards for e-commerce chatbots and a comparison with competitor solutions, highlighting the unique value proposition of this chatbot.
+
+9. [Advanced Modeling Techniques](#advanced-modeling-techniques)  
+   - Exploration of the advanced NLP techniques used, comparing transformer models with alternative chatbot frameworks like Rasa, and a rationale for choosing LLMs for this project.
+
+10. [User Feedback and Iteration](#user-feedback-and-iteration)  
+    - Explanation of the process for gathering user feedback, key iterations made to improve the chatbot’s performance, and enhancements based on real user interactions.
+
+11. [Ethical Considerations and Impact](#ethical-considerations-and-impact)  
+    - Analysis of the ethical aspects, such as data privacy, transparency in AI interactions, and potential social and economic impacts of deploying the chatbot.
+
+12. [Scalability and Performance Testing](#scalability-and-performance-testing)  
+    - Overview of the scalability measures implemented, performance testing outcomes, and optimizations to ensure the chatbot’s reliability and responsiveness at scale.
+
+13. [Integration with Other Systems](#integration-with-other-systems)  
+    - Explanation of the chatbot’s interoperability with other systems within the e-commerce platform, such as CRM and order management systems, for seamless data exchange and a unified customer experience.
+
+14. [Recommendations for Strategic Enhancements and Implementation Roadmap](#recommendations-for-strategic-enhancements-and-implementation-roadmap)  
+    - Prioritized recommendations for future development, including new features, technical upgrades, and a timeline for phased implementation to maximize the chatbot’s potential.
+
+15. [Areas for Further Research and Potential Enhancements](#areas-for-further-research-and-potential-enhancements)  
+    - Identification of research opportunities and potential improvements, such as expanding the language support, enhancing intent detection, and integrating more real-time data sources for a continuously improving customer experience.
+
+---
+
+Each section is designed to provide a comprehensive overview of the chatbot project, from development to deployment and future possibilities. This layout will guide readers through the chatbot's journey, offering insights into its technical, business, and user-centered aspects.
+
+<a name="project-overview"></a>
+# Project Overview
+
+This project implements an AI-driven chatbot using Large Language Models (LLMs), specifically DialoGPT, to enhance customer support for an e-commerce platform. The chatbot is equipped to handle various customer inquiries, including product recommendations, order tracking, and general customer queries. By integrating LLM technology with structured data handling through Pandas and APIs, the chatbot provides efficient, context-aware, and personalized responses that contribute to improved customer satisfaction and engagement.
+
+## Key Objectives
+- **Automate Customer Support for Common Queries**: Automate responses for frequently asked questions, such as product price or order status, to provide rapid assistance and reduce the workload on human support agents.
+- **Offer Personalized Recommendations**: Utilize user data and historical interaction context to recommend products based on purchase history, creating a more engaging shopping experience.
+- **Enable Real-Time Data Retrieval**: Integrate with the e-commerce database to fetch up-to-date customer and order information, allowing accurate, data-driven responses.
+- **Implement Feedback Mechanism for Continuous Improvement**: Collect feedback from users on their interactions with the chatbot to continuously improve the quality and relevance of responses.
+
+## Key Phases of Development
+1. **LLM Integration with DialoGPT**: Implemented DialoGPT for generating natural, conversational responses. The chatbot maintains conversation history using `chat_history_ids` to ensure context retention, enhancing user engagement with more coherent replies.
+
+2. **Data Handling Using Pandas**: Loaded customer, product, and order data from CSV files into Pandas DataFrames, enabling efficient data access and manipulation. This approach supports real-time queries, such as retrieving customer details, product prices, and order statuses.
+
+3. **Intent Detection with Regular Expressions**: Developed an intent detection system based on regular expressions (regex) to identify user requests accurately. The chatbot identifies specific intents (e.g., "customer query," "order query," "product price") based on keywords and patterns in user input.
+
+4. **Context Management for Follow-Up Queries**: Implemented a `context` dictionary to store the last mentioned product, customer ID, or order ID, allowing the chatbot to handle follow-up questions without needing users to repeat information. This feature improves the continuity of conversations and user experience.
+
+5. **Recommendation System for Product Suggestions**: Built a recommendation function that retrieves a customer’s purchase history and suggests products they haven’t yet purchased. If no purchase history is available, the chatbot suggests popular products. This functionality personalizes the shopping experience for users.
+
+6. **User Feedback Collection**: Implemented a feedback collection function that prompts users to rate their chatbot experience on a scale from 1 to 5. The chatbot stores this feedback for analysis, providing insights for continuous improvement.
+
+7. **API Integration Using FastAPI**: Built a FastAPI interface to expose the chatbot’s functionality as API endpoints, allowing external systems to interact with it. Key endpoints include:
+   - **/chat/** for processing user input, detecting intent, and generating appropriate responses.
+   - **/feedback/** for capturing user feedback on chatbot interactions.
+   - **/metrics/** for retrieving performance metrics such as average response time and feedback score.
+
+8. **Performance Tracking and Metrics Collection**: Tracked various metrics, including response time for each query, total queries handled, and feedback scores. These metrics allow assessment of chatbot performance, providing data for future optimizations.
+
+## Approach to Achieving Goals
+The chatbot leverages a combination of LLM capabilities, Pandas for data handling, FastAPI for API exposure, and regex-based intent detection. The core functionality includes:
+- **Human-Like Interactions with LLM**: DialoGPT enables the chatbot to engage in natural dialogue, supporting a range of user queries while maintaining conversational flow.
+- **Data-Driven Responses**: By integrating Pandas and real-time data access, the chatbot provides accurate responses based on the latest product, customer, and order information.
+- **Intent-Based Query Handling**: Regex-based intent detection allows the chatbot to recognize user requests accurately, whether they involve customer information, order details, or product recommendations.
+- **Context Management for Personalization**: The chatbot maintains context across interactions, allowing it to respond to follow-up questions in a way that feels intuitive and personalized for users.
+- **Feedback-Driven Improvements**: The user feedback mechanism provides insights into user satisfaction, allowing for iterative refinement of responses and overall chatbot performance.
+
+## Key Implementation Details in Code
+- **Loading and Preprocessing Data**: Loaded customer, product, and order datasets from CSV files using Pandas, with data type adjustments to ensure consistency (e.g., converting `customer_id` to strings).
+- **LLM-Based Response Generation**: Integrated DialoGPT for generating responses, maintaining chat history to retain context and ensure continuity.
+- **Intent Detection**: Used regex to categorize user queries by detecting keywords related to customer, product, and order queries.
+- **Recommendation Logic**: Implemented a recommendation function using historical data to suggest products that are relevant to the user’s purchase history.
+- **API Endpoints with FastAPI**: Built FastAPI endpoints for handling chat requests, feedback submission, and metrics retrieval, enabling seamless integration with the main e-commerce platform.
+- **Performance Monitoring**: Collected metrics on response times and feedback scores to evaluate the chatbot’s efficiency and user satisfaction.
+
+---
+
+<a name="project-objectives"></a>
+# Project Objectives
+
+The primary objective of this project is to develop a conversational AI chatbot for an e-commerce platform using large language model (LLM) technology. This chatbot is designed to improve customer experience, streamline support processes, and enhance business insights. The following objectives outline the intended impact for the e-commerce platform, its customers, and the technical standards the chatbot aims to achieve.
+
+---
+
+### 1. Business Objective: Enhance Operational Efficiency and Customer Retention
+
+The chatbot supports the e-commerce platform in achieving greater operational efficiency by automating customer support tasks, offering 24/7 availability, and reducing the reliance on human support agents. Through automation and data-driven engagement, the chatbot helps the business retain customers and boost long-term loyalty.
+
+- **Increase Efficiency of Customer Support Operations**  
+  By addressing common customer inquiries—such as product details, order tracking, and account-related questions—the chatbot alleviates the workload on human agents. This enables the business to handle more queries without proportional increases in staffing, driving efficiency and reducing operational costs.
+
+- **Improve Customer Retention**  
+  Fast, consistent, and personalized support helps build trust and satisfaction, increasing the likelihood of repeat purchases. By reducing response times and improving service quality, the chatbot encourages customer loyalty and retention, directly impacting long-term revenue.
+
+- **Generate Insights for Business Strategy**  
+  Each interaction with the chatbot provides valuable data on customer preferences, frequently asked questions, and potential areas for service improvement. This data can be analyzed to refine product offerings, enhance marketing strategies, and tailor customer engagement initiatives, allowing the business to make informed, data-driven decisions.
+
+---
+
+### 2. Customer Objective: Deliver an Enhanced and Seamless Support Experience
+
+The chatbot is designed to create a smooth and engaging support experience for customers, ensuring that their questions are answered promptly and accurately. This objective focuses on making the shopping journey more enjoyable, building customer trust, and promoting positive interactions.
+
+- **Provide Immediate, 24/7 Assistance**  
+  Customers gain access to support at any time, eliminating wait times associated with traditional customer service. Whether customers have questions about product availability or need help tracking their orders, the chatbot offers quick, accessible assistance that fosters a positive shopping experience.
+
+- **Enable Personalized, Context-Aware Interactions**  
+  By retaining conversation context, the chatbot offers personalized responses tailored to each customer’s prior queries. For instance, if a customer asks about a product's price, they can later inquire about its availability without having to specify the product again. This conversational continuity enhances the user experience by making interactions feel more intuitive and relevant.
+
+- **Enhance Self-Service Capabilities**  
+  The chatbot provides easy access to information on products, order statuses, and account information, empowering customers to find answers on their own. This reduces friction in the purchasing process, boosts customer confidence, and minimizes the likelihood of abandoned carts due to unanswered questions.
+
+---
+
+### 3. Technical Objective: Develop a Robust, Scalable, and Context-Aware Chatbot
+
+From a technical perspective, the goal is to build a chatbot capable of handling high volumes of inquiries while maintaining accuracy, responsiveness, and contextual understanding. The chatbot is developed with advanced language modeling techniques to ensure it effectively understands and addresses customer needs.
+
+- **Achieve Accurate Intent Recognition**  
+  Utilizing LLM-based technology, the chatbot can accurately interpret diverse user inputs and identify customer intent, even when queries are phrased in different ways. This reduces misinterpretations and ensures that the chatbot delivers relevant, precise responses to a wide range of customer inquiries.
+
+- **Maintain Contextual Awareness in Conversations**  
+  The chatbot tracks conversational context, allowing it to respond accurately to follow-up questions and multi-part queries. This ensures a cohesive, fluid experience for the customer, enabling the chatbot to function more naturally and effectively handle complex interactions.
+
+- **Ensure Scalability and Performance**  
+  Built with scalable architecture, the chatbot can handle fluctuating traffic, particularly during peak periods such as holiday sales. The technical design focuses on maintaining low response times and high availability, ensuring that the chatbot remains responsive and reliable as user demand grows.
+
+---
+
+<a name="code-implementation-breakdown"></a>
 # Code Implementation Breakdown
 
 For further code implementation, please refer to the [Chatbot Notebook](https://github.com/7-teens/7-teens-DSA3101-2410-Project/blob/main/Chatbot/chatbot_non%20api%20with%20explanations.ipynb) in the GitHub repository.
@@ -676,6 +829,7 @@ This chatbot function serves as the core interaction loop, handling various type
 
 ---
 
+<a name="integration-of-fastapi-for-enhanced-chatbot-functionality"></a>
 # Integration of FastAPI for Enhanced Chatbot Functionality
 
 For further code implementation, please refer to the [Chatbot API Python file](https://github.com/7-teens/7-teens-DSA3101-2410-Project/blob/main/Chatbot/chatbot_api.py) in the GitHub repository.
@@ -939,6 +1093,7 @@ In summary, the integration of FastAPI transforms the chatbot into a robust, sca
 
 ---
 
+<a name="leveraging-large-language-models-for-personalized-customer-support"></a>
 # Leveraging Large Language Models (LLMs) for Personalized Customer Support: Implementation and Evaluation of an AI Chatbot
 
 Large Language Models (LLMs) have significant potential for enhancing personalized customer support and engagement, particularly when implemented as AI chatbots. Evaluating the effectiveness of these chatbots involves assessing their impact on customer satisfaction and support efficiency.
@@ -1018,6 +1173,7 @@ This detailed chatbot implementation showcases how LLMs can be effectively lever
 
 ---
 
+<a name="potential-benefits-for-e-commerce-platform-and-customers"></a>
 # Potential Benefits of this Chatbot for the E-commerce Platform and Customers
 
 Implementing a chatbot on an e-commerce platform offers extensive advantages for both the platform and its customers. The integration of a robust, AI-driven chatbot improves customer service, enhances engagement, and provides a seamless, personalized shopping experience, while reducing operational costs for the platform. Below is an in-depth look at these benefits.
@@ -1092,6 +1248,7 @@ In conclusion, an AI-driven chatbot is a valuable asset to an e-commerce platfor
 
 ---
 
+<a name="challenges-encountered-during-development"></a>
 # Challenges Encountered During Development and How They Were Addressed
 
 The development of this chatbot presented various challenges, from handling the complexities of natural language understanding to efficiently managing multiple datasets in real time. Each challenge required thoughtful reflection and a strategic approach to ensure the chatbot was effective, responsive, and scalable. The following sections provide a comprehensive discussion of these challenges, how they were overcome, the insights gained, and the collaborative approach taken by the team.
@@ -1164,6 +1321,7 @@ Developing this chatbot involved overcoming a variety of technical challenges, e
 
 ---
 
+<a name="industry-analysis-and-competitor-landscape"></a>
 # Industry Analysis and Competitor Landscape
 
 Understanding the industry and competitive landscape is crucial for positioning a chatbot solution effectively within the e-commerce sector. This analysis provides a comprehensive overview of the current trends, key players, and a detailed comparison of how various competitors meet customer needs. By examining the unique value propositions offered by different chatbot providers, we can identify areas of differentiation and potential opportunities for innovation.
@@ -1250,6 +1408,7 @@ In conclusion, our chatbot solution addresses key customer support needs with a 
 
 ---
 
+<a name="advanced-modeling-techniques"></a>
 # Advanced Modeling Techniques
 
 In building a robust AI chatbot, selecting the right modeling techniques is essential to ensure high-quality interactions and scalability. In this chatbot, **DialoGPT** (a transformer model) was selected for its advanced natural language generation capabilities. Here, we compare transformer-based models like DialoGPT with other approaches, including Rasa, Microsoft Bot Framework, rule-based systems, and retrieval-based models, to highlight the advantages and trade-offs.
@@ -1389,6 +1548,7 @@ The transformer-based model was selected to prioritize **user experience, conver
 
 ---
 
+<a name="user-feedback-and-iteration"></a>
 # User Feedback and Iteration
 
 To ensure the chatbot continually improves and meets user needs effectively, a structured feedback collection and iterative improvement process was established:
@@ -1408,6 +1568,7 @@ The user feedback and iterative improvement process is instrumental in refining 
 
 ---
 
+<a name="ethical-considerations-and-impact"></a>
 # **Ethical Considerations and Impact**
 
 The deployment of AI-driven chatbots in e-commerce presents numerous ethical and societal challenges and offers significant benefits. A balanced approach to implementing these technologies is essential to protect user rights, promote inclusivity, and create economic value responsibly. Below is an in-depth analysis of the key ethical considerations and the potential social and economic impacts of this chatbot implementation.
@@ -1465,6 +1626,8 @@ The deployment of AI-driven chatbots brings both ethical responsibilities and va
 
 ---
 
+
+<a name="scalability-and-performance-testing"></a>
 # **Scalability and Performance Testing**
 
 Ensuring that the chatbot can handle an increasing load as user demand grows is essential for delivering a consistent and reliable user experience. Scalability and performance testing were key aspects of the development process to ensure the chatbot could manage high volumes of requests and maintain optimal performance under various conditions. Below is a detailed exploration of the scalability considerations, testing processes, and solutions implemented to enhance the chatbot's efficiency and capacity.
@@ -1515,6 +1678,7 @@ The chatbot’s performance and scalability were optimized through comprehensive
 
 ---
 
+<a name="integration-with-other-systems"></a>
 # **Integration with Other Systems**
 
 The chatbot was designed with interoperability in mind, allowing it to seamlessly integrate with multiple data sources and technologies. This integration enhances the chatbot’s functionality and enables it to provide comprehensive responses by pulling data from different external systems. Here’s an overview of the integration capabilities and how they are implemented in the code:
@@ -1567,6 +1731,7 @@ The chatbot’s integration with multiple systems—including data sources (CSV 
 
 ---
 
+<a name="recommendations-for-strategic-enhancements"></a>
 # Recommendations for Strategic Enhancements and Implementation Roadmap
 
 To enhance the chatbot’s capabilities, efficiency, and scalability, here are some prioritized recommendations. Each recommendation is accompanied by a clear rationale and an implementation roadmap to guide future improvements.
@@ -1627,6 +1792,7 @@ To enhance the chatbot’s capabilities, efficiency, and scalability, here are s
 
 ---
 
+<a name="areas-for-further-research-and-enhancements"></a>
 # Areas for Further Research and Potential Enhancements
 
 This section identifies key areas for further research and potential improvements that could enhance the current chatbot solution’s capabilities, scalability, and user experience. Each area outlines possible research directions and advanced implementations to future-proof and extend the chatbot's functionality.
@@ -1684,3 +1850,334 @@ This section identifies key areas for further research and potential improvement
 In conclusion, implementing these research-backed enhancements would enable the chatbot to offer a more engaging, secure, and personalized experience. By exploring advanced NLU, sentiment analysis, multi-language support, contextual memory, collaborative filtering, reinforcement learning, security measures, and customer insights, the chatbot can evolve into a highly sophisticated and valuable asset for the e-commerce platform. Each of these enhancements represents a potential area for deeper research and could significantly contribute to the chatbot’s long-term success and relevance.
 
 ---
+
+# References
+
+1. Customer support. (2017, August 15). *Introducing Answer Bot®*. Zendesk. Retrieved from [https://www.zendesk.com/sg/blog/introducing-answer-bot/](https://www.zendesk.com/sg/blog/introducing-answer-bot/)
+
+2. Home. (2021, September 2). *The Best AI Chatbot Softwares & Apps for 2023 | Zendesk Singapore*. Zendesk. Retrieved from [https://www.zendesk.com/sg/service/messaging/chatbot/](https://www.zendesk.com/sg/service/messaging/chatbot/)
+
+3. Drift Platform: Transform Conversations to Long-term Customer Relationship. (2024). *Salesloft.com; Salesloft*. Retrieved from [https://www.salesloft.com/platform/drift](https://www.salesloft.com/platform/drift)
+
+4. 2024 Drift Chatbot Full Review: Features, Pros & Cons, and Pricing. (2024). *Gptbots.ai*. Retrieved from [https://www.gptbots.ai/blog/drift-chatbot](https://www.gptbots.ai/blog/drift-chatbot)
+
+5. Customizable Chatbots, Custom Bots. (n.d.). *Intercom*. Retrieved from [https://www.intercom.com/customizable-bots](https://www.intercom.com/customizable-bots)
+
+6. Fin AI Agent, more than a customer support chatbot. (2024). *Intercom*. Retrieved from [https://www.intercom.com/support-for-customers/ai-agent](https://www.intercom.com/support-for-customers/ai-agent)
+
+7. How an Automated Chatbot Improves Customer Service? (2024). *Intercom*. Retrieved from [https://www.intercom.com/learning-center/automated-chatbot](https://www.intercom.com/learning-center/automated-chatbot)
+
+8. Freddy | Agent Assist AI. (2024). *Freshworks.com*. Retrieved from [https://www.freshworks.com/freshdesk/freddy-ai-for-cx/agent-assist/](https://www.freshworks.com/freshdesk/freddy-ai-for-cx/agent-assist/)
+
+9. Freddy AI - Freddy Copilot - Neo Platform Freshworks AI. (n.d.). *Freshworks*. Retrieved from [https://www.freshworks.com/platform/freddy-ai/](https://www.freshworks.com/platform/freddy-ai/)
+
+10. *Manychat*. (2019). Retrieved from [https://manychat.com/](https://manychat.com/)
+
+11. HubSpot. (2019). *Free Chatbot Builder Software | HubSpot*. HubSpot. Retrieved from [https://www.hubspot.com/products/crm/chatbot-builder](https://www.hubspot.com/products/crm/chatbot-builder)
+
+12. Sales AI | Sales AI Assistants for Business. (n.d.). *Conversica*. Retrieved from [https://www.conversica.com/](https://www.conversica.com/)
+
+13. Nguyen-Mau, T., Le, A.-C., Pham, D.-H., & Huynh, V.-N. (2023). *An information fusion based approach to context-based fine-tuning of GPT models*. Information Fusion, 104, 102202. Retrieved from [https://doi.org/10.1016/j.inffus.2023.102202](https://doi.org/10.1016/j.inffus.2023.102202)
+
+14. Cobus Greyling. (2022, August). *Using DialoGPT For Conversational Response Generation*. Medium. Retrieved from [https://cobusgreyling.medium.com/using-dialogpt-for-conversational-response-generation-559e2a13b191](https://cobusgreyling.medium.com/using-dialogpt-for-conversational-response-generation-559e2a13b191)
+
+15. Brewery, A. (2021, November 20). *Conversational Chatbot using Transformers and Streamlit*. Medium; Chatbots Life. Retrieved from [https://blog.chatbotslife.com/conversational-chatbot-using-transformers-and-streamlit-73d621afde9](https://blog.chatbotslife.com/conversational-chatbot-using-transformers-and-streamlit-73d621afde9)
+
+16. DialoGPT. (n.d.). *Microsoft Research*. Retrieved from [https://www.microsoft.com/en-us/research/project/large-scale-pretraining-for-response-generation/](https://www.microsoft.com/en-us/research/project/large-scale-pretraining-for-response-generation/)
+
+17. *Rasa: Open source conversational AI*. (2019). Rasa.com. Retrieved from [https://rasa.com/](https://rasa.com/)
+
+18. Chatbots Using Python and Rasa. (2020, August 10). *GeeksforGeeks*. Retrieved from [https://www.geeksforgeeks.org/chatbots-using-python-and-rasa/](https://www.geeksforgeeks.org/chatbots-using-python-and-rasa/)
+
+19. Datta, P. (2024, March). *Building a Chatbot from Scratch using Rasa Framework: A Comprehensive Guide*. Medium. Retrieved from [https://medium.com/@pinakdatta/building-and-deploying-a-chatbot-from-scratch-using-rasa-framework-a-complete-guide-for-beginners-4a5f87c40dda](https://medium.com/@pinakdatta/building-and-deploying-a-chatbot-from-scratch-using-rasa-framework-a-complete-guide-for-beginners-4a5f87c40dda)
+
+20. Microsoft. (2020). *Microsoft Bot Framework*. Botframework.com. Retrieved from [https://dev.botframework.com/](https://dev.botframework.com/)
+
+21. Rule-Based Chatbots: Rule-Based Chatbots Cheatsheet. (n.d.). *Codecademy*. Retrieved from [https://www.codecademy.com/learn/rule-based-chatbots/modules/rule-based-chatbots/cheatsheet](https://www.codecademy.com/learn/rule-based-chatbots/modules/rule-based-chatbots/cheatsheet)
+
+22. Retrieval-Based Chatbots: Retrieval-Based Chatbots Cheatsheet. (n.d.). *Codecademy*. Retrieved from [https://www.codecademy.com/learn/retrieval-based-chatbots/modules/retrieval-based-chatbots/cheatsheet](https://www.codecademy.com/learn/retrieval-based-chatbots/modules/retrieval-based-chatbots/cheatsheet)
+
+23. Lozano🦁, S. M. (2022, August 9). *Retrieval based Chatbots — Using NLTK & Keras*. Medium. Retrieved from [https://solozano0725.medium.com/retrieval-based-chatbots-using-nltk-keras-e4f86b262b17](https://solozano0725.medium.com/retrieval-based-chatbots-using-nltk-keras-e4f86b262b17)
+
+---
+
+# Appendices
+
+## Appendix A: Chatbot Testing Scenarios
+
+### **Customer-Related Queries:**
+
+**Question 1**
+
+- **User**: What’s the last login for **customer ID** 104511?
+
+- **Bot**: Great news! We found the information for **customer ID** 104511. They last logged in 4 days ago on 2024-10-23, and their most recent checkout was 4 days ago on 2024-10-23.
+
+
+**Question 2**
+
+- **User**: Can you check the details for **customer ID** 20596?
+
+- **Bot**: Great news! We found the information for **customer ID** 20596. They last logged in 64 days ago on 2024-08-24, and this customer has never checked out.
+
+
+**Question 3**
+
+- **User**: Tell me the last checkout date for **customer ID** 119330!
+
+- **Bot**: Great news! We found the information for **customer ID** 119330. They last logged in 12 days ago on 2024-10-15, and their most recent checkout was 18 days ago on 2024-10-09.
+
+
+**Question 4**
+
+- **User**: When was the last login for **customer ID** 46400?
+
+- **Bot**: Great news! We found the information for **customer ID** 46400. They last logged in 295 days ago on 2024-01-06, and this customer has never checked out.
+
+---
+
+### **Order-Related Queries:**
+
+**Question 1**
+
+- **User**: What is the status of **order ID** order_123?
+
+- **Bot**: Good news! **Order ID** order_123 was placed on 2019-06-25 16:16:43.205354. The order includes product 11756.
+
+
+**Question 2**
+
+- **User**: Can you check the order status for **order ID** order_987?
+
+- **Bot**: Good news! **Order ID** order_987 was placed on 2019-10-12 22:04:03.829836. The order includes product 4533.
+
+
+**Question 3**
+
+- **User**: Tell me the order time for **order ID** order_928!
+
+- **Bot**: Good news! **Order ID** order_928 was placed on 2019-09-10 20:11:41.736175. The order includes product 6108.
+
+
+**Question 4**
+
+- **User**: What product is included in **order ID** order_65893?
+
+- **Bot**: Good news! **Order ID** order_65893 was placed on 2019-03-25 15:29:08.967064. The order includes product 4471.
+
+---
+
+### **Product-Related Queries (Price):**
+
+**Question 1**
+
+- **User**: What’s **the price of** shoulder bag?
+
+- **Bot**: I found the product you're looking for! The '1081 PU SLING BAG KULIT leather Casual Beg Tangan Wanita women Shoulder Wallet Purse Travel READY STOCK QQF WHOLESALE | Shopee Malaysia' is priced at 4.017214855598254.
+
+
+**Question 2**
+
+- **User**: Can you find **the price of** wireless keyboard?
+
+- **Bot**: I found the product you're looking for! The 'NIXXOS For iPad10 Wireless Keyboard Ccase for 10.2'' iPad 7th/8th/9th Gen 10.9'' Air4/Air5 2021/2020 Pro 11'' 7-color Backlight Magnetic Keyboard Leather Cover | Shopee Malaysia' is priced at 21.487428297386007.
+
+
+**Question 3**
+
+- **User**: Tell me **the price of** slippers.
+
+- **Bot**: I found the product you're looking for! The 'Shark Slipper Accessories EVA Material Is Applicable to Shark Thick Bottom Slippers Shark Fin | Shopee Malaysia' is priced at 1.8373308254286589.
+
+
+**Question 4**
+
+- **User**: How much is **the price of** shoes?
+
+- **Bot**: I found the product you're looking for! The 'Fashion Women Flat Shoes Suede Leather Colth Soft Ladies Flat Heel Working Shoe Pure Colours | Shopee Malaysia' is priced at 5.6209866777944555.
+
+
+**Question 5**
+
+- **User**: Find **the price of** apple pencil!
+
+- **Bot**: I found the product you're looking for! The 'Apple Pencil (2nd Generation) | Shopee Malaysia' is priced at 139.823989935164.
+
+
+**Question 6**
+
+- **User**: Tell us **the price of** belt!
+
+- **Bot**: I found the product you're looking for! The 'Men Slimming Slim Singlet Vest Belt Slim n Body Fit Shaper | Shopee Malaysia' is priced at 2.7995939187463796.
+
+---
+
+### **Product-Related Queries (Rating):**
+
+**Question 1**
+
+- **User**: What is **the rating of** shoulder bag?
+
+- **Bot**: The '1081 PU SLING BAG KULIT leather Casual Beg Tangan Wanita women Shoulder Wallet Purse Travel READY STOCK QQF WHOLESALE | Shopee Malaysia' has a rating of 4.9 stars.
+
+
+**Question 2**
+
+- **User**: Can you find **the rating of** wireless keyboard?
+
+- **Bot**: The 'NIXXOS For iPad10 Wireless Keyboard Ccase for 10.2'' iPad 7th/8th/9th Gen 10.9'' Air4/Air5 2021/2020 Pro 11'' 7-color Backlight Magnetic Keyboard Leather Cover | Shopee Malaysia' has a rating of 4.9 stars.
+
+
+**Question 3**
+
+- **User**: What’s **the rating of** slippers?
+
+- **Bot**: The 'Shark Slipper Accessories EVA Material Is Applicable to Shark Thick Bottom Slippers Shark Fin | Shopee Malaysia' has a rating of 5.0 stars.
+
+
+**Question 4**
+
+- **User**: Tell me **the rating of** shoes.
+
+- **Bot**: The 'Fashion Women Flat Shoes Suede Leather Colth Soft Ladies Flat Heel Working Shoe Pure Colours | Shopee Malaysia' has a rating of 4.9 stars.
+
+
+**Question 5**
+
+- **User**: Find **the rating of** apple pencil!
+
+- **Bot**: The 'Apple Pencil (2nd Generation) | Shopee Malaysia' has a rating of 4.9 stars.
+
+
+**Question 6**
+
+- **User**: Tell us **the rating of** belt!
+
+- **Bot**: The 'Men Slimming Slim Singlet Vest Belt Slim n Body Fit Shaper | Shopee Malaysia' has a rating of 4.8 stars.
+
+---
+
+### **Follow-Up Product Queries:**
+
+**Conversation 1**
+
+- **User**: What’s **the price of** apple pencil?
+
+- **Bot**: I found the product you're looking for! The 'Apple Pencil (2nd Generation) | Shopee Malaysia' is priced at 139.823989935164.
+
+- **User**: What is its rating? *(User can also ask: What is the rating?)*
+
+- **Bot**: The 'Apple Pencil (2nd Generation) | Shopee Malaysia' has a rating of 4.9 stars.
+
+
+**Conversation 2**
+
+- **User**: Tell me **the rating of** the shoulder bag.
+
+- **Bot**: The '1081 PU SLING BAG KULIT leather Casual Beg Tangan Wanita women Shoulder Wallet Purse Travel READY STOCK QQF WHOLESALE | Shopee Malaysia' has a rating of 4.9 stars.
+
+- **User**: How much is its price? *(User can also ask: What about its price?)*
+
+- **Bot**: I found the product you're looking for! The '1081 PU SLING BAG KULIT leather Casual Beg Tangan Wanita women Shoulder Wallet Purse Travel READY STOCK QQF WHOLESALE | Shopee Malaysia' is priced at 4.017214855598254.
+
+
+**Conversation 3**
+
+- **User**: What is **the price of** wireless keyboard?
+
+- **Bot**: I found the product you're looking for! The '10 inch Mini Bluetooth Wireless Keyboard And Mouse Set Air Slim Keyboard For Phone Android Windows Tablet 蓝牙无线键盘 | Shopee Malaysia' is priced at 3.422417927366264.
+
+- **User**: What about its rating? *(User can also ask: Tell me about its rating)*
+
+- **Bot**: The '10 inch Mini Bluetooth Wireless Keyboard And Mouse Set Air Slim Keyboard For Phone Android Windows Tablet 蓝牙无线键盘 | Shopee Malaysia' has a rating of 4.9 stars.
+
+---
+
+### **Product Recommendation Queries:**
+
+Please note that the answers in this section are randomized but are still based on the customer's purchase history. Products that have already been purchased will not be included.
+
+**Note**: In the actual chatbot output, the product titles and prices are displayed in a continuous text format, side by side, rather than as separate lines or in a table. The layout follows a natural conversational flow, where product names and their prices are presented next to each other in a more compact, real-time manner. This format reflects how responses will appear in a live chatbot interaction.
+
+
+**Question 1**
+
+- **User**: Can you give product recommendations for **customer ID** 299?
+
+- **Bot**: Customer 299 last logged in 1 day ago on 2024-10-26 and their most recent checkout was 2 days ago on 2024-10-25.  
+  Based on your purchase history, I recommend these products:
+  
+  title | price_actual
+  
+  Keychain Key Ring Cartoon Keychain Keyfob Portable Party Key chain Free Gift BABY CITY (Shopee Malaysia)  | 0.031141  
+  HIGH CULTURED® Classic Oxford Regular Button-Down Long Sleeve Shirt - 267 (Shopee Malaysia) | 27.995939  
+  10pcs (WHITE/GOLD) KIYOME KINOKI Cleansing Detox Foot Pads Pad Kaki Pembersih Detox (Shopee Malaysia)  | 0.155706
+
+**Question 2**
+
+- **User**: Please provide product recommendations for **customer ID** 126576!
+
+- **Bot**: Customer 126576 last logged in 20 days ago on 2024-10-07 and their most recent checkout was 180 days ago on 2024-04-30.  
+  Based on your purchase history, I recommend these products:
+
+  title | price_actual
+
+  Ribena Cheerpack - Regular (330ml x 6) (Shopee Malaysia) | 4.655609  
+  👍🏻Heavy Duty👍🏻 Car Tyre Tubeless Valve Aluminium /Kepala Tayar Tiub Angin Wheel Nut Sport Rim Nuts Tire Tube Valve TR48E (Shopee Malaysia) | 0.267814  
+  Pashaphone Corded Phone KX-T504 with Big Button Landline Telephone TM Unifi Maxis Office Home Telefon 家用电话 (Shopee Malaysia) | 6.197099
+
+**Question 3**
+
+- **User**: Tell me the product recommendations for **customer ID** 105738.
+
+- **Bot**: Customer 105738 last logged in 30 days ago on 2024-09-27 and their most recent checkout was 91 days ago on 2024-07-28.  
+  Based on your purchase history, I recommend these products:
+
+  title | price_actual
+  
+  Apple iPad 10.9-inch 10th Generation 2022 (Wi-Fi) (Shopee Malaysia) | 653.653797  
+  (Random Color) 1 PCS Classic Pull Flywheel Flash Yo-Yo Toy Multicolor Light Color Flying Saucer Model Luminous (Shopee Malaysia) | 0.183733  
+  Tshirt Dewasa Stand for Palestine / SAVE GAZA (S-XXL) Tshirt Lelaki Perempuan Cotton Lengan Pendek Murah (Shopee Malaysia) | 1.494778
+
+---
+
+### **General Queries (Fallback to DialoGPT):**
+
+- **User**: "Hello!"
+  
+- **User**: "How are you today?"
+  
+- **User**: "What’s the weather like?"
+
+---
+
+## Appendix B: Technical Glossary
+
+| Term                        | Definition                                                                                                                  | Type            | Range/Values                                                                                                 |
+|-----------------------------|------------------------------------------------------------------------------------------------------------------------------|-----------------|--------------------------------------------------------------------------------------------------------------|
+| **API (Application Programming Interface)** | A set of protocols and tools that allow different software systems to communicate, enabling the chatbot to retrieve or send data for processing. | N/A             | N/A                                                                                                          |
+| **Chat History**            | A record of previous exchanges in a conversation, maintained by the chatbot to provide context-aware responses.            | List            | Sequence of user and chatbot messages                                                                        |
+| **Chatbot**                 | A software application that conducts text-based conversations with users, designed to respond to specific queries and provide assistance. | N/A             | N/A                                                                                                          |
+| **Context Management**      | The ability of the chatbot to retain and reference previous information within a conversation, allowing it to understand follow-up questions and provide relevant responses. | Boolean         | True/False                                                                                                   |
+| **Customer Retention**      | The ability of the platform to retain customers over time, often supported by personalized engagement and timely support via the chatbot. | Percentage      | 0-100%                                                                                                       |
+| **Data Synchronization**    | The process of ensuring that the data used by the chatbot (e.g., product details) is kept up-to-date with the main platform’s database. | Boolean         | True/False                                                                                                   |
+| **Entity Extraction**       | The process of identifying key elements in a user’s query, such as product names, order IDs, or customer IDs, to accurately respond to specific requests. | Categorical     | Extracted entities like "product name," "order ID," or "customer ID"                                         |
+| **Fallback Mechanism**      | A process where, if the chatbot cannot understand or respond to a query based on predefined intents or information, it defaults to a general response using the LLM. | Boolean         | True/False                                                                                                   |
+| **FastAPI**                 | A modern web framework for building APIs with Python, known for its high performance and asynchronous capabilities, used here to build the chatbot's backend. | Framework       | N/A                                                                                                          |
+| **Intent Detection**        | The process of identifying a user's goal or purpose in a query (e.g., asking about a product's price or checking an order's status). | Categorical     | Common intents include "product inquiry," "order status," and "general query."                               |
+| **Intent Recognition Accuracy** | The ability of the chatbot to correctly identify the user's purpose (or intent) in a query, expressed as a percentage.        | Percentage      | 0-100%                                                                                                       |
+| **Large Language Model (LLM)**       | A deep learning model trained on vast amounts of text data to generate human-like language, such as DialoGPT, used to produce conversational responses in the chatbot. | Model           | Examples include DialoGPT, BERT, and GPT-3                                                                   |
+| **Machine Learning (ML)**   | A type of artificial intelligence that allows the chatbot to learn from historical data and make predictions or decisions based on patterns. | N/A             | N/A                                                                                                          |
+| **Model Fine-Tuning**       | The process of adjusting a pre-trained model (like DialoGPT) on specific data to make it more responsive to domain-specific queries (e.g., e-commerce). | N/A             | N/A                                                                                                          |
+| **Multilingual Support**    | The capability of the chatbot to understand and respond in multiple languages, enhancing accessibility for a global customer base. | Boolean         | True/False                                                                                                   |
+| **Natural Language Processing (NLP)** | A field of artificial intelligence focused on the interaction between computers and humans using natural language, allowing the chatbot to understand and respond to human language. | N/A             | N/A                                                                                                          |
+| **Order Tracking**          | The process by which the chatbot provides information on a customer’s order status based on an order ID.                   | Boolean         | True/False                                                                                                   |
+| **Personalization**         | The chatbot's ability to tailor responses based on customer history, preferences, or past interactions, creating a customized experience. | Boolean         | True/False                                                                                                   |
+| **Product Inquiry**         | A type of query where a user asks about details of a product, such as price or availability.                               | Categorical     | Price, rating, availability                                                                                  |
+| **Product Recommendation**  | A feature where the chatbot suggests products to a customer based on their purchase history or similar customer profiles.    | Categorical     | Lists of recommended product names and prices                                                                |
+| **Rate Limiting**           | A method of controlling the number of requests a user can make to the chatbot’s API within a certain timeframe to prevent server overload. | Integer         | Set limit of requests per minute or hour                                                                     |
+| **Response Time**           | The time taken by the chatbot to generate and display a response after receiving a user’s input, used as a measure of efficiency. | Float (seconds) | Varies based on server load and query complexity                                                             |
+| **Scalability**             | The chatbot's capability to handle an increasing number of users or interactions without a drop in performance, especially during peak usage times. | N/A             | N/A                                                                                                          |
+| **Training Data**           | The dataset used to train the chatbot’s machine learning models to recognize intents, entities, and customer behavior patterns. | Dataset         | Product details, order data, customer interactions                                                           |
+| **User Feedback**           | Information provided by users regarding their experience with the chatbot, used to refine responses and improve performance. | Integer (1-5)   | Rating scale from 1 (poor) to 5 (excellent)                                                                  |
+
