@@ -1,3 +1,5 @@
+# Table of Contents
+
 1. [What Is the Project Overview?](#what-is-the-project-overview)
 - This section provides a summary of the project's purpose, key phases, and overall approach to improving customer retention and lifetime value through data science and machine learning.
 
