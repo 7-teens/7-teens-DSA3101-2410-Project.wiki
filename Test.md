@@ -2,7 +2,7 @@
 
 # 1. Exploratory Data Analysis (EDA)
 
-## Step 1.1: Import Libraries
+## Step 1.1 Import Libraries
 We begin by importing the essential Python libraries that will be used for data manipulation, visualization, and data analysis. Each library has a unique purpose:
 - **pandas**: A powerful data manipulation library that helps in loading, transforming, and analyzing datasets.
 - **matplotlib.pyplot**: A foundational plotting library for creating static, interactive, and animated visualizations.
@@ -19,7 +19,7 @@ warnings.filterwarnings('ignore')  # Suppress any warning messages for clean out
 
 ---
 
-## Step 1.2: Loading Datasets
+## Step 1.2 Loading Datasets
 In this section, we load multiple datasets into **pandas DataFrames**. Each dataset represents a unique component of our data analysis.
 - **customer_data**: Contains customer information specifically for Singapore-based customers.
 - **orders_data**: Records the details of each order placed, including timestamps and product/customer information.
@@ -41,7 +41,7 @@ marketing_data = pd.read_csv('../Cleaned_Datasets/synthetic_marketing_data.csv')
 
 ---
 
-## Step 1.3: Exploratory Data Analysis (EDA) Function
+## Step 1.3 Exploratory Data Analysis (EDA) Function
 To gain a preliminary understanding of each dataset, we define a function called `basic_eda()` that performs basic EDA steps on any input dataset.
 
 This function performs the following actions for each dataset:
@@ -97,7 +97,7 @@ def basic_eda(data, dataset_name):
 ```
 ---
 
-## Step 1.4: Running EDA on Each Dataset
+## Step 1.4 Running EDA on Each Dataset
 Finally, we apply the `basic_eda()` function to each dataset to get an overview of its structure, quality, and initial insights. This step is essential to understand each dataset individually before diving deeper into analysis.
 
 ```python
@@ -122,7 +122,7 @@ import re
 
 ---
 
-## Step 2.1: Handle Missing Values
+## Step 2.1 Handle Missing Values
 
 ### Customer Data
 - **Replace Special Values**: We replace "Never open" and "Never checkout" in relevant columns with 0 to signify that these customers haven't opened or checked out in recent time periods.
@@ -231,7 +231,7 @@ shopee_sales_data['order_time'] = pd.to_datetime(shopee_sales_data['order_time']
 
 ## Step 2.3 Feature Engineering
 
-#### Customer Data: Calculate Total Engagement Counts
+### Customer Data: Calculate Total Engagement Counts
 We sum the engagement counts for each time period (last 10, 30, and 60 days) to create cumulative engagement metrics for open, login, and checkout counts.
 
 ```python
@@ -319,12 +319,13 @@ print("\nCleaned Campaign Data Sample:\n", campaign_data.head())
 print("\nCleaned Marketing Data Sample:\n", marketing_data.head())  
 ```
 
-# Step 3: Calculating the Churn Rate
+# 3. Calculating the Churn Rate
 
-### Load and Prepare Data
+## Load and Prepare Data
 - We load the `orders.csv` data and parse the `order_time` column as a datetime object for accurate date manipulations.
 - We extract the month from `order_time` as a period (Year-Month) to facilitate monthly analyses.
 
+```python
 import pandas as pd  
 import matplotlib.pyplot as plt  
 from datetime import datetime  
@@ -333,11 +334,11 @@ import seaborn as sns
 orders = pd.read_csv('../Cleaned_Datasets/orders.csv')  
 orders['order_time'] = pd.to_datetime(orders['order_time'], errors='coerce')  
 orders['order_month'] = orders['order_time'].dt.to_period('M')  
+```
 
 ---
-# 3. Calculating the Churn Rate
 
-## Step 3.1: Identify the First Purchase Month for Each Customer
+## Step 3.1 Identify the First Purchase Month for Each Customer
 - **First Purchase Month**: We calculate the first purchase month for each customer by grouping the orders data by `customer_id` and finding the minimum order date (`order_time`).
 - The result is a series where each customer ID maps to their first purchase month.
 
@@ -348,7 +349,7 @@ orders['first_purchase_month'] = orders['customer_id'].map(first_purchase)
 
 ---
 
-## Step 3.2: Define a Function to Check Customer Activity in a Given Month
+## Step 3.2 Define a Function to Check Customer Activity in a Given Month
 - **Function `is_active_in_month`**: This function checks if a customer was active (i.e., placed an order) within a specific month, considering a cutoff period of 60 days.
   - **Parameters**: Takes in `customer_id`, `month`, `orders` dataset, and `cutoff_days`.
   - **Cutoff Date**: Calculated by subtracting `cutoff_days` from the month.
@@ -369,7 +370,7 @@ def is_active_in_month(customer_id, month, orders, cutoff_days=60):
 ```
 ---
 
-## Step 3.3: Initialize Monthly Churn Rate Calculation
+## Step 3.3 Initialize Monthly Churn Rate Calculation
 - **Dictionary `monthly_churn_rates`**: Stores churn rates for each month in a dictionary format, where keys are months, and values are churn rates.
 - We extract a sorted list of unique months in `order_month` to iterate over each month in chronological order.
 
@@ -380,7 +381,7 @@ months = sorted(orders['order_month'].unique())
 
 ---
 
-## Step 3.4: Calculate Churn Rate for Each Month
+## Step 3.4 Calculate Churn Rate for Each Month
 - For each month (starting from the second month):
   - **Previous and Current Month**: Define the previous and current months for comparison.
   - **Active Customers in Previous and Current Month**:
@@ -417,7 +418,7 @@ for i in range(1, len(months)):
 
 ---
 
-## Step 3.5: Display and Visualize Monthly Churn Rates
+## Step 3.5 Display and Visualize Monthly Churn Rates
 - **Display Churn Rates**: Print the dictionary `monthly_churn_rates` to view calculated churn rates for each month.
 - **Visualization**: Plot a bar chart of monthly churn rates using a viridis color palette, with labels on each bar for clarity.
 
@@ -613,7 +614,7 @@ Implementing these recommendations will address the specific churn issues highli
 
 # 4. Comprehensive Analysis of Customer Retention Rates
 
-# 4.1: Analyzing Monthly Customer Retention Rates
+# 4.1 Analyzing Monthly Customer Retention Rates
 
 In this step, we analyze monthly retention rates using a cohort analysis. This approach helps us understand customer retention trends by tracking each customer's purchase behavior from their first purchase month.
 
@@ -691,6 +692,205 @@ plt.ylabel("Cohort (First Purchase Month)")
 plt.show()  
 ```
 <img width="908" alt="image" src="https://github.com/user-attachments/assets/e7747845-a954-49c4-87d5-48108343a2f7">
+
+---
+
+## Analysis of Monthly Customer Retention Rates
+
+The heatmap visualization displays the monthly retention rates for different customer cohorts, defined by the month of their first purchase. Each row represents a unique cohort based on the first purchase month (from January 2019 to December 2019), and each column represents subsequent months in which these customers made repeat purchases. The retention rates, expressed as percentages, indicate the proportion of customers from each cohort who returned in subsequent months.
+
+### Why Analyzing First Purchase Cohorts is Important
+
+Analyzing first purchase cohorts provides valuable insights into customer retention trends over time. By grouping customers based on the month of their first purchase, we can track how effectively the retention strategy encourages repeat engagement in subsequent months. Cohort analysis helps identify patterns in customer behavior, uncover issues with long-term loyalty, and evaluate the effectiveness of retention efforts. Additionally, this approach highlights whether specific months or marketing campaigns are more successful at attracting and retaining customers, allowing for targeted improvements in retention strategies.
+
+### General Observations
+1. **Initial Cohort Engagement**: The first month after the initial purchase typically shows a strong retention rate only in specific cohorts, such as January 2019 (72%), July 2019 (85%), and August 2019 (100%). However, even in these cohorts, the retention rate tends to decrease over time, indicating diminishing engagement as the months progress.
+2. **Cohort Retention Decay**: As time progresses, there is a clear decay in retention rates across cohorts. For example, the January 2019 cohort starts with a 72% retention rate in February 2019, which gradually declines to 44% by December 2019.
+3. **Low Retention for Later Cohorts**: Later cohorts (e.g., from September 2019 onward) display lower retention rates. For instance, the retention rate for the September 2019 cohort drops to 0% in October and remains at 0% in both November and December 2019.
+
+### Key Insights
+1. **Early Cohorts Show Strong Initial Retention**: Cohorts such as January, February, and March 2019 maintain relatively higher retention rates over a few months. For instance, the March 2019 cohort has a retention rate of 100% in the first month and maintains a reasonable rate (51%) even three months after the initial purchase. Similarly, the February 2019 cohort has a retention rate of 100% in the first month and maintains a reasonable rate (55%) even four months after the initial purchase.
+2. **Retention Drops Rapidly Over Time**: Across all cohorts, there is a noticeable decline in retention rates within a few months. This suggests that while customers initially engage with repeat purchases, maintaining engagement becomes challenging over longer periods.
+3. **Retention Stability for August 2019 Cohort**: The August 2019 cohorts display unique retention patterns. It shows a high retention rate of 100% in the second and third months of repeat purchases, and still mantain 30-40% customer by the end of the year. These patterns suggest that certain factors in August may have contributed to stronger customer retention during these months.
+4. **Challenges in Retaining Later Cohorts**: The retention rates for cohorts starting from September 2019 are particularly low, with most rates falling to 0% within a few months. This drop could imply seasonal trends, diminishing customer interest, or issues with the retention strategy.
+
+---
+
+## Summary of Effectiveness of Current Retention Strategy
+
+The current retention strategy appears **partially effective** but lacks long-term engagement capabilities. While initial retention rates for some early cohorts are relatively strong, there is a significant decline within a few months, with some cohorts showing retention rates as low as 0% just a few months after their initial purchase. This trend indicates that the retention strategy may successfully attract customers initially but struggles to maintain their interest over time.
+
+- **Effective Elements**: The strategy is effective in engaging customers initially, as seen with high retention rates within the first few months (e.g., 72% -73% for January 2019). This suggests that initial promotions, onboarding, or first-purchase incentives are working well.
+- **Ineffective Elements**: The rapid decline in retention across most cohorts implies that the strategy is not fostering long-term loyalty or repeat purchases beyond a few months. Additionally, the very low retention rates for later cohorts indicate that the strategy may not be adapting effectively to changing customer needs or seasonal demands.
+
+---
+
+## Recommendations for Further Action
+
+To improve long-term retention and address the observed issues, the following recommendations are proposed, with each strategy prioritized to maximize impact:
+
+1. **Implement a Personalized Engagement Strategy (High Priority)**:
+   - **Objective**: Enhance customer experience by tailoring engagement to individual preferences, behaviors, and demographics.
+   - **Approach**:
+     - Analyze characteristics of cohorts with higher retention rates (e.g., January 2019, July 2019, August 2019) to identify factors contributing to repeat purchases.
+     - Segment customers based on factors such as purchasing frequency, product preferences, age group, and demographics, and create customized marketing messages that resonate with each segment.
+     - Offer personalized recommendations, reminders, and exclusive promotions based on customer history. For instance, send tailored follow-up messages featuring complementary products or recommend items based on past purchases to increase relevance and engagement.
+   - **Implementation**:
+     - Use a customer relationship management (CRM) system or data analytics platform to track and segment customer data. Automated workflows can then deliver personalized content and offers to each segment.
+     - Regularly monitor the engagement rates of each personalized campaign to assess its impact on retention and make iterative improvements.
+
+2. **Introduce a Loyalty Program (High Priority)**:
+   - **Objective**: Encourage repeat purchases by rewarding customers for their continued engagement and loyalty.
+   - **Approach**:
+     - Design a tiered loyalty program that offers points for each purchase, allowing customers to accumulate rewards over time. Points can be redeemed for discounts, exclusive offers, or other benefits.
+     - Structure the program to incentivize monthly engagement, with additional benefits for milestones such as the third, sixth, or twelfth month of repeat purchases.
+     - Consider offering exclusive early access to new products, special discounts on birthdays, or VIP benefits for higher-tier customers to foster a sense of exclusivity.
+   - **Implementation**:
+     - Launch the loyalty program with a targeted email and social media campaign to create awareness among existing customers. Include a clear explanation of the benefits and how customers can participate.
+     - Track key performance indicators (KPIs) such as loyalty program enrollment, average order frequency, and retention rates within loyalty program tiers to evaluate effectiveness. Periodically adjust rewards based on customer preferences and feedback.
+
+3. **Conduct Post-Purchase Follow-Ups (Medium Priority)**:
+   - **Objective**: Reinforce customer relationships and encourage repeat purchases by engaging customers after each transaction.
+   - **Approach**:
+     - Set up automated post-purchase emails to thank customers, request feedback, and offer recommendations for related products. Personalize these messages with the customer’s name and relevant purchase details to add a personal touch.
+     - Schedule follow-up emails at regular intervals after a purchase (e.g., two weeks and one month later) to maintain engagement. Include discount codes or loyalty points in these follow-ups as an incentive for additional purchases.
+     - Consider using SMS or in-app notifications for more immediate engagement, especially for high-value customers or those who haven’t returned within a specified time.
+   - **Implementation**:
+     - Integrate post-purchase follow-up workflows into the CRM or email marketing platform, ensuring that each touchpoint is automated for efficiency.
+     - Monitor open and click-through rates on post-purchase communications to identify which messages are most effective at driving retention. Use this data to refine follow-up content and optimize timing.
+
+4. **Experiment with Customer Reactivation Campaigns (Medium Priority)**:
+   - **Objective**: Win back inactive customers by offering incentives that encourage them to make repeat purchases.
+   - **Approach**:
+     - Create targeted reactivation campaigns for customers who have not engaged within a specified period, such as three or six months. Offer discounts, exclusive promotions, or bundled deals as incentives to return.
+     - Segment inactive customers based on previous purchase history, last engagement date, or total lifetime value. Tailor the messaging to reflect the customer's previous relationship with the brand.
+     - Use language that emphasizes a sense of missed opportunity, such as “We miss you!” or “Come back for exclusive offers,” to make the message more compelling.
+   - **Implementation**:
+     - Schedule reactivation campaigns periodically and test different incentives (e.g., percentage discounts versus free shipping) to determine which offer yields the highest re-engagement rate.
+     - Track the success of reactivation efforts by measuring conversion rates, revenue from reactivated customers, and subsequent retention rates. Use these insights to continuously refine reactivation strategies.
+
+5. **Analyze Seasonality and Adjust Marketing for Later Cohorts (Medium Priority)**:
+   - **Objective**: Enhance retention strategies by aligning marketing efforts with seasonal trends and customer behaviors specific to certain times of the year.
+   - **Approach**:
+     - Examine retention trends across cohorts to identify potential seasonal variations. For example, lower retention in cohorts starting from September 2019 may indicate a need for holiday-specific engagement strategies in later months.
+     - Develop seasonal marketing campaigns tailored to each cohort’s unique characteristics and the time of year. For instance, holiday promotions or back-to-school offers may resonate more with certain cohorts.
+     - Consider implementing a proactive marketing strategy that begins before anticipated drop-off periods, with special discounts, holiday bundles, or exclusive offers timed to coincide with known retention declines.
+   - **Implementation**:
+     - Set up seasonal campaigns in advance to ensure they are timely and relevant to customer needs. Utilize data from previous seasonal trends to optimize campaign timing and messaging.
+     - Evaluate each seasonal campaign’s impact on retention rates and use the findings to improve future seasonal marketing efforts. Continuously adjust campaigns based on customer feedback and engagement data.
+
+6. **Invest in Product Quality and Customer Service (Foundational)**:
+   - **Objective**: Ensure that every customer interaction is positive, as excellent product quality and customer support can indirectly contribute to retention.
+   - **Approach**:
+     - Conduct regular quality checks and customer satisfaction surveys to identify any issues with product quality or delivery. Address negative feedback promptly to demonstrate a commitment to customer satisfaction.
+     - Offer responsive and accessible customer support options, such as live chat, email support, and self-service resources, to assist customers throughout their purchasing journey.
+     - Train customer support teams to prioritize customer retention by following up on resolved issues, offering discounts or apologies as necessary, and maintaining a professional, helpful demeanor.
+   - **Implementation**:
+     - Establish a feedback loop between customer service and the product team to address frequently reported issues and make improvements.
+     - Monitor customer satisfaction metrics, such as Net Promoter Score (NPS) and customer reviews, to assess how product quality and customer service impact retention. Aim to maintain high satisfaction scores, as this contributes to long-term customer loyalty.
+
+These recommendations aim to address both short-term and long-term retention challenges. By prioritizing personalized engagement and loyalty incentives, the business can foster sustained customer interest and improve monthly retention rates across cohorts.
+
+---
+
+# 4.2 Analyzing Customer Retention Rates by Age
+
+In this step, we examine customer retention rates across different age groups. By grouping customers by age and calculating retention rates for each group, we can gain insights into how customer loyalty varies by age demographics.
+
+## Step 1: Load Customer Data
+First, we load the `customer_data` dataset, which includes details about each customer, including their age. This data will be used to assign each customer to an age group.
+
+```python
+import pandas as pd  
+import matplotlib.pyplot as plt  
+import seaborn as sns  
+import math  
+
+customer_data = pd.read_csv('../Cleaned_Datasets/customers_sg.csv')  
+```
+
+---
+
+## Step 2: Define Age Groups
+We define age bins and labels to categorize customers into different age groups. This helps segment customers by age for cohort analysis.
+
+```python
+age_bins = [0, 18, 24, 34, 44, 54, 64, 100]  
+age_labels = ['Under 18', '18-24', '25-34', '35-44', '45-54', '55-64', '65+']  
+
+customer_data['age_group'] = pd.cut(customer_data['age'], bins=age_bins, labels=age_labels, right=False)  
+```
+---
+
+## Step 3: Merge Age Group Data with Orders Data
+We merge the age group data from `customer_data` into `orders_data` using `customer_id` as the key. This adds the `age_group` column to `orders_data`, enabling us to analyze retention rates by age group.
+
+```python
+orders_data = pd.merge(orders_data, customer_data[['customer_id', 'age_group']], on='customer_id', how='left')  
+```
+
+---
+
+## Step 4: Prepare Data for Visualization
+To ensure a consistent order in the visualization, we set `age_group` as a categorical variable in the desired order. We also filter `age_labels` to include only age groups present in `orders_data`.
+
+```python
+orders_data['age_group'] = pd.Categorical(orders_data['age_group'], categories=age_labels, ordered=True)  
+orders_data = orders_data.sort_values(by='age_group')  
+unique_age_groups = [group for group in age_labels if group in orders_data['age_group'].unique()]  
+```
+
+---
+
+## Step 5: Set Up Subplots for Retention Rate Heatmaps
+To display retention rates for each age group, we set up a subplot grid with two columns per row. The number of rows is determined based on the number of unique age groups, and we flatten the grid for easy indexing.
+
+```python
+num_groups = len(unique_age_groups)  
+rows = math.ceil(num_groups / 2)  
+
+fig, axes = plt.subplots(rows, 2, figsize=(20, rows * 6))  
+axes = axes.flatten()  
+```
+
+---
+
+## Step 6: Calculate and Plot Retention Rates for Each Age Group
+For each age group:
+- Filter orders to include only customers within the current age group.
+- Calculate retention rates by cohort by grouping data by `first_purchase` and `order_month`.
+- Calculate cohort sizes to establish initial customer counts for each cohort.
+- Calculate retention rates as the percentage of customers in each cohort who made repeat purchases in subsequent months.
+- Plot a heatmap showing retention rates for the current age group.
+
+```python
+for i, group in enumerate(unique_age_groups):  
+    group_orders = orders_data[orders_data['age_group'] == group]  
+
+    cohort_counts = group_orders.drop_duplicates(subset=['customer_id', 'order_month']).groupby(['first_purchase', 'order_month']).size().unstack(fill_value=0)  
+    cohort_sizes = cohort_counts.apply(lambda x: x[x > 0].iloc[0] if x[x > 0].any() else 0, axis=1)  
+    retention = cohort_counts.divide(cohort_sizes, axis=0).fillna(0)  
+
+    sns.heatmap(retention, annot=True, fmt=".0%", cmap="coolwarm", ax=axes[i])  
+    axes[i].set_title(f"Retention Rates by Age Group: {group}", fontsize=14, fontweight='bold')  
+    axes[i].set_xlabel("Month of Repeat Purchase")  
+    axes[i].set_ylabel("Cohort (First Purchase Month)")  
+```
+
+---
+
+### Step 7: Hide Unused Subplots and Add Title
+If there is an odd number of age groups, some subplots may remain unused. We hide these unused subplots and add a main title for the entire plot.
+
+```python
+for j in range(i + 1, len(axes)):  
+    fig.delaxes(axes[j])  
+
+plt.suptitle("Retention Rates by Age", fontsize=25, fontweight='bold', y=1)  
+plt.subplots_adjust(top=0.3)  
+plt.tight_layout()  
+plt.show()  
+```
 
 ---
 
