@@ -1,3 +1,5 @@
+# Project Overview, Objectives, and Success Criteria for Enhancing Customer Retention and CLV in E-Commerce
+
 ## Project Overview
 This project seeks to empower an e-commerce business with the insights needed to enhance customer retention and optimize Customer Lifetime Value (CLV), driving long-term profitability and competitive advantage. Given the fast-paced and highly competitive nature of e-commerce, understanding customer behavior, identifying at-risk customers, and deploying strategies to engage these customers effectively over time are crucial to sustained growth and maximizing revenue.
 
@@ -12,7 +14,7 @@ To achieve these goals, the project will focus on analyzing customer churn rates
    
 2. **Data and Analytics Teams**  
    - **Needs**: Comprehensive data on customer lifetime value and churn metrics for analysis, enabling accurate tracking of retention initiatives' effectiveness.
-   - **Success Criteria**: Implementation of reliable CLV and churn models segmented by customer demographics, engagement, and campaign type, allowing precise monitoring and evaluation.
+   - **Success Criteria**: Implementation of reliable churn and CLV calculations segmented by customer demographics, engagement, and campaign type, allowing precise monitoring and evaluation.
 
 3. **Product and Customer Experience Teams**  
    - **Needs**: Understanding of key drivers behind customer loyalty to improve the overall user experience and ensure alignment with customer needs.
@@ -44,7 +46,7 @@ To achieve these goals, the project will focus on analyzing customer churn rates
 
 ---
 
-### Project Scope
+## Project Scope
 
 1. **Calculate Monthly Customer Churn Rate**  
    - **Objective**: Detect patterns of customer attrition to uncover periods with heightened churn risk, enabling proactive retention strategies.
