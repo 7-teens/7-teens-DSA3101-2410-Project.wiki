@@ -444,7 +444,7 @@ plt.show()
 ```
 <img width="909" alt="image" src="https://github.com/user-attachments/assets/f780d187-16be-47a5-8d93-60c559253d40">
 
-<img width="954" alt="image" src="https://github.com/user-attachments/assets/d178507a-2e77-4ca4-8b0d-45f0884022fe">
+![image](https://github.com/user-attachments/assets/14096445-f3f3-45f0-8dfd-403caea180da)
 
 ---
 
@@ -691,7 +691,7 @@ plt.xlabel("Month of Repeat Purchase")
 plt.ylabel("Cohort (First Purchase Month)")  
 plt.show()  
 ```
-<img width="908" alt="image" src="https://github.com/user-attachments/assets/e7747845-a954-49c4-87d5-48108343a2f7">
+![image](https://github.com/user-attachments/assets/c84d274c-fd25-44bd-a863-86d30ceae77e)
 
 ---
 
@@ -892,9 +892,7 @@ plt.tight_layout()
 plt.show()  
 ```
 
-<img width="911" alt="image" src="https://github.com/user-attachments/assets/205e598d-8cee-4e77-871e-4d70b39c46f9">
-
-<img width="922" alt="image" src="https://github.com/user-attachments/assets/e31aa219-f994-429b-91dd-c2230aba4918">
+![image](https://github.com/user-attachments/assets/cd528b9c-5b3f-4e61-b3a3-5f3cc2776dc7)
 
 ---
 ## Analysis of Retention Rates Based on Age
