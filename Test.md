@@ -1967,4 +1967,453 @@ Therefore, in the next step, we will conduct a **detailed CLV analysis segmented
 
 ---
 
+# 5.2 Analyzing Customer Lifetime Value (CLV) by Age
+
+In this step, we analyze Customer Lifetime Value (CLV) across different age groups. This breakdown helps us understand how customer value varies by age, offering insights into customer behavior and potential targeting strategies for each demographic.
+
+## Step 1: Load Data and Prepare Sales Data
+We load the `customer_data`, `orders_data`, and `products_cleaned` datasets. By merging `orders_data` with `products_cleaned`, we obtain the `price_actual` for each product in `sales_data`.
+
+```python
+import pandas as pd  
+import matplotlib.pyplot as plt  
+import seaborn as sns  
+import warnings  
+warnings.filterwarnings('ignore')  
+
+customer_data = pd.read_csv('../Cleaned_Datasets/customers_sg.csv')  
+orders_data = pd.read_csv('../Cleaned_Datasets/orders.csv')  
+products_cleaned = pd.read_csv('../Cleaned_Datasets/products.csv')  
+
+sales_data = pd.merge(orders_data, products_cleaned[['product_id', 'price_actual']], on='product_id', how='left')  
+sales_data.head()  
+```
+
+---
+
+## Step 2: Define Age Groups
+We create age groups by defining bins and labels, then assign each customer to an age group based on the `age` column in `customer_data`.
+
+```python
+bins = [0, 18, 24, 34, 44, 54, 64, 100]  
+labels = ['Under 18', '18-24', '25-34', '35-44', '45-54', '55-64', '65+']  
+customer_data['age_group'] = pd.cut(customer_data['age'], bins=bins, labels=labels, right=False)  
+```
+
+We merge this age group information with `sales_data` on `customer_id`.
+
+```python
+sales_data = sales_data.merge(customer_data[['customer_id', 'age_group']], on='customer_id', how='left')  
+```
+
+---
+
+## Step 3: Calculate Revenue Per Order
+Revenue per order is calculated by subtracting any `additional_discount` from the `price_actual`.
+
+```python
+sales_data['revenue'] = sales_data['price_actual'] - sales_data['additional_discount']  
+```
+
+---
+
+## Step 4: Aggregate Data by Age Group
+We calculate total revenue and total unique purchases for each age group. From this, we derive the **Average Purchase Value (APV)** by dividing `total_revenue` by `total_purchases`.
+
+```python
+age_grouped = sales_data.groupby('age_group').agg(  
+    total_revenue=('revenue', 'sum'),  
+    total_purchases=('order_id', 'nunique')  
+).reset_index()  
+
+age_grouped['average_purchase_value'] = age_grouped['total_revenue'] / age_grouped['total_purchases']  
+```
+
+---
+
+## Step 5: Calculate Average Purchase Frequency (APF)
+We determine **Average Purchase Frequency (APF)** by calculating the mean number of purchases per customer within each age group.
+
+```python
+purchases_per_customer = sales_data.groupby(['customer_id', 'age_group'])['order_id'].nunique().reset_index()  
+average_purchase_frequency = purchases_per_customer.groupby('age_group')['order_id'].mean().reset_index()  
+average_purchase_frequency.rename(columns={'order_id': 'average_purchase_frequency'}, inplace=True)  
+```
+
+This result is merged with `age_grouped`.
+
+```python
+age_grouped = age_grouped.merge(average_purchase_frequency, on='age_group', how='left')  
+```
+
+---
+
+## Step 6: Calculate Average Customer Lifespan
+We calculate each customer’s lifespan (in days) based on their first and last purchase dates and determine the average lifespan in years for each age group.
+
+```python
+sales_data['order_time'] = pd.to_datetime(sales_data['order_time'], errors='coerce')  
+customer_lifespans = sales_data.groupby(['customer_id', 'age_group'])['order_time'].agg(['min', 'max']).reset_index()  
+customer_lifespans['lifespan'] = (customer_lifespans['max'] - customer_lifespans['min']).dt.days  
+
+average_customer_lifespan = customer_lifespans.groupby('age_group')['lifespan'].mean().reset_index()  
+average_customer_lifespan['average_customer_lifespan_years'] = average_customer_lifespan['lifespan'] / 365  
+```
+
+The result is merged with `age_grouped`.
+
+```python
+age_grouped = age_grouped.merge(average_customer_lifespan[['age_group', 'average_customer_lifespan_years']], on='age_group', how='left')  
+```
+
+---
+
+## Step 7: Calculate Customer Lifetime Value (CLV) by Age Group
+Using **Average Purchase Value (APV)**, **Average Purchase Frequency (APF)**, and **Average Customer Lifespan (ACL)**, we calculate **Customer Lifetime Value (CLV)** for each age group.
+
+```python
+age_grouped['customer_lifetime_value'] = (  
+    age_grouped['average_purchase_value'] *  
+    age_grouped['average_purchase_frequency'] *  
+    age_grouped['average_customer_lifespan_years']  
+)  
+```
+
+We then output the key metrics for each age group.
+
+```python
+print(age_grouped[['age_group', 'total_revenue', 'total_purchases', 'average_purchase_value',  
+                   'average_purchase_frequency', 'average_customer_lifespan_years',  
+                   'customer_lifetime_value']])  
+```
+
+---
+
+## Step 8: Visualize Metrics by Age Group
+To gain insights, we plot the key metrics by age group using a 2x2 grid layout. Metrics plotted include **Average Purchase Value**, **Average Purchase Frequency**, **Average Customer Lifespan**, and **Customer Lifetime Value**.
+
+```python
+fig, axes = plt.subplots(2, 2, figsize=(16, 12))  
+fig.patch.set_facecolor('white')  
+```
+
+Each metric is plotted using a bar plot, with labeled values for clarity.
+
+```python
+plt.suptitle("Customer Lifetime Value (CLV) by Age Group", fontsize=25, fontweight='bold', y=1)  
+plt.subplots_adjust(top=0.3)  
+plt.tight_layout()  
+plt.show()  
+```
+
+<img width="563" alt="image" src="https://github.com/user-attachments/assets/a8c13a4c-582f-48f3-8b42-e4718af77458">
+
+![image](https://github.com/user-attachments/assets/d7f68568-7e94-4dc0-b727-9d35ce6da365)
+
+---
+
+## Analysis of Customer Lifetime Value (CLV) Based on Age Group
+
+Analyzing **Customer Lifetime Value (CLV)** based on age group provides insights into which age segments bring the highest value to the company and which may require different engagement strategies. By examining metrics like average purchase value, purchase frequency, customer lifespan, and CLV for each age group, we can identify high-value segments and opportunities for improvement in customer engagement and retention.
+
+---
+
+### General Observations
+
+1. **Average Purchase Value (APV) by Age Group**:
+   - The **65+ age group** has the highest average purchase value at $47.85, which suggests they are inclined to make fewer but higher-value purchases.
+   - The **Under 18** age group has the lowest APV at $18.33, possibly due to lower spending power or different purchasing preferences.
+   - **Interpretation**: High APV in older age groups indicates a potential to enhance engagement among these customers with premium or high-value offerings.
+
+2. **Average Purchase Frequency (APF) by Age Group**:
+   - The **25-34** age group shows the highest purchase frequency at 15.79 purchases per year, indicating a highly engaged segment.
+   - In contrast, the **Under 18** and **65+** age groups exhibit very low purchase frequencies (0.15 and 0.20, respectively).
+   - **Interpretation**: Younger customers may have limited spending frequency, while older customers might benefit from incentives to increase engagement frequency.
+
+3. **Average Customer Lifespan by Age Group**:
+   - The **25-34** age group also has the longest customer lifespan at 0.65 years, while the **65+** group has the shortest at 0.54 years.
+   - **Interpretation**: The 25-34 age group not only engages frequently but also maintains a longer relationship with the brand, making them a crucial demographic for CLV.
+
+4. **Customer Lifetime Value (CLV) by Age Group**:
+   - The **25-34** age group has the highest CLV at $375.94, followed by the 35-44 age group at $272.61.
+   - The **Under 18** and **65+** age groups contribute the lowest CLV values at $1.58 and $5.26, respectively.
+   - **Interpretation**: The highest CLV in the 25-34 age group indicates this demographic as a prime target for retention strategies, while the lower CLV in older and younger age groups suggests potential areas to enhance value through tailored engagement.
+
+---
+
+### Key Insights
+
+1. **High Value in the 25-34 Age Group**: The 25-34 age group shows strong engagement, high purchase frequency, and the longest customer lifespan, leading to the highest CLV. This segment is highly valuable and should be prioritized for sustained engagement.
+
+2. **Opportunities to Improve CLV for Younger and Older Age Groups**: The Under 18 and 65+ age groups exhibit low engagement levels, short lifespans, and minimal CLV contributions. Targeted strategies are needed to drive engagement and increase their overall value.
+
+3. **Potential to Increase APF in the 65+ Age Group**: While the 65+ group has a high average purchase value, their low purchase frequency limits their CLV. Introducing incentives to increase their purchase frequency could enhance their overall lifetime value.
+
+---
+
+## Summary of Effectiveness of Current Retention Strategy
+
+The current retention strategy appears to be **highly effective for the 25-34 age group** but **less effective for younger and older age segments**. While the brand successfully engages the 25-34 demographic with frequent purchases and longer relationships, it struggles to maintain similar engagement levels among the Under 18 and 65+ age groups.
+
+- **Effective Aspects**:
+   - The strategy effectively engages the 25-34 demographic, yielding the highest CLV due to strong purchase frequency and customer lifespan.
+   - The 35-44 age group also shows relatively high CLV, benefiting from similar engagement and retention efforts.
+
+- **Ineffective Aspects**:
+   - The retention approach does not sufficiently engage the Under 18 and 65+ age groups, leading to low CLV in these segments.
+   - Limited focus on incentivizing higher purchase frequency in older customers or enhancing the spending power of younger customers contributes to lower value in these demographics.
+
+Overall, while the strategy demonstrates success in key demographics, addressing gaps in engagement with younger and older customers could enhance overall brand value.
+
+---
+
+## Recommendations for Further Action
+
+1. **Tailor Loyalty Programs for Different Age Segments**:
+   - **Goal**: Increase engagement and CLV across all age groups.
+   - **Action**: Implement age-specific loyalty programs. For instance, the 25-34 and 35-44 groups could receive tiered benefits that reward frequent purchases, while the 65+ group might benefit from a referral incentive program encouraging family shopping.
+   - **Priority**: High — segmenting loyalty programs ensures relevance across diverse demographics, maximizing engagement and value.
+
+2. **Introduce Educational Campaigns for Younger Customers (Under 18)**:
+   - **Goal**: Foster early brand affinity and improve engagement with younger customers.
+   - **Action**: Run campaigns that emphasize educational content, product tutorials, or loyalty rewards targeting younger customers to build early connections and increase APF.
+   - **Priority**: Medium — fostering early brand engagement with young customers can build long-term loyalty.
+
+3. **Incentivize Frequent Purchases in Older Age Groups (65+)**:
+   - **Goal**: Increase purchase frequency and CLV in the 65+ age group.
+   - **Action**: Offer special incentives or discounts for repeat purchases within a certain period to encourage higher frequency among older customers.
+   - **Priority**: Medium — by addressing the low APF in the 65+ group, this action can increase CLV in a segment with high spending potential.
+
+4. **Regularly Track CLV by Age Segment**:
+   - **Goal**: Continuously monitor the effectiveness of retention strategies across age groups.
+   - **Action**: Develop a dashboard to track CLV metrics segmented by age, allowing timely adjustments to strategies based on real-time insights.
+   - **Priority**: High — ongoing tracking supports data-driven adjustments, optimizing retention efforts across all age groups.
+
+5. **Develop Personalized Marketing for High-Value Segments (25-34)**:
+   - **Goal**: Sustain high engagement in the 25-34 segment to maintain its strong CLV.
+   - **Action**: Use purchase history and engagement data to create personalized offers for the 25-34 demographic, keeping this high-value segment actively engaged with tailored content.
+   - **Priority**: High — personalized marketing can reinforce the brand's connection with its most valuable demographic, further enhancing retention.
+
+By implementing these recommendations, the brand can strengthen its retention strategy across all age groups, boosting CLV, especially in segments currently showing lower engagement. This targeted approach will ensure the brand's retention efforts are both efficient and relevant to each demographic.
+
+---
+
+# 5.3: Analyzing Customer Lifetime Value (CLV) by Gender
+
+In this step, we analyze Customer Lifetime Value (CLV) across different genders. This breakdown helps us understand customer value by gender, providing insights into potential gender-based marketing strategies.
+
+## Step 1: Load Data and Prepare Sales Data
+We load the `customer_data`, `orders_data`, and `products_cleaned` datasets. By merging `orders_data` with `products_cleaned`, we include `price_actual` for each product in `sales_data`.
+
+```python
+import pandas as pd  
+import matplotlib.pyplot as plt  
+import seaborn as sns  
+import warnings  
+warnings.filterwarnings('ignore')  
+
+customer_data = pd.read_csv('../Cleaned_Datasets/customers_sg.csv')  
+orders_data = pd.read_csv('../Cleaned_Datasets/orders.csv')  
+products_cleaned = pd.read_csv('../Cleaned_Datasets/products.csv')  
+
+sales_data = pd.merge(orders_data, products_cleaned[['product_id', 'price_actual']], on='product_id', how='left')  
+```
+
+To enable date-based calculations, we convert `order_time` to datetime format, and we add gender information from `customer_data` to `sales_data`.
+
+```python
+sales_data['order_time'] = pd.to_datetime(sales_data['order_time'], errors='coerce')  
+sales_data = sales_data.merge(customer_data[['customer_id', 'gender']], on='customer_id', how='left')  
+```
+
+---
+
+## Step 2: Calculate Revenue per Order
+Revenue per order is calculated by subtracting any `additional_discount` from the `price_actual`. We handle cases where `additional_discount` might be missing by setting a default of 0.
+
+```python
+sales_data['revenue'] = sales_data['price_actual'] - sales_data.get('additional_discount', 0)  
+```
+
+---
+
+## Step 3: Aggregate Data by Gender
+To understand spending and purchasing patterns, we calculate total revenue and unique purchases by gender. From this, we derive the **Average Purchase Value (APV)** by dividing `total_revenue` by `total_purchases`.
+
+```python
+gender_grouped = sales_data.groupby('gender').agg(  
+    total_revenue=('revenue', 'sum'),  
+    total_purchases=('order_id', 'nunique')  
+).reset_index()  
+
+gender_grouped['average_purchase_value'] = gender_grouped['total_revenue'] / gender_grouped['total_purchases']  
+```
+
+---
+
+## Step 4: Calculate Average Purchase Frequency (APF)
+We determine **Average Purchase Frequency (APF)** by calculating the mean number of unique purchases per customer within each gender group.
+
+```python
+purchases_per_customer = sales_data.groupby(['customer_id', 'gender'])['order_id'].nunique().reset_index()  
+average_purchase_frequency = purchases_per_customer.groupby('gender')['order_id'].mean().reset_index()  
+average_purchase_frequency.rename(columns={'order_id': 'average_purchase_frequency'}, inplace=True)  
+```
+
+This result is merged with `gender_grouped`.
+
+```python
+gender_grouped = gender_grouped.merge(average_purchase_frequency, on='gender', how='left')  
+```
+
+---
+
+## Step 5: Calculate Average Customer Lifespan (ACL)
+We calculate each customer’s lifespan in days based on their first and last purchase dates, and then determine the average lifespan in years for each gender.
+
+```python
+customer_lifespans = sales_data.groupby(['customer_id', 'gender'])['order_time'].agg(['min', 'max']).reset_index()  
+customer_lifespans['lifespan'] = (customer_lifespans['max'] - customer_lifespans['min']).dt.days  
+
+average_customer_lifespan = customer_lifespans.groupby('gender')['lifespan'].mean().reset_index()  
+average_customer_lifespan['average_customer_lifespan_years'] = average_customer_lifespan['lifespan'] / 365  
+```
+
+This result is merged with `gender_grouped`.
+
+```python
+gender_grouped = gender_grouped.merge(average_customer_lifespan[['gender', 'average_customer_lifespan_years']], on='gender', how='left')  
+```
+
+---
+
+## Step 6: Calculate Customer Lifetime Value (CLV) by Gender
+Using **Average Purchase Value (APV)**, **Average Purchase Frequency (APF)**, and **Average Customer Lifespan (ACL)**, we calculate **Customer Lifetime Value (CLV)** for each gender.
+
+```python
+gender_grouped['customer_lifetime_value'] = (  
+    gender_grouped['average_purchase_value'] *  
+    gender_grouped['average_purchase_frequency'] *  
+    gender_grouped['average_customer_lifespan_years']  
+)  
+```
+
+We then output the key metrics for each gender.
+
+```python
+print(gender_grouped[['gender', 'total_revenue', 'total_purchases', 'average_purchase_value',  
+                      'average_purchase_frequency', 'average_customer_lifespan_years',  
+                      'customer_lifetime_value']])  
+```
+
+---
+
+## Step 7: Visualize Metrics by Gender
+We use a 2x2 grid of bar plots to display key metrics: **Average Purchase Value (APV)**, **Average Purchase Frequency (APF)**, **Average Customer Lifespan (ACL)**, and **Customer Lifetime Value (CLV)** by gender.
+
+```python
+fig, axes = plt.subplots(2, 2, figsize=(16, 12))  
+fig.patch.set_facecolor('white')  
+```
+
+Each metric is plotted using a bar plot, with labeled values for clarity. The color palette differentiates genders for visual distinction.
+
+```python
+plt.suptitle("Customer Lifetime Value (CLV) by Gender", fontsize=25, fontweight='bold', y=1)  
+plt.subplots_adjust(top=0.3)  
+plt.tight_layout()  
+plt.show()  
+```
+
+<img width="558" alt="image" src="https://github.com/user-attachments/assets/50c43a4b-02ff-44ee-b43f-01d13bb9a8c9">
+
+![image](https://github.com/user-attachments/assets/eb91db24-2063-488e-8306-99e474f6482a)
+
+---
+
+## Analysis of Customer Lifetime Value Based on Gender
+
+The analysis of Customer Lifetime Value (CLV) based on gender provides insights into spending behavior, purchase frequency, engagement duration, and overall value contribution of male and female customers. CLV is derived from three key components: average purchase value, average purchase frequency, and average customer lifespan. These components reflect how much, how often, and for how long customers engage with the brand.
+
+### General Observations
+
+1. **Average Purchase Value by Gender**:
+   - **Observation**: Female customers have a slightly higher average purchase value of 37.40$ compared to male customers, who have an average purchase value of 36.55$.
+   - **Interpretation**: Female customers tend to spend marginally more per transaction. This could be influenced by product preferences, with certain items potentially being more popular among female customers.
+
+2. **Average Purchase Frequency by Gender**:
+   - **Observation**: Female customers exhibit a higher average purchase frequency (42.50) than male customers (37.33).
+   - **Interpretation**: This suggests that female customers are more engaged with the brand and make purchases more frequently. This pattern could indicate effective targeting of female customers through marketing or product offerings that resonate more with this demographic.
+
+3. **Average Customer Lifespan by Gender**:
+   - **Observation**: The average customer lifespan is similar across genders, with female customers showing a slightly longer engagement period (0.62 years) than male customers (0.61 years).
+   - **Interpretation**: The minimal difference in customer lifespan suggests that both male and female customers have similar retention rates, with gender not being a strong differentiator in terms of engagement duration.
+
+4. **Customer Lifetime Value (CLV) by Gender**:
+   - **Observation**: Female customers have a higher CLV, amounting to 988.10$, compared to male customers, whose CLV is 837.75$. This difference is primarily driven by higher purchase frequency and average purchase value among female customers.
+   - **Interpretation**: Female customers are generating more lifetime value due to higher engagement, suggesting that strategies targeting female customers could yield better returns on investment.
+
+### Key Insights
+
+1. **Female Customers Contribute Higher CLV**: Female customers show both a higher purchase frequency and a slightly higher purchase value, resulting in a significantly greater CLV compared to male customers.
+2. **Similar Retention Across Genders**: Both male and female customers have a similar lifespan, indicating consistent engagement levels across genders.
+3. **Greater Engagement Among Female Customers**: Female customers' higher purchase frequency suggests a stronger relationship with the brand, possibly due to tailored marketing campaigns or product offerings that appeal more to female customers.
+
+---
+
+## Summary of Effectiveness of Current Retention Strategy
+
+The current retention strategy appears more effective with female customers, as reflected by their higher purchase frequency and CLV. While both genders have similar retention durations, female customers show greater engagement and spending behavior, indicating a successful alignment of the brand's offerings with female preferences. However, the strategy may be less effective in maximizing engagement among male customers, as they demonstrate lower purchase frequency and CLV.
+
+- **Effective Aspects**:
+   - The strategy successfully drives higher engagement and lifetime value among female customers.
+   - Retention rates are comparable across genders, indicating a balanced approach to customer retention.
+
+- **Areas for Improvement**:
+   - Lower CLV and purchase frequency among male customers suggest potential untapped opportunities.
+   - The current strategy might benefit from a more targeted approach to boost male customer engagement.
+
+---
+
+## Recommendations for Further Action
+
+1. **Develop Gender-Specific Marketing Campaigns**:
+   - **Goal**: Increase male customer engagement and boost overall CLV by tailoring marketing efforts.
+   - **Action**: Design campaigns that cater to the interests and preferences of male customers, such as promotions on products more frequently purchased by male customers or incentives for repeat purchases.
+   - **Priority**: High — Targeted campaigns can potentially elevate male customer CLV to match female engagement levels.
+
+2. **Enhance Product Recommendations and Personalization**:
+   - **Goal**: Drive more frequent purchases and increase average purchase value across both genders.
+   - **Action**: Utilize customer data to offer personalized recommendations based on past purchases and browsing history, encouraging cross-selling and upselling opportunities.
+   - **Priority**: Medium — Personalized experiences can boost both purchase frequency and transaction values, increasing CLV.
+
+3. **Offer Loyalty Rewards to Strengthen Engagement**:
+   - **Goal**: Encourage sustained engagement and long-term retention across all customer demographics.
+   - **Action**: Implement a loyalty program that rewards customers for repeat purchases, offering exclusive benefits like discounts, early access to sales, or special rewards for milestone purchases.
+   - **Priority**: Medium — A well-structured loyalty program can drive higher engagement and extend customer lifespan.
+
+4. **Explore Product Line Expansion for Male Customers**:
+   - **Goal**: Attract and retain male customers by diversifying product offerings to better suit their preferences.
+   - **Action**: Conduct market research to identify product categories with strong male interest and consider introducing or expanding product lines in these areas.
+   - **Priority**: High — Catering to male customers' preferences could increase engagement and drive a balanced CLV across genders.
+
+5. **Monitor and Adjust Campaign Performance by Gender**:
+   - **Goal**: Continuously refine marketing strategies based on real-time data to optimize performance.
+   - **Action**: Track campaign performance separately for male and female customers, using insights to adjust targeting, messaging, and product promotions.
+   - **Priority**: High — Continuous monitoring and adjustments ensure that marketing investments are aligned with customer responses, maximizing returns.
+
+6. **Leverage Female Customer Advocacy**:
+   - **Goal**: Capitalize on the higher engagement and CLV among female customers by encouraging word-of-mouth referrals.
+   - **Action**: Launch referral programs or social media campaigns that incentivize female customers to refer friends and family, potentially attracting more high-CLV customers.
+   - **Priority**: Medium — Leveraging female customers as brand advocates can bring in new customers with similar engagement potential.
+
+By implementing these recommendations, the brand can further optimize its customer retention and engagement strategy, improving CLV across genders and maximizing return on marketing investments.
+
+---
+
+
+
+
+
+
 
