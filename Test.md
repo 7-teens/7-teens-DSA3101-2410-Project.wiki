@@ -319,3 +319,292 @@ print("\nCleaned Campaign Data Sample:\n", campaign_data.head())
 print("\nCleaned Marketing Data Sample:\n", marketing_data.head())  
 ```
 
+# Step 3: Calculating the Churn Rate
+
+### Load and Prepare Data
+- We load the `orders.csv` data and parse the `order_time` column as a datetime object for accurate date manipulations.
+- We extract the month from `order_time` as a period (Year-Month) to facilitate monthly analyses.
+
+import pandas as pd  
+import matplotlib.pyplot as plt  
+from datetime import datetime  
+import seaborn as sns  
+
+orders = pd.read_csv('../Cleaned_Datasets/orders.csv')  
+orders['order_time'] = pd.to_datetime(orders['order_time'], errors='coerce')  
+orders['order_month'] = orders['order_time'].dt.to_period('M')  
+
+---
+# 3. Calculating the Churn Rate
+
+## Step 3.1: Identify the First Purchase Month for Each Customer
+- **First Purchase Month**: We calculate the first purchase month for each customer by grouping the orders data by `customer_id` and finding the minimum order date (`order_time`).
+- The result is a series where each customer ID maps to their first purchase month.
+
+```python
+first_purchase = orders.groupby('customer_id')['order_time'].min().dt.to_period('M')  
+orders['first_purchase_month'] = orders['customer_id'].map(first_purchase)  
+```
+
+---
+
+## Step 3.2: Define a Function to Check Customer Activity in a Given Month
+- **Function `is_active_in_month`**: This function checks if a customer was active (i.e., placed an order) within a specific month, considering a cutoff period of 60 days.
+  - **Parameters**: Takes in `customer_id`, `month`, `orders` dataset, and `cutoff_days`.
+  - **Cutoff Date**: Calculated by subtracting `cutoff_days` from the month.
+  - The function returns `'Active'` if the customer has placed an order within the cutoff period and `'Not Yet Customer'` if no orders were found.
+
+```python
+def is_active_in_month(customer_id, month, orders, cutoff_days=60):  
+    cutoff_date = month.to_timestamp() - pd.Timedelta(days=cutoff_days)  
+    start_of_next_month = (month + 1).to_timestamp()  
+
+    customer_orders = orders[  
+        (orders['customer_id'] == customer_id) &  
+        (orders['order_time'] >= cutoff_date) &  
+        (orders['order_time'] < start_of_next_month)  
+    ]  
+
+    return 'Not Yet Customer' if customer_orders.empty else 'Active'  
+```
+---
+
+## Step 3.3: Initialize Monthly Churn Rate Calculation
+- **Dictionary `monthly_churn_rates`**: Stores churn rates for each month in a dictionary format, where keys are months, and values are churn rates.
+- We extract a sorted list of unique months in `order_month` to iterate over each month in chronological order.
+
+```python
+monthly_churn_rates = {}  
+months = sorted(orders['order_month'].unique())  
+```
+
+---
+
+## Step 3.4: Calculate Churn Rate for Each Month
+- For each month (starting from the second month):
+  - **Previous and Current Month**: Define the previous and current months for comparison.
+  - **Active Customers in Previous and Current Month**:
+    - Track customers who were active in the previous and current months.
+    - For each `customer_id`, check if the customer was active in both the previous and current month using the `is_active_in_month` function.
+  - **Churn Calculation**:
+    - Calculate churn rate as the percentage of customers who were active in the previous month but not in the current month.
+    - Store the churn rate for the current month in `monthly_churn_rates`.
+
+```python
+for i in range(1, len(months)):  
+    prev_month = months[i - 1]  
+    current_month = months[i]  
+
+    active_prev_month = set()  
+    active_current_month = set()  
+
+    for customer_id, cohort_month in first_purchase.items():  
+        if cohort_month <= prev_month:  
+            if is_active_in_month(customer_id, prev_month, orders) == 'Active':  
+                active_prev_month.add(customer_id)  
+            if is_active_in_month(customer_id, current_month, orders) == 'Active':  
+                active_current_month.add(customer_id)  
+
+    lost_customers = len(active_prev_month - active_current_month)  
+    churn_rate = (lost_customers / len(active_prev_month) * 100) if len(active_prev_month) > 0 else 0  
+    monthly_churn_rates[current_month.strftime('%Y-%m')] = churn_rate  
+
+    if prev_month.strftime('%Y-%m') == '2023-02' or current_month.strftime('%Y-%m') == '2023-02':  
+        print(f"February Check - Active in February: {active_prev_month}, Active in March: {active_current_month}")  
+    if prev_month.strftime('%Y-%m') == '2023-03' or current_month.strftime('%Y-%m') == '2023-03':  
+        print(f"March Check - Active in March: {active_prev_month}, Active in April: {active_current_month}")  
+```
+
+---
+
+## Step 3.5: Display and Visualize Monthly Churn Rates
+- **Display Churn Rates**: Print the dictionary `monthly_churn_rates` to view calculated churn rates for each month.
+- **Visualization**: Plot a bar chart of monthly churn rates using a viridis color palette, with labels on each bar for clarity.
+
+```python
+print("Monthly Churn Rates:", monthly_churn_rates)  
+
+colors = sns.color_palette("viridis", len(monthly_churn_rates))  
+
+plt.figure(figsize=(12, 6))  
+bars = plt.bar(monthly_churn_rates.keys(), monthly_churn_rates.values(), color=colors)  
+plt.xlabel('Month')  
+plt.ylabel('Churn Rate (%)')  
+plt.title('Monthly Customer Churn Rates', fontsize=16, fontweight='bold')  
+plt.xticks(rotation=45)  
+
+for bar in bars:  
+    yval = bar.get_height()  
+    plt.text(bar.get_x() + bar.get_width() / 2, yval + 0.1, f'{yval:.2f}%', ha='center', va='bottom')  
+
+plt.tight_layout()  
+plt.title("Monthly Customer Churn Rates", fontsize=18, fontweight='bold')  
+plt.show()  
+```
+<img width="909" alt="image" src="https://github.com/user-attachments/assets/f780d187-16be-47a5-8d93-60c559253d40">
+
+<img width="954" alt="image" src="https://github.com/user-attachments/assets/d178507a-2e77-4ca4-8b0d-45f0884022fe">
+
+---
+
+## Step 3.6 Verification Code to Identify and Analyze Months with 0% Customer Churn Rate
+
+In this step, we add verification code to identify months with a 0% churn rate and analyze possible reasons for it. This allows us to understand customer retention patterns more effectively.
+
+### Purpose:
+- Identify months where the churn rate is exactly 0%.
+- Display a limited list of active customers in both the previous and current months (up to 10 customers) for a concise view.
+- Determine and explain why the churn rate is 0%:
+  - If there were no active customers in the previous month, the churn rate is naturally 0%.
+  - If all previously active customers remained active in the current month, this also results in a 0% churn rate.
+
+### Code Explanation:
+
+- **Initialize the Verification List**: `months_to_verify` contains all unique months from the `orders` dataset, sorted chronologically.
+- **Loop Through Months**: We start from the second month in the list to allow comparison with the previous month.
+  - For each month:
+    - Track customers who were active in both the previous and current months.
+    - Calculate churn rate by checking the number of customers lost from the previous to the current month.
+    - If churn rate is 0%, limit the output to display only the first 10 customer IDs for clarity.
+    - Display the reason for 0% churn rate based on whether any customers were active in the previous month or if all were retained.
+
+```python
+months_to_verify = sorted(orders['order_month'].unique())  
+
+for i in range(1, len(months_to_verify)):  
+    prev_month = months_to_verify[i - 1]  
+    current_month = months_to_verify[i]  
+
+    active_prev_month = set()  
+    active_current_month = set()  
+    
+    for customer_id in orders['customer_id'].unique():  
+        if is_active_in_month(customer_id, prev_month, orders) == 'Active':  
+            active_prev_month.add(customer_id)  
+        if is_active_in_month(customer_id, current_month, orders) == 'Active':  
+            active_current_month.add(customer_id)  
+    
+    lost_customers = active_prev_month - active_current_month  
+    churn_rate = (len(lost_customers) / len(active_prev_month) * 100) if len(active_prev_month) > 0 else 0
+    
+    if churn_rate == 0:  
+        active_prev_month_limited = sorted([int(x) for x in active_prev_month])[:10]  
+        active_current_month_limited = sorted([int(x) for x in active_current_month])[:10]  
+
+        print(f"Month: {current_month} has a churn rate of 0.0%")  
+        print(f"Active in Previous Month ({prev_month}): {active_prev_month_limited}...")  
+        print(f"Active in Current Month ({current_month}): {active_current_month_limited}...")  
+        
+        if len(active_prev_month) == 0:  
+            print("Reason: No active customers in the previous month.")  
+        else:  
+            print("Reason: All previously active customers remained active in the current month.")  
+        
+        print()  
+```
+
+<img width="757" alt="image" src="https://github.com/user-attachments/assets/ba36f44a-bc88-44df-8b91-40851b61c975">
+
+---
+
+## Analysis of Monthly Customer Churn Rates
+
+### How to Calculate Monthly Customer Churn Rates?
+
+The code calculates the **monthly churn rate** by following a structured approach that defines customer activity and measures the loss of monthly retention. Here’s a breakdown of the logic used:
+
+1. **Identify Each Customer's First Purchase Month**:
+   - The code begins by determining the first purchase month for each customer. This is essential as it defines the starting point (or cohort month) for tracking a customer's future activity.
+   - The `first_purchase_month` for each customer is identified by grouping the dataset by `customer_id` and finding the minimum order date.
+
+2. **Define Customer Activity Status by Month**:
+   - To calculate the churn rate, it's important to determine if a customer is "Active" in each month. A customer is considered **active** in a given month if they made at least one purchase within a certain period defined by the **cutoff days**.
+   - The `is_active_in_month` function checks whether each customer has made a purchase within a backtracked cutoff period (60 days) leading up to the end of the month. This accounts for recent purchases that indicate engagement.
+   - If a customer made a purchase in this cutoff period, they are marked as "Active"; otherwise, they are labeled as "Not Yet Customer" if they have no prior purchases.
+
+3. **Calculate Monthly Churn Rate**:
+   - The code calculates churn by iterating through each month, tracking customers who were active in the previous month but did not make any purchases in the current month.
+   - The churn rate for each month is calculated with the formula:
+   
+     Churn Rate = (Lost Customers / Active Customers in Previous Month) * 100
+     
+     where "Lost Customers" represents the customers who were active in the previous month but did not remain active in the current month.
+
+4. **Verification for Months with 0% Churn**:
+   - The code includes specific checks for months with a 0% churn rate. In these cases, it prints a confirmation message with the list of active customers in the previous and current months.
+   - For February and March, the 0% churn rate is due to the fact that **all previously active customers remained active in the following month**, showing complete retention.
+
+5. **Visualization**:
+   - Monthly churn rates are stored in a dictionary and visualized as a bar chart, where each bar represents a month’s churn rate.
+
+
+### General Observations
+
+The churn rates across months reveal patterns of customer retention and disengagement, providing insights into periods of strong retention and higher customer loss.
+
+1. **Stable Retention in Early Months**:
+   - From February to June 2019, churn rates are relatively low, fluctuating between 0% and 6%. This suggests stable retention and effective initial engagement strategies that keep customers active in the early months.
+
+2. **High Churn in August and September**:
+   - August and September show a significant spike in churn rates, reaching 10.04% in August and 27.88% in September. This indicates a period of increased customer disengagement, which could be due to seasonal factors, a drop in promotions, or unmet customer expectations.
+
+3. **Improved Retention in October and November**:
+   - Churn rates drop sharply in October (2.41%) and remain stable in November (5.12%), indicating successful re-engagement efforts or an increase in customer engagement activities that have managed to retain customers effectively.
+
+4. **Churn Increase in December**:
+   - In December, churn rises to 8.66%, possibly due to the holiday season, where spending behaviors and engagement patterns shift. This end-of-year churn increase highlights a seasonal challenge that may require specific strategies to retain customers.
+
+### Key Insights
+
+1. **Effective Early Retention**:
+   - Low churn rates in the first half of the year (February-June) demonstrate effective engagement, indicating that the company’s initial retention strategies are performing well in maintaining customer activity.
+
+2. **Churn Spikes in Late Summer/Early Fall**:
+   - The sharp increase in churn during August and September signals a potential issue with mid-year engagement. This period likely requires targeted strategies to sustain customer interest after the initial acquisition period.
+
+3. **Re-Engagement Success in Fall**:
+   - The reduction in churn in October and November suggests effective re-engagement tactics, which could include timely promotions or improved retention efforts that draw previously inactive customers back.
+
+4. **Seasonal Churn Challenges in December**:
+   - December’s increased churn rate indicates a potential impact from seasonal factors, underscoring the need for holiday-specific strategies to counteract seasonal disengagement.
+
+---
+
+## Recommendations for Further Action
+
+To address the observed patterns and improve retention, here are targeted recommendations prioritized for maximum impact:
+
+1. **Launch Mid-Year Engagement Campaigns (High Priority)**:
+   - **Objective**: Reduce the high churn rates observed in August and September by re-engaging customers who may lose interest mid-year.
+   - **Action**: Implement engagement campaigns with personalized discounts, loyalty points, or exclusive offers during this period. For instance, a "Back-to-School" or "End of Summer" sale could stimulate interest and maintain engagement.
+   - **Priority**: High — focusing on high-churn months is essential to stabilize retention and prevent significant customer drop-offs.
+
+2. **Develop a Loyalty Program (High Priority)**:
+   - **Objective**: Encourage continuous engagement and reward loyal customers.
+   - **Action**: Establish a structured loyalty program that rewards consistent activity, offering points, discounts, or early access to sales based on the frequency and duration of customer engagement.
+   - **Priority**: High — a loyalty program fosters long-term engagement and builds brand loyalty, reducing the likelihood of customers disengaging.
+
+3. **Collect Customer Feedback Post-Purchase (Medium Priority)**:
+   - **Objective**: Gain insights into customer motivations and identify reasons for disengagement during high-churn periods.
+   - **Action**: Conduct post-purchase surveys to gather feedback on product satisfaction, engagement, and retention. Use this data to refine retention strategies and address specific customer pain points.
+   - **Priority**: Medium — understanding customer needs and preferences will help the company tailor its offerings, improving retention.
+
+4. **Implement Personalized Re-Engagement Campaigns (Medium Priority)**:
+   - **Objective**: Target inactive customers with personalized offers to prevent churn.
+   - **Action**: Based on customer purchase history, implement re-engagement campaigns to offer relevant products or exclusive discounts to inactive customers. For example, if a customer hasn’t purchased in 30 days, send personalized recommendations or a special promotion to bring them back.
+   - **Priority**: Medium — personalization enhances relevance, increasing the likelihood of re-engaging inactive customers.
+
+5. **Optimize Communication Channels for Retention (Foundational)**:
+   - **Objective**: Ensure effective customer engagement across various platforms.
+   - **Action**: Experiment with different communication channels (email, SMS, push notifications) and messaging frequencies to identify the most effective means of maintaining customer interest without overwhelming them.
+   - **Priority**: Foundational — optimizing communication ensures timely and relevant updates, reinforcing engagement and reducing churn.
+
+6. **Adapt Retention Strategy for Seasonal Patterns (Foundational)**:
+   - **Objective**: Address seasonal churn challenges, especially during the holiday season.
+   - **Action**: Analyze seasonal trends and implement tailored promotions or exclusive holiday offers during high-churn periods (e.g., December). By aligning campaigns with seasonal demand, the company can retain customers during critical times.
+   - **Priority**: Foundational — addressing seasonal shifts helps sustain engagement, reducing churn during known high-risk periods.
+
+Implementing these recommendations will address the specific churn issues highlighted in the analysis. By focusing on personalized engagement, loyalty incentives, and seasonal adjustments, the company can strengthen retention, foster long-term loyalty, and reduce monthly churn rates across customer cohorts.
+
+---
+
