@@ -1459,4 +1459,512 @@ plt.show()
 
 ---
 
+## Analysis of Retention Rates Based on Promotional Campaign Type
+
+The heatmaps show retention rates across different promotional campaign types, with high priority campaigns and additional mega sales campaigns on the top and high priority seasonal sales dates and other seasonal sales dates on the bottom. The x-axis represents the months following the initial purchase, while the y-axis indicates the cohort's first purchase month. Color intensity represents retention rates, with darker colors signifying higher retention.
+
+---
+
+### General Observations
+
+1. **High Priority Mega Sales Date Campaign**:
+   - **Retention Patterns**: High priority mega sales campaigns show strong initial retention rates, with many cohorts maintaining 80-90% retention in the early months. For example, the January 2019 cohort sustains 80-90% for up to nine months.
+   - **Long-Term Retention**: Although retention declines over time, it remains relatively high compared to other campaigns, with some cohorts retaining around 50% by the end of the year.
+   - **Interpretation**: This campaign type successfully attracts customers and maintains a strong retention rate over time, suggesting that high-priority mega sales dates are effective in driving long-term engagement.
+
+2. **Additional Mega Sales Date Campaign**:
+   - **Retention Patterns**: Retention rates for additional mega sales date campaigns are lower than high-priority campaigns, with a steeper decline after the first few months. The January 2019 cohort starts with a strong retention rate but quickly decreases to around 60-70%.
+   - **Long-Term Retention**: Retention stabilizes at a lower rate, with most cohorts retaining approximately 30% or fewer customers by the end of the year. Notably, by April, retention declines further, reaching as low as 8% by year-end.
+   - **Interpretation**: While additional mega sales campaigns attract initial interest, they are less effective in retaining customers over the long term compared to high priority campaigns.
+
+3. **High Priority Seasonal Sales Date Campaign**:
+   - **Retention Patterns**: High priority seasonal campaigns exhibit excellent retention, with retention rates often exceeding 90% in the early months. The January 2019 cohort, for instance, retains more than 95% for the first several months.
+   - **Long-Term Retention**: Retention remains strong, with some cohorts retaining over 60% of customers even after 12 months, indicating a high level of customer engagement and loyalty.
+   - **Interpretation**: High priority seasonal sales dates are highly effective for customer retention, making this campaign type particularly valuable for long-term engagement.
+
+4. **Other Seasonal Sales Date Campaign**:
+   - **Retention Patterns**: Retention rates for other seasonal sales dates begin at moderate levels and decline relatively quickly compared to high-priority seasonal sales campaigns. For instance, the January 2019 cohort starts with approximately 85% retention, decreasing to 72% by the sixth month, and further dropping to 60% by the tenth month.
+   - **Long-Term Retention**: Retention stabilizes at low levels by the end of the year, with most cohorts retaining less than 30% of customers.
+   - **Interpretation**: While these campaigns attract initial interest, they do not retain customers as effectively as high-priority seasonal sales, suggesting they may benefit from additional engagement tactics.
+
+---
+
+### Key Insights
+
+1. **Higher Retention with High Priority Campaigns**: Both high priority mega sales and high priority seasonal sales campaigns demonstrate significantly higher retention rates over time compared to additional mega sales and other seasonal sales dates. This indicates that prioritizing certain campaigns can lead to stronger customer loyalty.
+   
+2. **Retention Challenges with Additional Campaigns**: Retention rates for additional mega sales and other seasonal sales dates decline rapidly, indicating that these campaigns may lack elements that encourage long-term engagement.
+
+3. **Importance of Campaign Type in Retention Strategy**: The data suggests that campaign type plays a crucial role in retention. High priority campaigns (whether mega or seasonal) are more effective in retaining customers than additional or lower-priority campaigns.
+
+---
+
+## Summary of Effectiveness of Current Retention Strategy
+
+The current retention strategy appears **effective in the short term** for all campaign types but **only sustains long-term retention** for high priority campaigns. While initial retention rates are high across all campaign types, there is a significant disparity in long-term retention between high priority and additional campaigns.
+
+- **Effective Elements**:
+   - High priority campaigns (both mega sales and seasonal) show strong retention over time, suggesting that the strategy for these campaigns effectively promotes sustained customer engagement.
+   - The initial retention rates across all campaigns are high, indicating that promotional efforts are successful in attracting customers initially, regardless of campaign type.
+
+- **Ineffective Elements**:
+   - Retention rates for additional mega sales and other seasonal campaigns decline significantly within a few months, stabilizing at lower levels by the end of the year. This suggests that these campaign types may not be providing enough value or incentives to maintain long-term customer interest.
+   - The lack of differentiated retention tactics for high priority versus additional campaigns limits the overall effectiveness of the strategy. A tailored approach may be needed to enhance long-term retention across different campaign types.
+
+Overall, the current retention strategy works well for high priority campaigns but requires additional tactics for sustaining engagement in additional and lower-priority campaigns.
+
+---
+
+## Recommendations for Further Action
+
+1. **Enhance Engagement for Additional and Other Seasonal Campaigns**:
+   - **Personalized Post-Campaign Follow-Ups**: Implement follow-up messages or offers after additional and other seasonal campaigns, tailored to customer preferences, to encourage repeat purchases.
+   - **Targeted Loyalty Incentives**: Offer loyalty points, exclusive discounts, or early access to future campaigns to customers who participated in these lower-priority campaigns, encouraging them to stay engaged.
+
+2. **Prioritize High-Impact Campaigns with Long-Term Engagement Elements**:
+   - **Exclusive Membership Benefits for High Priority Campaigns**: Provide exclusive membership perks for customers participating in high priority campaigns, such as access to special events, additional discounts, or members-only products.
+   - **Reward Frequent Participants in High Priority Campaigns**: Create a reward program specifically for customers who consistently shop during high priority mega and seasonal sales, fostering loyalty through consistent incentives.
+
+3. **Introduce Tiered Campaign Strategy Based on Engagement Potential**:
+   - **High vs. Additional Campaign Differentiation**: Separate campaign strategies based on potential long-term engagement. High priority campaigns could focus on premium benefits, while additional campaigns could offer accessible, engagement-boosting benefits.
+   - **Engagement Tiers within Campaigns**: Offer engagement tiers within each campaign type, where high spenders or repeat customers receive special rewards or recognition, encouraging continued participation across campaigns.
+
+4. **Utilize Data Analytics to Tailor Campaign Offers**:
+   - **Predictive Analytics for Customer Segmentation**: Use predictive models to identify customers likely to engage in high priority campaigns and target them with tailored offers that align with their shopping preferences.
+   - **Behavioral Targeting**: Apply insights from customer behavior to send personalized campaign reminders, product recommendations, or exclusive previews before each sales event, increasing the likelihood of repeat participation.
+
+5. **Experiment with Campaign-Specific Engagement Tactics**:
+   - **Exclusive Content and Previews for High Priority Campaigns**: Share sneak peeks, behind-the-scenes content, or early-bird access to build excitement and reinforce loyalty in the days leading up to high priority campaigns.
+   - **Time-Sensitive Offers for Additional Campaigns**: Use time-limited promotions to create urgency in additional campaigns, encouraging faster purchases and repeat participation.
+
+6. **Develop Retention Tracking for Different Campaign Types**:
+   - **Monthly Retention Monitoring by Campaign Type**: Implement a monthly retention tracking system for each campaign type to identify trends, compare engagement levels, and make timely adjustments.
+   - **Customer Feedback on Campaign Experiences**: Collect customer feedback specific to each campaign type to gain insights into preferences, satisfaction, and areas for improvement, allowing for more targeted enhancements.
+
+By implementing these strategies, the brand can improve retention rates across all promotional campaign types, building a more robust and tailored approach that enhances both short-term and long-term customer loyalty.
+
+---
+
+# 5. Comprehensive Analysis of Customer Lifetime Value (CLV)
+
+# 5.1 Analyzing Monthly Customer Lifetime Value (CLV)
+
+In this analysis, we calculate and visualize key metrics for customer lifetime value (CLV) on a monthly basis. These metrics help us understand the value generated by customers over time.
+
+## Step 1: Load and Prepare Data
+We begin by loading `products_cleaned` and `orders_data`, then merging them to create a complete `sales_data` dataset, which includes `price_actual` for each product in the orders.
+
+```python
+import pandas as pd  
+import matplotlib.pyplot as plt  
+import seaborn as sns  
+import warnings  
+warnings.filterwarnings('ignore')  
+
+products_cleaned = pd.read_csv('../Cleaned_Datasets/products.csv')  
+orders_data = pd.read_csv('../Cleaned_Datasets/orders.csv')  
+
+sales_data = pd.merge(orders_data, products_cleaned[['product_id', 'price_actual']], on='product_id', how='left')  
+
+```
+
+To support date-based analysis, we convert the `order_time` column to datetime format and extract the year and month for each order.
+
+```python
+sales_data['order_time'] = pd.to_datetime(sales_data['order_time'], errors='coerce')  
+sales_data['order_year'] = sales_data['order_time'].dt.year  
+sales_data['order_month'] = sales_data['order_time'].dt.month  
+```
+
+---
+
+## Step 2: Calculate Revenue per Order and Aggregate Data
+We calculate `revenue` by subtracting any `additional_discount` from `price_actual`. Next, we aggregate the data to calculate total revenue and unique purchases per month.
+
+```python
+sales_data['revenue'] = sales_data['price_actual'] - sales_data.get('additional_discount', 0)  
+
+monthly_grouped = sales_data.groupby(['order_year', 'order_month']).agg(  
+    total_revenue=('revenue', 'sum'),  
+    total_purchases=('order_id', 'nunique')  
+).reset_index()  
+```
+
+We then calculate **Average Purchase Value (APV)** by dividing `total_revenue` by `total_purchases`.
+
+```python
+monthly_grouped['average_purchase_value'] = monthly_grouped['total_revenue'] / monthly_grouped['total_purchases']  
+```
+
+---
+
+## Step 3: Calculate Average Purchase Frequency (APF)
+We calculate the number of purchases per customer each month, then determine the **Average Purchase Frequency (APF)** by calculating the mean of purchases per customer.
+
+```python
+purchases_per_customer_monthly = sales_data.groupby(['customer_id', 'order_year', 'order_month'])['order_id'].nunique().reset_index()  
+
+average_purchase_frequency_monthly = purchases_per_customer_monthly.groupby(['order_year', 'order_month'])['order_id'].mean().reset_index()  
+average_purchase_frequency_monthly.rename(columns={'order_id': 'average_purchase_frequency'}, inplace=True)  
+```
+
+Finally, we merge the `average_purchase_frequency` data into `monthly_grouped`.
+
+```python
+monthly_grouped = monthly_grouped.merge(average_purchase_frequency_monthly, on=['order_year', 'order_month'], how='left')  
+```
+
+---
+
+## Step 4: Calculate Customer Lifespan
+For each customer, we calculate the lifespan (in days) from their first to last order. We then calculate the average lifespan per month and convert it to years for easier interpretation.
+
+```python
+customer_lifespans = sales_data.groupby(['customer_id']).agg(min_date=('order_time', 'min'), max_date=('order_time', 'max')).reset_index()  
+customer_lifespans['lifespan_days'] = (customer_lifespans['max_date'] - customer_lifespans['min_date']).dt.days  
+
+monthly_lifespan = sales_data.groupby(['order_year', 'order_month'])['order_time'].apply(  
+    lambda x: (x.max() - x.min()).days  
+).reset_index(name='average_customer_lifespan_days')  
+
+monthly_lifespan['average_customer_lifespan_years'] = monthly_lifespan['average_customer_lifespan_days'] / 365  
+```
+
+We then merge the `average_customer_lifespan_years` data with `monthly_grouped`.
+
+```python
+monthly_grouped = monthly_grouped.merge(monthly_lifespan[['order_year', 'order_month', 'average_customer_lifespan_years']], on=['order_year', 'order_month'], how='left')  
+```
+
+---
+
+## Step 5: Calculate Customer Lifetime Value (CLV)
+We calculate **Customer Lifetime Value (CLV)** for each month using the formula:
+
+CLV = Average Purchase Value × Average Purchase Frequency × Average Customer Lifespan
+
+```python
+monthly_grouped['customer_lifetime_value'] = (  
+    monthly_grouped['average_purchase_value'] *  
+    monthly_grouped['average_purchase_frequency'] *  
+    monthly_grouped['average_customer_lifespan_years']  
+)  
+```
+
+---
+
+## Step 6: Visualize Monthly Metrics
+We create a 2x2 grid of bar plots for key metrics: Average Purchase Value, Average Purchase Frequency, Average Customer Lifespan, and Customer Lifetime Value by month.
+
+```python
+# Combine Year and Month columns to create a single column for the x-axis  
+monthly_grouped['YearMonth'] = monthly_grouped['order_year'].astype(str) + '-' + monthly_grouped['order_month'].astype(str).str.zfill(2)  
+
+# Set a white background style and generate a color palette for the bar plots  
+sns.set_style("white")  
+palette = sns.color_palette("viridis", len(monthly_grouped['YearMonth']))  
+
+# Create a 2x2 grid of plots  
+fig, axes = plt.subplots(2, 2, figsize=(16, 12))  
+```
+
+For each subplot, we plot the metric values by month.
+
+```python
+plt.suptitle("Monthly Customer Lifetime Value (CLV)", fontsize=25, fontweight='bold', y=1)  
+plt.subplots_adjust(top=0.3)  
+plt.tight_layout()  
+plt.show()  
+```
+
+---
+
+## Step 7: Calculate Overall CLV
+Finally, we calculate the overall CLV based on average metrics across all months.
+
+```python
+overall_average_purchase_value = monthly_grouped['average_purchase_value'].mean()  
+overall_average_purchase_frequency = monthly_grouped['average_purchase_frequency'].mean()  
+overall_average_customer_lifespan_years = monthly_grouped['average_customer_lifespan_years'].mean()  
+
+overall_clv = (  
+    overall_average_purchase_value *  
+    overall_average_purchase_frequency *  
+    overall_average_customer_lifespan_years  
+)  
+
+print("Overall Customer Lifetime Value (CLV):", overall_clv)  
+```
+
+<img width="503" alt="image" src="https://github.com/user-attachments/assets/6408eb27-1de4-4ef0-94d6-3562d75ae05c">
+
+![image](https://github.com/user-attachments/assets/ba9b1b1d-cd20-426d-b12d-ea69a2efab74)
+
+<img width="464" alt="image" src="https://github.com/user-attachments/assets/6e484264-7b55-4ce6-802e-034c2cf4a0a4">
+
+---
+
+## Analysis of Monthly Customer Lifetime Value
+
+The Customer Lifetime Value (CLV) metric is a powerful indicator of the total revenue a company can expect from a customer throughout their relationship. Understanding CLV on a month-to-month basis allows businesses to measure the effectiveness of their engagement and retention strategies over time. By examining the trends in average purchase value, purchase frequency, and customer lifespan, we can pinpoint how well current strategies are working to maintain customer engagement and foster long-term loyalty.
+
+### CLV Calculation
+To calculate **Customer Lifetime Value (CLV)**, we use three key components:
+
+1. **Average Purchase Value (APV)**: This is the mean revenue generated per purchase each month. It is calculated as:
+   - **APV = Total Revenue / Total Purchases**
+   - A high APV indicates that customers are making valuable purchases, which can be influenced by factors like product pricing and promotional discounts.
+
+2. **Average Purchase Frequency (APF)**: This metric captures the average number of purchases a customer makes within a month. It is calculated by taking the average of each customer's monthly purchases:
+   - **APF = Average Number of Purchases per Customer in a Month**
+   - APF is crucial as it indicates how frequently customers are engaging with the brand. High APF values suggest strong brand engagement, with customers returning often.
+
+3. **Average Customer Lifespan**: This represents the average duration (in years) a customer remains actively engaged with the brand. It is calculated by finding the time between a customer’s first and last purchase and averaging across all customers:
+   - **Average Lifespan (Years) = Days between First and Last Purchase / 365**
+   - A longer lifespan indicates that customers are staying with the brand for an extended period, contributing to sustained revenue.
+
+Using these components, **Customer Lifetime Value (CLV)** is calculated as:
+   - **CLV = APV * APF * Average Customer Lifespan (Years)**
+   
+This formula provides a holistic view of the total value that each customer can bring to the company, considering their spending habits, frequency of purchases, and length of engagement.
+
+---
+
+### Monthly Breakdown of Key Factors
+
+1. **Average Purchase Value by Month**:
+   - **Overview**: The APV fluctuates throughout the year, with significant peaks in January, March, and July where values exceed $40. The average purchase value is highest in January at 46.20, which then drops in February to 37.41. March experiences a slight recovery with an average of 40.58. The values fluctuate throughout the year, with another noticeable peak in July (40.82), and a significant low in December at 31.65. This variation in APV could be linked to seasonal promotions, high-priority campaigns, or holiday periods that encourage higher spending per transaction.
+   - **Seasonal Patterns**: The high value in January suggests that customers may engage in post-holiday spending. The increase in July might reflect seasonal factors or mid-year promotional events. December’s lower average purchase value is interesting, as it is typically a high-sales month, indicating that purchases might be smaller in value, possibly due to discounts or holiday deals.
+   - **Interpretation**: Higher APV months suggest that campaigns targeting these periods are effective in encouraging larger purchases. The drop in APV during other months may signal a need to maintain interest or enhance the appeal of products and services outside peak seasons.
+
+2. **Average Purchase Frequency by Month**:
+   - **Overview**: The APF varies, with November and December showing particularly high engagement, reaching up to 9.30 and 8.63, respectively. These values indicate that customers are making more purchases per month during these periods, likely due to seasonal or promotional events.
+   - **Engagement Patterns**: Early months, such as January through April, display moderate purchase frequencies, averaging around 5 purchases per customer. This indicates consistent but not intensive engagement during these months.
+   - **Interpretation**: The peaks in purchase frequency during November and December align with seasonal sales, which likely play a key role in boosting engagement. However, to create more balanced engagement, strategies to maintain frequency in non-peak months could be explored.
+
+3. **Average Customer Lifespan**:
+   - **Overview**: The average customer lifespan remains short and stable at around 0.08 years (approximately one month). This brief lifespan implies that many customers are making purchases only within a limited period before disengaging.
+   - **Interpretation**: The short lifespan highlights a potential gap in retention efforts, as customers are not staying with the brand for extended periods. Improving the lifespan could significantly enhance overall CLV by encouraging repeat purchases over a longer timeframe.
+
+4. **Customer Lifetime Value (CLV) by Month**:
+   - **Overview**: CLV fluctuates significantly across months, with notable highs in January, July, November, and December ($21.13, $21.35, $27.28 and $22.45, respectively), while other months, such as February and June, show lower values around $15.
+   - **Seasonal Impact**: CLV peaks during high-purchase months, indicating that promotions and targeted campaigns effectively increase customer value during these times.
+   - **Interpretation**: The high CLV values in certain months show that campaigns can drive short-term engagement and revenue, but the fluctuations suggest that sustained engagement is lacking. A more balanced approach could help maintain a steady CLV across all months.
+
+### Key Insights
+
+1. **Seasonal Campaigns Significantly Boost CLV**: The highest CLV values are observed during peak promotional months (e.g., January and November), indicating that these campaigns effectively increase customer spending and engagement.
+2. **Short Customer Lifespan Limits Long-Term CLV Growth**: Despite successful initial engagement, the short average lifespan suggests that customers disengage quickly. Enhancing retention strategies to prolong the lifespan could lead to more consistent revenue streams.
+3. **Inconsistent CLV Trends Across the Year**: The sharp peaks and valleys in CLV reveal a reliance on seasonal promotions for customer engagement, suggesting that a more consistent strategy might yield steadier long-term results.
+
+---
+
+## Summary of Effectiveness of Current Retention Strategy
+
+The current retention strategy is **effective in generating short-term engagement** but **falls short in sustaining long-term customer relationships**. While the seasonal campaigns successfully boost purchase frequency and value, the limited customer lifespan indicates that these efforts are not fostering prolonged engagement.
+
+- **Effective Elements**:
+   - **High Engagement During Campaigns**: Seasonal sales and targeted promotions are effective in driving repeat purchases, especially in months like January, July, and November. These efforts increase CLV during specific periods.
+   - **Initial Attraction**: Promotional tactics successfully attract customers and encourage multiple purchases within the campaign period, indicating effective short-term engagement strategies.
+
+- **Ineffective Elements**:
+   - **Lack of Sustained Engagement**: The retention strategy lacks mechanisms to maintain customer interest post-campaign, resulting in a short average lifespan. This suggests that the strategy fails to foster loyalty beyond the initial purchase period.
+   - **Inconsistent CLV**: Monthly CLV fluctuations highlight that engagement is not consistent year-round. Customers are not motivated to stay active outside promotional events, which limits long-term revenue potential.
+
+Overall, while the strategy generates strong engagement during targeted campaigns, it lacks the continuity needed for sustained customer relationships, leading to missed opportunities for steady revenue growth.
+
+---
+
+## Recommendations for Further Action
+
+1. **Implement a Tiered Loyalty Program to Foster Long-Term Engagement**:
+   - **Objective**: Extend customer lifespan and drive repeat purchases beyond promotional periods.
+   - **Action**: Introduce a tiered loyalty program that rewards customers based on their purchase frequency and amount. Offer perks like exclusive discounts, early access to new products, or rewards points that can be redeemed over time.
+   - **Priority**: High — A loyalty program could help stabilize engagement, encouraging customers to return regularly and boosting CLV throughout the year.
+
+2. **Personalized Post-Campaign Retention Strategies**:
+   - **Objective**: Retain customers who engage during campaigns by encouraging repeat purchases after the event.
+   - **Action**: Send personalized emails to customers who made purchases during campaigns, with follow-up offers or product recommendations tailored to their interests.
+   - **Priority**: Medium — Personalized follow-ups can leverage the momentum from campaigns to keep customers engaged, extending their lifespan.
+
+3. **Monthly Engagement Events to Normalize CLV**:
+   - **Objective**: Reduce reliance on seasonal campaigns by driving regular engagement each month.
+   - **Action**: Launch smaller, targeted engagement events each month, such as flash sales or exclusive deals, to encourage continuous customer activity.
+   - **Priority**: Medium — Monthly events can prevent sharp drops in engagement and provide a more balanced approach to retaining customers.
+
+4. **Data-Driven Personalization for Improved Retention**:
+   - **Objective**: Enhance CLV by tailoring marketing efforts to individual customer preferences.
+   - **Action**: Use customer purchase history and engagement data to create personalized offers, product suggestions, and reminders that align with each customer’s preferences.
+   - **Priority**: High — Personalized marketing can increase engagement by delivering relevant content, encouraging repeat purchases, and building loyalty.
+
+5. **Introduce a Subscription or Membership Program**:
+   - **Objective**: Drive consistent revenue and strengthen customer relationships.
+   - **Action**: Offer a membership model with benefits like free shipping, exclusive discounts, or VIP access. A subscription model could also encourage monthly engagement.
+   - **Priority**: Low to Medium — While a subscription or membership program requires initial investment and testing, it could provide long-term stability in customer engagement and CLV.
+
+6. **Regularly Monitor and Adjust CLV Metrics**:
+   - **Objective**: Identify trends and adjust strategies to optimize CLV growth.
+   - **Action**: Develop a dashboard to track monthly metrics, including APV, APF, and CLV. Regularly analyze the data to assess the effectiveness of retention efforts and make adjustments as needed.
+   - **Priority**: High — Continuous monitoring allows for data-driven decision-making, enabling timely interventions to improve retention strategies.
+
+7. **Customer Feedback Mechanism for Continuous Improvement**:
+   - **Objective**: Gather insights into customer preferences and pain points for ongoing retention optimization.
+   - **Action**: Collect feedback through surveys and reviews, focusing on satisfaction with purchasing processes, campaigns, and loyalty programs.
+   - **Priority**: Medium — Customer feedback can guide future engagement tactics and highlight areas where retention efforts may need improvement.
+
+---
+
+# 5.1.1: Calculating and Evaluating the Customer Acquisition Cost (CAC) in Relation to Customer Lifetime Value (CLV)
+
+In this step, we calculate the Customer Acquisition Cost (CAC) and compare it to the Customer Lifetime Value (CLV) to evaluate acquisition cost efficiency. A higher CLV-to-CAC ratio generally indicates more efficient customer acquisition.
+
+## Step 1: Load Datasets and Convert Dates
+We load the `orders` and `campaign_data` datasets. To ensure accurate comparisons, we convert the date columns (`order_time` in `orders` and `start_date`/`end_date` in `campaign_data`) to datetime format.
+
+```python
+import pandas as pd  
+
+orders = pd.read_csv('../Cleaned_Datasets/orders.csv')  
+campaign_data = pd.read_csv('../Cleaned_Datasets/synthetic_campaign_data.csv')  
+
+orders['order_time'] = pd.to_datetime(orders['order_time'], errors='coerce')  
+campaign_data['start_date'] = pd.to_datetime(campaign_data['start_date'], errors='coerce')  
+campaign_data['end_date'] = pd.to_datetime(campaign_data['end_date'], errors='coerce')  
+```
+
+---
+
+## Step 2: Calculate First Order Date for Each Customer
+To identify new customers acquired during campaigns, we first calculate each customer’s first purchase date by grouping the `orders` data by `customer_id`.
+
+```python
+first_order_dates = orders.groupby('customer_id')['order_time'].min().reset_index()  
+first_order_dates.columns = ['customer_id', 'first_order_date']  
+```
+
+---
+
+## Step 3: Merge Campaign Data with First Order Dates
+We merge `campaign_data` with `first_order_dates` on `customer_id` to identify customers who made their first purchase during active campaign periods.
+
+```python
+campaign_customers = pd.merge(campaign_data, first_order_dates, on='customer_id', how='inner')  
+```
+
+---
+
+## Step 4: Identify New Customers Acquired During Campaigns
+We filter the merged data to retain only customers whose first purchase date (`first_order_date`) falls within their campaign's active period (`start_date` to `end_date`). This subset represents new customers acquired during campaigns.
+
+```python
+new_customers_during_campaigns = campaign_customers[  
+    (campaign_customers['first_order_date'] >= campaign_customers['start_date']) &  
+    (campaign_customers['first_order_date'] <= campaign_customers['end_date'])  
+]  
+```
+
+We then calculate the number of unique new customers acquired during campaigns.
+
+```python
+new_customers_count = new_customers_during_campaigns['customer_id'].nunique()  
+print("New Customers Acquired during Campaigns:", new_customers_count)  
+```
+
+---
+
+## Step 5: Calculate Total Campaign Cost
+To calculate CAC, we first determine the total campaign cost by summing up all campaign costs from `campaign_data`.
+
+```python
+total_campaign_cost = campaign_data['campaign_cost'].sum()  
+print("Total Campaign Cost:", total_campaign_cost)  
+```
+
+---
+
+## Step 6: Calculate Customer Acquisition Cost (CAC)
+The CAC is calculated by dividing the total campaign cost by the number of new customers acquired during campaigns.
+
+```python
+cac = total_campaign_cost / new_customers_count  
+print("Customer Acquisition Cost (CAC):", cac)  
+```
+
+**Interpretation of CAC**:  
+The CAC value calculated here represents the average cost of acquiring one new customer through campaigns. This value can be compared with CLV to assess the efficiency of acquisition costs.
+
+```python
+print(f"The calculated CAC is {cac:.2f}, which can now be compared with the CLV to assess acquisition efficiency.")  
+```
+
+---
+
+### Step 7: Calculate CLV-to-CAC Ratio
+Using the previously calculated **CLV** value (19.63), we calculate the **CLV-to-CAC ratio**:
+
+```python
+average_clv = 19.628361061243684  
+clv_to_cac_ratio = average_clv / cac  
+print("Customer Lifetime Value (CLV):", average_clv)  
+print("Customer Acquisition Cost (CAC):", cac)  
+print("CLV-to-CAC Ratio:", clv_to_cac_ratio)  
+```
+
+**Interpretation of CLV-to-CAC Ratio**:  
+The CLV-to-CAC ratio helps evaluate the efficiency of customer acquisition costs. The general benchmark is:
+- **≥3**: Favorable, indicating efficient acquisition costs.
+- **1–3**: Moderate, indicating room for improvement.
+- **<1**: Low, suggesting high acquisition costs relative to customer value.
+
+```python
+if clv_to_cac_ratio >= 3:
+    print("The CLV-to-CAC ratio is favorable (>=3), indicating efficient acquisition costs.")
+elif clv_to_cac_ratio >= 1:
+    print("The CLV-to-CAC ratio is moderate. Consider improving CLV or reducing CAC.")
+else:
+    print("The CLV-to-CAC ratio is low (<1), suggesting that acquisition costs may be too high relative to customer value.")
+```
+
+<img width="916" alt="image" src="https://github.com/user-attachments/assets/f6381112-aeb0-4a45-b2e1-4f1c89924166">
+
+---
+
+## Analysis of Customer Acquisition Cost (CAC) and CLV-to-CAC Ratio
+
+The goal of this analysis is to assess the efficiency of acquisition costs during promotional campaigns by comparing the **Customer Acquisition Cost (CAC)** with the **Customer Lifetime Value (CLV)**.
+
+**Customer Acquisition Cost (CAC)** represents the average cost incurred to acquire a new customer through campaign efforts. It is calculated by dividing the total campaign expenses by the number of new customers gained during these promotional periods. A lower CAC means it costs less to acquire each customer, which can be desirable if the acquired customers bring high long-term value to the business.
+
+To evaluate if these acquisition costs are worthwhile, the **CLV-to-CAC Ratio** is used. This ratio compares the expected revenue a customer will bring throughout their relationship with the brand (CLV) against the cost of acquiring them (CAC). It provides insight into whether the company’s marketing spend is being used effectively.
+
+---
+
+### Insights from the Analysis
+
+1. **New Customer Acquisition through Campaigns**:
+   The analysis identified the number of unique new customers acquired during the campaigns by filtering for customers whose first purchase occurred within the campaign period. This metric helps to understand how effective the campaigns are in attracting new customers.
+
+2. **Total Campaign Costs**:
+   By summing all campaign-related expenses, we gain a clear view of the investment made in customer acquisition efforts. This total cost is an essential factor for calculating CAC.
+
+3. **Calculation of CAC**:
+   Dividing the total campaign cost by the number of new customers acquired gives us the average CAC, representing the cost per customer. A high CAC indicates that acquisition is expensive relative to the volume of new customers gained, while a low CAC implies a more cost-effective acquisition strategy.
+
+4. **CLV-to-CAC Ratio**:
+   The **CLV-to-CAC Ratio** is a critical metric in evaluating acquisition efficiency. A high CLV-to-CAC ratio (≥3) typically suggests that acquisition costs are justified and that the customers acquired bring substantial long-term value. A moderate ratio (between 1 and 3) may indicate room for improvement in either CLV or CAC. A low ratio (<1), as observed in this analysis, implies that the cost to acquire customers may be too high relative to the revenue they generate.
+
+5. **Interpretation of Findings**:
+   In this case, the low CLV-to-CAC ratio (<1) suggests that **current acquisition costs may not be sustainable**, as the lifetime value generated by these customers does not justify the high acquisition costs. This result highlights a potential inefficiency in campaign spending, indicating that the brand is spending more on acquiring customers than they are likely to bring in revenue.
+
+---
+
+### Conclusion:
+Since the **CLV-to-CAC Ratio** is low, it is essential to dig deeper into the **Customer Lifetime Value (CLV)** by breaking it down across various customer segments. Analyzing CLV by attributes such as **age**, **gender**, **campaign type**, and **engagement level** allows us to pinpoint specific segments that may be driving profitability or, conversely, adding to acquisition inefficiency. This segmented analysis will highlight which customer groups are bringing the most value to the brand and which may need more focused retention strategies to enhance their lifetime value.
+
+By identifying high-CLV segments, the company can tailor its acquisition and retention strategies to attract and retain these profitable groups, ultimately improving the overall CLV-to-CAC ratio. For low-CLV segments, this analysis will help the company make informed decisions on whether to adjust acquisition spending or implement targeted initiatives to increase engagement and value.
+
+Therefore, in the next step, we will conduct a **detailed CLV analysis segmented by age, gender, campaign type, and engagement level**. This will enable a more precise approach to customer acquisition and retention, ensuring that resources are allocated to strategies that maximize profitability and sustain long-term customer relationships.
+
+---
+
 
