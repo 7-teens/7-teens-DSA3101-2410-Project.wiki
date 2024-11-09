@@ -537,6 +537,7 @@ The code calculates the **monthly churn rate** by following a structured approac
 5. **Visualization**:
    - Monthly churn rates are stored in a dictionary and visualized as a bar chart, where each bar represents a month’s churn rate.
 
+---
 
 ### General Observations
 
@@ -553,6 +554,8 @@ The churn rates across months reveal patterns of customer retention and disengag
 
 4. **Churn Increase in December**:
    - In December, churn rises to 8.66%, possibly due to the holiday season, where spending behaviors and engagement patterns shift. This end-of-year churn increase highlights a seasonal challenge that may require specific strategies to retain customers.
+
+---
 
 ### Key Insights
 
