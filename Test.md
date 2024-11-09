@@ -319,7 +319,7 @@ print("\nCleaned Campaign Data Sample:\n", campaign_data.head())
 print("\nCleaned Marketing Data Sample:\n", marketing_data.head())  
 ```
 
-# 3. Calculating the Churn Rate
+# 3. Calculating Customer Monthly Churn Rate
 
 ## Load and Prepare Data
 - We load the `orders.csv` data and parse the `order_time` column as a datetime object for accurate date manipulations.
@@ -879,7 +879,7 @@ for i, group in enumerate(unique_age_groups):
 
 ---
 
-### Step 7: Hide Unused Subplots and Add Title
+## Step 7: Hide Unused Subplots and Add Title
 If there is an odd number of age groups, some subplots may remain unused. We hide these unused subplots and add a main title for the entire plot.
 
 ```python
@@ -892,7 +892,130 @@ plt.tight_layout()
 plt.show()  
 ```
 
+<img width="911" alt="image" src="https://github.com/user-attachments/assets/205e598d-8cee-4e77-871e-4d70b39c46f9">
+
+<img width="922" alt="image" src="https://github.com/user-attachments/assets/e31aa219-f994-429b-91dd-c2230aba4918">
+
+---
+## Analysis of Retention Rates Based on Age
+
+The heatmaps represent retention rates segmented by age group, illustrating the likelihood of repeat purchases for each cohort over time. The x-axis represents the months after the first purchase, while the y-axis shows the initial purchase month for each cohort. The color intensity highlights the retention rate, with darker colors representing higher retention. This visualization reveals age-specific trends, providing insights into each age group's engagement patterns.
+
+### General Observations
+
+1. **Under 18 Age Group**:
+   - **Retention Patterns**: There is a strong initial retention rates for each cohort (starting at 100%) in the first month. This indicates that new customers in this age group are initially engaged and likely to make repeat purchases in the month following their first purchase.  However, there is a notable decline in retention rates as months progress. For example, for the Januarty 2019 cohort, retention drops from 100% in the first month to 56% in the second month and continues to decline gradually, showing only 44% by the last month of the year. Additionally, retention varies significantly across cohorts. Some cohorts, like January 2019 and February 2019, maintain relatively higher retention rates, while others, such as March 2019 and May 2019, drop quickly to 0%, indicating a lack of long-term engagement in certain groups.
+   - **Long-Term Retention**: There is a general trend of diminishing retention rates over time. For several cohorts, retention falls to 0% after a few months, especially for those starting later in the year, like March 2019 and May 2019. This suggests that customers in this age group struggle with long-term engagement and are less likely to make repeat purchases after a few months. Additionally, the cohorts from the beginning of the year (e.g., January 2019) exhibit slightly better long-term retention than later cohorts, though this still declines significantly over time. This could indicate seasonal purchasing behaviors or marketing campaigns that were more effective earlier in the year.
+   - **Interpretation**: Since the initial retention of this age group is high but declines sharply, the business might benefit from implementing strategies to maintain engagement beyond the first few months. Loyalty programs, personalized offers, or reminder notifications could encourage repeat purchases. Besides, considering the varying retention rates across cohorts, it would be useful to analyze the effectiveness of any campaigns or engagement strategies employed at different times of the year. Identifying successful practices from high-retention cohorts like January 2019 could provide insights to replicate in future campaigns.
+
+2. **18-24 Age Group**:
+   - **Retention Patterns**: Retention for this age group is relatively strong in the initial months, particularly for cohorts that made their first purchase early in the year. The January 2019 cohort begins with 100% retention, maintaining around 70-73% for the next few months, showing a steady but gradual decline. Similar patterns are observed in the February and March cohorts, though they decline slightly faster.
+   - **Long-Term Retention**: By June to October 2019, retention rates continue to decrease gradually, with most cohorts stabilizing at around 30-45%. For example, the March cohort reaches 32% by October 2109, indicating a consistent drop-off over time. Retention rates decline even further toward the end of the year, with most cohorts dropping to around 0-20% in November and December.
+   - **Interpretation**: This age group likely needs a mix of engaging content and value-driven incentives to sustain interest beyond the first few months, as engagement drops off without substantial long-term reinforcement.
+
+3. **25-34 Age Group**:
+   - **Retention Patterns**: The January 2019 cohort shows high retention in the initial months, with retention rates starting at 100% and remaining around 75-79% through April and May. This reflects strong initial engagement. Other cohorts show a gradual decrease in retention over time, but still maintain moderate rates for a few months after the first purchase. For instance, the May 2019 cohort retains around 39-44% in the following months of June and July.
+   - **Long-Term Retention**: Retention rates tend to decrease gradually over time. For instance, the January cohort stabilizes around 50-57% by **July and August**, while later cohorts have lower long-term retention, often between 20-40%. This indicates that customers in this age group may initially engage well but gradually reduce repeat purchases over time.
+   - **Interpretation**: Customers in this age group appear to find value in the offerings, suggesting that a tailored long-term retention strategy could leverage their initial interest to foster loyalty and repeat engagement. 
+
+4. **35-44 Age Group**:
+   - **Retention Patterns**: Across multiple cohorts, initial retention remains high in the initial month of each cohort's purchase. For example, February 2019 and March 2019 cohorts each begin with 100% retention in their first month, similar to the January 2019 cohort. However, by the second and third months, retention rates start declining noticeably. The February 2019 cohort drops to 55% in March and further declines to 49% in April, while the March 2019 cohort retains 47% in April before continuing to decrease. This trend shows a consistent pattern of high engagement initially, followed by a gradual but steady decline over time.
+   - **Long-Term Retention**: Retention rates remain relatively low in the long term, with some months showing 0% retention in later stages. The occasional increase (such as the October 2019 cohort) suggests possible seasonal or campaign-driven engagement.
+   - **Interpretation**: This age group demonstrates an initial willingness to re-engage but experiences a significant drop-off after the first few months. Loyalty-building efforts might be effective if applied soon after the initial purchase to maintain engagement, as long-term retention tends to be lower without ongoing initiatives.
+
+5. **45-54 Age Group**:
+   - **Retention Patterns**: This age group displays a strong initial retention rate, with retention beginning to drop off around months 4-6. However, the decline is less steep, with several cohorts retaining around 15-20% by later months.
+   - **Long-Term Retention**: Long-term retention rates taper off, with most cohorts, like June 2019, dropping to around 17% by October 2019. However, a few cohorts, such as July 2019 and August 2019, continue to maintain higher retention rates, ranging from 60% to 100% in the later months.The August 2019 cohorts show notably high retention (100%) through several months, suggesting specific factors—such as campaigns or seasonal trends—that may have influenced their engagement.
+   - **Interpretation**: The retention pattern indicates that the this age group has moderate loyalty, with consistent engagement in the early months. However, retention gradually declines over time. This demographic may respond well to targeted loyalty initiatives, especially as engagement levels start to stabilize. Offering exclusive content, loyalty rewards, or periodic re-engagement campaigns could help boost retention in the long term.
+
+6. **55-64 Age Group**:
+   - **Retention Patterns**: Initial retention is high but experiences a steady decline over the following months. For example, the January 2019 cohort retains around 70% by the June 2019 and continues to decrease gradually. Other cohorts, like March 2019 and April 2019, also show a significant drop in retention within the first few months, indicating a steady loss of engagement after the initial period.
+   - **Long-Term Retention**:  Long-term retention stabilizes at lower rates (typically around 10-20%) for early cohorts, indicating less sustained engagement over time compared to younger groups. Some cohorts, such as May 2019, show retention rates of 8% in later months, while others, like August 2019, briefly maintain high retention (100%) before dropping off completely to 0%.
+   - **Interpretation**: While this age group has lower long-term engagement, they demonstrate moderate loyalty in the mid-term. Retention strategies that emphasize personalized experiences or value-based rewards might encourage longer-lasting engagement, especially for cohorts showing initial responsiveness to engagement efforts.
+
+7. **65+ Age Group**:
+   - **Retention Patterns**: This group shows high initial retention, particularly for the January cohort, but quickly decreases in subsequent months.
+   - **Long-Term Retention**: Retention declines significantly over time for most cohorts, with only a small portion of customers remaining engaged in the long term, often stabilizing at low levels or dropping to 0% for some cohorts.
+   - **Interpretation**: The rapid disengagement indicates that current strategies may not resonate well with this age group. This suggests that a more tailored retention strategy, focusing on personalized communication or value-driven engagement, could help retain their interest and encourage repeat purchases among this demographic.
+
+### Key Insights
+
+1. **Effective Initial Retention Across All Age Groups**: All age groups display strong initial retention rates, indicating effective initial engagement strategies, likely through targeted advertising or onboarding processes that successfully attract new customers.
+   
+2. **Age-Specific Retention Decline Patterns**: Younger age groups (Under 18 and 18-24) experience rapid declines in retention, suggesting that the current retention strategy lacks elements to sustain their interest. The middle age groups (25-54) have better retention, suggesting potential for building longer-term loyalty within these age brackets.
+   
+3. **Middle-Aged Cohorts Show Higher Long-Term Engagement**: The 25-54 age groups exhibit slightly better retention, suggesting a higher likelihood of long-term engagement. These cohorts might benefit from further loyalty-driven strategies to enhance their retention potential.
+
+4. **Older Demographics Show Declining Engagement**: The 55-64 and 65+ age groups display lower long-term retention, indicating that these demographics might require different approaches for effective engagement.
+
 ---
 
+## Summary of Effectiveness of Current Retention Strategy
+
+The current retention strategy appears **partially effective** but lacks long-term engagement capabilities. While initial retention rates for some early cohorts are relatively strong, there is a significant decline within a few months, with some cohorts showing retention rates as low as 0% just a few months after their initial purchase. This trend indicates that the retention strategy may successfully attract customers initially but struggles to maintain their interest over time.
+
+- **Effective Elements**: 
+   - The strategy is effective in engaging customers initially, as evidenced by high first-month retention rates. For example, the January 2019 cohort shows retention rates around 70-100% in the first month, suggesting that initial promotions, onboarding processes, or first-purchase incentives are effective in capturing customer interest.
+   - The middle age groups (25-54) exhibit relatively stable retention over time compared to other groups, indicating that the current strategy has some appeal to this demographic, potentially due to loyalty programs or value-driven offerings.
+
+- **Ineffective Elements**:
+   - There is a rapid decline in retention across most cohorts after the first few months, especially among younger (Under 18 and 18-24) and older age groups (55+). This suggests that the strategy lacks elements that foster long-term loyalty and repeat purchases.
+   - The retention strategy does not seem to adapt effectively to changing customer needs or preferences across age groups, particularly for the youngest and oldest demographics, which experience the most significant drop-offs. This indicates an opportunity to diversify engagement tactics based on age-specific interests and preferences.
+
+---
+
+## Recommendations for Further Action
+
+1. **Age-Specific Engagement Programs**:
+   - **Younger Age Groups (Under 18 and 18-24)**:
+     - **Gamification**: Implement gamified elements, such as badges, rewards, and levels for repeat purchases, which may appeal to younger customers' desire for interactive and rewarding experiences.
+     - **Influencer Partnerships and Social Media Campaigns**: Collaborate with social media influencers and promote user-generated content that resonates with this age group, encouraging brand affinity and organic engagement.
+     - **Targeted Promotions and Limited-Time Offers**: Use time-sensitive promotions to create a sense of urgency, driving repeat purchases among younger customers who may prefer spontaneous shopping.
+
+   - **Middle Age Groups (25-54)**:
+     - **Personalized Offers**: Use insights from purchase history and engagement data to create highly personalized recommendations, offers, and content that align with their purchasing preferences.
+     - **Exclusive Access and VIP Programs**: Offer this demographic exclusive access to new products, private sales, or members-only events. This age group may appreciate the exclusivity and feel more valued, enhancing loyalty.
+     - **Advanced Loyalty Program**: Introduce a points-based loyalty program that offers increasing benefits over time, encouraging long-term commitment to the brand.
+
+   - **Older Age Groups (55+)**:
+     - **Customer Care Programs**: Provide additional customer care resources to foster loyalty, such as dedicated support lines or personalized customer service, ensuring they feel supported and valued.
+     - **Educational Content**: Offer informational content, such as product guides, tutorials, or "how-to" videos that cater to this demographic’s preferences, helping them make more informed purchase decisions.
+     - **Community Engagement and Support Initiatives**: Highlight community and support initiatives that resonate with older age groups, such as sustainability or corporate social responsibility, to increase their brand loyalty.
+
+2. **Implement Comprehensive Feedback Collection**:
+   - **Post-Purchase Surveys**: Send surveys after each purchase to understand satisfaction and address any immediate concerns, allowing for continuous improvement.
+   - **Regular Engagement Surveys**: Conduct periodic surveys across different age groups to gather insights on how well the company meets their expectations and how to adjust offerings accordingly.
+
+3. **Targeted Re-Engagement Campaigns**:
+   - **Win-Back Campaigns**: For cohorts showing sharp declines, deploy win-back campaigns that include personalized offers or incentives, specifically targeting lapsed customers.
+   - **Seasonal Promotions and Thematic Campaigns**: Use seasonal events or holidays to re-engage inactive customers, offering themed promotions that appeal to each age group's unique preferences.
+
+4. **Enhanced Retention Analytics and Segmentation**:
+   - **Age-Specific Monthly Tracking**: Develop a dashboard to monitor retention rates by age group on a monthly basis, allowing for timely insights into specific trends and potential drop-off points.
+   - **Behavioral Segmentation within Age Groups**: Segment each age group further based on purchasing behavior, enabling a more granular understanding of each segment’s engagement and tailoring strategies accordingly.
+
+5. **Expand Loyalty and Referral Programs**:
+   - **Tiered Loyalty Programs**: Implement tiered loyalty systems with increasing benefits for repeat purchases, designed to retain high-value customers in the 25-54 age range.
+   - **Referral Incentives**: Encourage referrals by offering incentives to customers who bring in friends or family, fostering organic growth, particularly among younger age groups.
+
+6. **Leverage Predictive Analytics for Proactive Engagement**:
+   - **Churn Prediction Models**: Utilize machine learning models to predict customer churn by age and behavioral data, allowing proactive engagement.
+   - **Automated Re-Engagement Triggers**: Set up automated notifications or email campaigns targeting customers at risk of churn, with content tailored to their engagement patterns.
+
+7. **Offer Exclusive Access and Age-Group-Specific Benefits**:
+   - **Exclusive Product Access**: Provide early access to new products or seasonal promotions tailored to different age groups, such as trendy items for younger audiences and exclusive VIP access for older age groups.
+   - **VIP Customer Support for Older Demographics**: Introduce VIP customer support services or personalized onboarding for the 55+ age groups, which may value convenience and reliability.
+
+8. **Experiment with New Engagement Channels Tailored to Younger Demographics**:
+   - **Social Media Expansion**: Build brand presence on platforms popular among younger audiences, like TikTok and Snapchat, with interactive, short-form video content that aligns with current trends.
+   - **Interactive Content Creation**: Engage with the Under 18 and 18-24 age groups through interactive content, like polls, challenges, or stories that showcase products in fun and relatable formats.
+
+9. **Build a Community-Driven Approach to Encourage Peer Influence**:
+   - **Online Community Forum**: Create an online forum or social platform where customers can interact, share experiences, and offer advice. Introduce incentives for active participation, such as exclusive rewards or access to events.
+   - **Incentivize Peer Influence**: Encourage community members to share reviews or refer friends, especially within middle-aged and younger groups, to leverage social influence and foster organic growth.
+
+By implementing these recommendations, the brand can address retention challenges effectively across age groups, enhancing customer satisfaction and fostering long-term loyalty.
+
+---
 
 
