@@ -2411,7 +2411,220 @@ By implementing these recommendations, the brand can further optimize its custom
 
 ---
 
+# 5.4 Customer Lifetime Value (CLV) by Engagement Level (High vs Low Engagement)
 
+In this step, we analyze Customer Lifetime Value (CLV) across different engagement levels (High vs. Low Engagement). By examining CLV by engagement, we can identify the impact of customer engagement on lifetime value.
+
+## Step 1: Define Engagement Levels
+We define engagement levels based on the sum of key engagement metrics (`open_count_last_30_days`, `login_count_last_30_days`, and `checkout_count_last_30_days`). Customers with a `total_engagement` score above the median are categorized as **High Engagement**; others are categorized as **Low Engagement**.
+
+``` python
+customer_data['total_engagement'] = (customer_data['open_count_last_30_days'] +  
+                                     customer_data['login_count_last_30_days'] +  
+                                     customer_data['checkout_count_last_30_days'])  
+
+median_total_engagement = customer_data['total_engagement'].median()  
+customer_data['engagement_level'] = customer_data['total_engagement'].apply(  
+    lambda x: 'High Engagement' if x > median_total_engagement else 'Low Engagement'  
+)  
+```
+
+We merge this engagement level information with `sales_data`.
+
+``` python
+sales_data = sales_data.merge(customer_data[['customer_id', 'engagement_level']], on='customer_id', how='left')  
+```
+
+---
+
+## Step 2: Calculate Revenue per Order
+Revenue per order is calculated by subtracting any `additional_discount` from `price_actual`. We handle cases where `additional_discount` might be missing by setting a default of 0.
+
+``` python
+sales_data['revenue'] = sales_data['price_actual'] - sales_data.get('additional_discount', 0)  
+```
+
+---
+
+## Step 3: Aggregate Data by Engagement Level
+To understand purchasing patterns by engagement level, we calculate total revenue and unique purchases for each engagement level. From this, we derive the **Average Purchase Value (APV)** by dividing `total_revenue` by `total_purchases`.
+
+``` python
+engagement_grouped = sales_data.groupby('engagement_level').agg(  
+    total_revenue=('revenue', 'sum'),  
+    total_purchases=('order_id', 'nunique')  
+).reset_index()  
+
+engagement_grouped['average_purchase_value'] = engagement_grouped['total_revenue'] / engagement_grouped['total_purchases']  
+```
+
+---
+
+## Step 4: Calculate Average Purchase Frequency (APF)
+We determine **Average Purchase Frequency (APF)** by calculating the mean number of purchases per customer within each engagement level.
+
+``` python
+purchases_per_customer = sales_data.groupby(['customer_id', 'engagement_level'])['order_id'].nunique().reset_index()  
+average_purchase_frequency = purchases_per_customer.groupby('engagement_level')['order_id'].mean().reset_index()  
+average_purchase_frequency.rename(columns={'order_id': 'average_purchase_frequency'}, inplace=True)  
+```
+
+This result is merged with `engagement_grouped`.
+
+``` python
+engagement_grouped = engagement_grouped.merge(average_purchase_frequency, on='engagement_level', how='left')  
+```
+
+---
+
+## Step 5: Calculate Average Customer Lifespan (ACL)
+We calculate each customer’s lifespan in days based on their first and last purchase dates, and then determine the average lifespan in years for each engagement level.
+
+``` python
+customer_lifespans = sales_data.groupby(['customer_id', 'engagement_level'])['order_time'].agg(['min', 'max']).reset_index()  
+customer_lifespans['lifespan'] = (customer_lifespans['max'] - customer_lifespans['min']).dt.days  
+
+average_customer_lifespan = customer_lifespans.groupby('engagement_level')['lifespan'].mean().reset_index()  
+average_customer_lifespan['average_customer_lifespan_years'] = average_customer_lifespan['lifespan'] / 365  
+```
+
+This result is merged with `engagement_grouped`.
+
+``` python
+engagement_grouped = engagement_grouped.merge(average_customer_lifespan[['engagement_level', 'average_customer_lifespan_years']], on='engagement_level', how='left')  
+```
+
+---
+
+## Step 6: Calculate Customer Lifetime Value (CLV) by Engagement Level
+Using **Average Purchase Value (APV)**, **Average Purchase Frequency (APF)**, and **Average Customer Lifespan (ACL)**, we calculate **Customer Lifetime Value (CLV)** for each engagement level.
+
+``` python
+engagement_grouped['customer_lifetime_value'] = (  
+    engagement_grouped['average_purchase_value'] *  
+    engagement_grouped['average_purchase_frequency'] *  
+    engagement_grouped['average_customer_lifespan_years']  
+)  
+```
+
+We then output the key metrics for each engagement level.
+
+``` python
+print(engagement_grouped[['engagement_level', 'total_revenue', 'total_purchases', 'average_purchase_value',  
+                          'average_purchase_frequency', 'average_customer_lifespan_years',  
+                          'customer_lifetime_value']])  
+```
+
+---
+
+## Step 7: Visualize Metrics by Engagement Level
+We use a 2x2 grid of bar plots to display key metrics: **Average Purchase Value (APV)**, **Average Purchase Frequency (APF)**, **Average Customer Lifespan (ACL)**, and **Customer Lifetime Value (CLV)** by engagement level.
+
+``` python
+fig, axes = plt.subplots(2, 2, figsize=(16, 12))  
+fig.patch.set_facecolor('white')  
+```
+
+Each metric is plotted using a bar plot, with labeled values for clarity. The color palette differentiates engagement levels: green for High Engagement and orange for Low Engagement.
+
+``` python
+plt.suptitle("Customer Lifetime Value (CLV) by Engagement Level", fontsize=25, fontweight='bold', y=1)  
+plt.subplots_adjust(top=0.3)  
+plt.tight_layout()  
+plt.show()  
+```
+
+<img width="623" alt="image" src="https://github.com/user-attachments/assets/27df367a-59e3-4ed1-86ef-5ef9a2dda70e">
+
+![image](https://github.com/user-attachments/assets/8f044d23-8bad-444d-aab1-1127ac028cf9)
+
+---
+
+## Analysis of Customer Lifetime Value (CLV) Based on Engagement Level (High vs Low Engagement)
+
+This analysis evaluates **Customer Lifetime Value (CLV)** across different engagement levels—**High Engagement** and **Low Engagement**. Engagement level is a significant indicator of how frequently and consistently customers interact with the brand, impacting their purchase frequency, average purchase value, and overall lifespan with the brand.
+
+---
+
+### General Observations
+
+1. **Average Purchase Value by Engagement Level**:
+   - **Overview**: Both high and low engagement groups show similar average purchase values, with only a slight difference ($36.85 for high engagement vs. $37.94 for low engagement).
+   - **Interpretation**: This similarity suggests that both groups spend comparably per transaction. Therefore, the difference in overall CLV is likely influenced more by frequency and lifespan rather than individual purchase value.
+
+2. **Average Purchase Frequency by Engagement Level**:
+   - **Overview**: Customers with high engagement levels have an average purchase frequency of 72.37, while those with low engagement average only 9.19 purchases.
+   - **Interpretation**: The stark contrast in purchase frequency indicates that high-engagement customers are significantly more active, which directly enhances their CLV. This suggests that fostering frequent interactions is key to improving lifetime value.
+
+3. **Average Customer Lifespan by Engagement Level**:
+   - **Overview**: High-engagement customers have an average lifespan of 0.78 years, compared to 0.47 years for low-engagement customers.
+   - **Interpretation**: High engagement not only encourages frequent purchases but also extends the customer's relationship with the brand. This longer lifespan further contributes to higher CLV.
+
+4. **Customer Lifetime Value (CLV) by Engagement Level**:
+   - **Overview**: The CLV for high-engagement customers is $2075.01, drastically higher than the $162.74 for low-engagement customers.
+   - **Interpretation**: High engagement yields a substantial return in CLV, underscoring the importance of engagement-focused retention strategies. The substantial difference in CLV indicates that customer engagement level is a critical driver of long-term profitability.
+
+---
+
+### Key Insights
+
+1. **Engagement Level Directly Impacts CLV**: Customers with high engagement demonstrate a significantly higher CLV due to increased purchase frequency and longer customer lifespan.
+2. **Retention through Frequent Engagement**: The data shows that boosting engagement frequency can lead to substantial improvements in CLV, as high-engagement customers are not only more active but also maintain a longer relationship with the brand.
+3. **Sustained Engagement Yields Greater Profitability**: The long lifespan and high purchase frequency of engaged customers underscore the financial benefits of investing in strategies that encourage continuous interaction.
+
+---
+
+## Summary of Effectiveness of Current Retention Strategy
+
+The current retention strategy appears **effective in driving engagement among high-value customers** but may fall short in fostering engagement across the broader customer base. The high CLV for engaged customers demonstrates the value of engagement-focused strategies; however, the low CLV among less engaged customers suggests that more can be done to uplift this group.
+
+- **Effective Aspects**:
+   - The strategy effectively maximizes value among already engaged customers, as seen by the high CLV, purchase frequency, and lifespan for this group.
+   - High-engagement campaigns and touchpoints seem to be successful for customers who are already interacting frequently with the brand.
+
+- **Ineffective Aspects**:
+   - The retention strategy lacks elements to convert low-engagement customers into high-engagement ones. This leads to a wide gap in CLV between the two groups.
+   - Limited efforts to boost engagement frequency and lifespan in the low-engagement group result in a significant disparity in lifetime value.
+
+Overall, while the strategy excels with engaged customers, it requires expansion to encompass and uplift the low-engagement segment to achieve more balanced CLV growth across all customer groups.
+
+---
+
+## Recommendations for Further Action
+
+1. **Expand Engagement Programs to Low-Engagement Customers**:
+   - **Goal**: Increase CLV among low-engagement customers by encouraging more frequent interactions.
+   - **Action**: Introduce personalized engagement campaigns targeted at low-engagement customers, including incentives like discounts on next purchases or loyalty points for more frequent shopping.
+   - **Priority**: High — improving engagement among this group could significantly enhance overall CLV.
+
+2. **Develop a Tiered Loyalty Program to Encourage Frequent Purchases**:
+   - **Goal**: Increase purchase frequency across both engagement levels, with a focus on boosting CLV.
+   - **Action**: Implement a tiered loyalty program that rewards customers based on their purchase frequency and engagement level. Higher engagement levels unlock additional benefits such as free shipping, exclusive access to products, or bonus points.
+   - **Priority**: High — a loyalty program tailored to engagement can encourage more frequent shopping and sustain long-term relationships.
+
+3. **Incorporate Personalized Retention Touchpoints Based on Engagement Level**:
+   - **Goal**: Tailor retention strategies to the specific behaviors of high and low-engagement customers.
+   - **Action**: Use personalized messaging and offers to re-engage low-engagement customers and further incentivize high-engagement customers. For example, send reminders for discounts to low-engagement customers and offer exclusive early access to sales for high-engagement customers.
+   - **Priority**: Medium — targeted personalization can improve relevance, encouraging higher interaction rates.
+
+4. **Analyze Customer Feedback and Behavior Patterns for Low-Engagement Customers**:
+   - **Goal**: Understand the barriers preventing low-engagement customers from frequent interactions.
+   - **Action**: Collect feedback through surveys or analyze behavior patterns to identify why low-engagement customers are less active. Adjust campaigns and engagement efforts based on these insights to better address their needs.
+   - **Priority**: Medium — understanding customer challenges can guide more effective engagement strategies.
+
+5. **Launch a Re-Engagement Campaign Targeted at Dormant Customers**:
+   - **Goal**: Reactivate low-engagement customers who have made few purchases and increase their purchase frequency.
+   - **Action**: Create a re-engagement campaign with attractive offers (e.g., limited-time discounts or rewards for returning customers) to bring dormant customers back into active engagement.
+   - **Priority**: Medium — re-engaging inactive customers offers an opportunity to improve CLV without acquiring new customers.
+
+6. **Optimize Communication Channels for Engagement**:
+   - **Goal**: Use the most effective channels to reach customers and sustain engagement.
+   - **Action**: Experiment with various communication channels (email, SMS, push notifications) to determine which are most effective for different engagement levels. Tailor communication frequency and content to maximize interaction.
+   - **Priority**: Medium — optimizing communication can enhance reach and effectiveness, supporting engagement goals.
+
+Implementing these recommendations will enable the brand to bridge the engagement gap, improve retention, and achieve higher overall CLV. By focusing on targeted strategies for different engagement levels, the brand can cultivate stronger, more profitable customer relationships.
+
+---
 
 
 
