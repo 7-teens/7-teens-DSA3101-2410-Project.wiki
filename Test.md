@@ -2767,8 +2767,154 @@ plt.show()
 
 ---
 
+# 5.5.1 Verification Code to Analyze Customer Lifespans and Campaign Date Range for Near-Zero CLV in "High Priority Seasonal Sales Date"
 
+In this step, we examine the time frame during which the "High Priority Seasonal Sales Date" campaign occurred. Additionally, we analyze the distribution of customer lifespans within this campaign to gain insights into customer engagement and retention over time.
 
+---
+
+## Step 1: Check the Date Range for the "High Priority Seasonal Sales Date" Campaign
+We filter `sales_data` for records related to the "High Priority Seasonal Sales Date" campaign and identify the start and end dates of customer purchases within this campaign.
+
+```python
+campaign_date_range = sales_data[sales_data['campaign_name'] == 'High Priority Seasonal Sales Date']['order_time']  
+print("Campaign start date:", campaign_date_range.min())  
+print("Campaign end date:", campaign_date_range.max())  
+```
+
+This provides an overview of when the campaign was active, allowing us to align marketing actions with customer activity data.
+
+---
+
+## Step 2: Analyze the Distribution of Customer Lifespans within the Campaign
+To understand how long customers engaged with the brand after participating in the "High Priority Seasonal Sales Date" campaign, we calculate the lifespan distribution for customers in this campaign.
+
+```python
+hp_seasonal_lifespans = customer_lifespans[customer_lifespans['campaign_name'] == 'High Priority Seasonal Sales Date']  
+print("Customer lifespan distribution:\n", hp_seasonal_lifespans['lifespan'].describe())  
+```
+
+The descriptive statistics (`describe()`) provide insights into the average, minimum, maximum, and variability in customer lifespans, helping us assess retention patterns following the campaign.
+
+<img width="342" alt="image" src="https://github.com/user-attachments/assets/e490fbf4-12af-47de-bfc6-86884e5349f6">
+
+### Campaign Analysis: High Priority Seasonal Sales Date (Explanation for Near-Zero CLV Value))
+
+The analysis of the "High Priority Seasonal Sales Date" campaign confirms that it was a single-day event, taking place only on **November 29, 2019**. Below is a breakdown of the key findings:
+
+- **Single-Day Campaign**: The campaign ran from 00:15 to 23:56, indicating that all customer purchases occurred within a single 24-hour period.
+
+- **Customer Lifespan**: Due to the single-day duration, every customer has a lifespan of 1 day (with a minimum value set to 1 day for customers who made purchases on the same day). The distribution statistics for customer lifespan—mean, min, max, 25th percentile, and so on—all show a value of 1.0, reinforcing that all purchases were made exclusively within this day.
+
+These findings highlight that the "High Priority Seasonal Sales Date" campaign was likely a flash sale or a special promotional event that attracted purchases within a constrained timeframe.
+
+### Rationale for Setting a Minimum Lifespan of 1 Day
+
+Setting a minimum lifespan of 1 day for customers in single-day campaigns, such as this one, is essential for the following reasons:
+
+1. **Avoiding Zero-Day Lifespans**: Without this adjustment, customers with same-day purchases would have a calculated lifespan of zero days. This zero value could distort further calculations, particularly in metrics like customer lifetime value (CLV), where lifespan is a factor. A zero-day lifespan would reduce CLV calculations to zero, inaccurately reflecting the customer’s engagement with the campaign.
+
+2. **Accurately Representing Customer Engagement**: Even though purchases occurred within a single day, a minimum lifespan of 1 day more accurately reflects the customer’s active participation in the campaign. This approach captures the fact that each customer engaged with the campaign, even if only briefly, and provides a consistent way to account for customer engagement in short-duration campaigns.
+
+3. **Ensuring Consistency in Lifespan Metrics Across Campaigns**: Applying a minimum threshold of 1 day for single-day campaigns maintains consistency across different campaigns when calculating metrics like average customer lifespan. Without this adjustment, single-day campaigns would contribute zero values, skewing comparisons with longer campaigns and potentially obscuring insights in cross-campaign analyses.
+
+By implementing a minimum lifespan threshold, the analysis remains robust, accurately capturing customer engagement in short campaigns and maintaining consistency in lifespan metrics across different campaign types.
+
+---
+
+## Analysis of Customer Lifetime Value (CLV) Based on Promotional Campaign Type
+
+This analysis assesses **Customer Lifetime Value (CLV)** across four distinct promotional campaign types: **High Priority Mega Sales Date**, **Additional Mega Sales Date**, **High Priority Seasonal Sales Date**, and **Other Seasonal Sales Date**. Each campaign type’s effectiveness is evaluated based on average purchase value, purchase frequency, customer lifespan, and resulting CLV.
+
+### General Observations
+
+1. **Average Purchase Value by Campaign Type**:
+   - **High Priority Mega Sales Date**: Average purchase value is $30.13, indicating customers tend to make moderately valued purchases during these campaigns.
+   - **Additional Mega Sales Date**: Similar to High Priority Mega Sales, with an average purchase value of $29.63.
+   - **High Priority Seasonal Sales Date**: Highest purchase value among all campaign types at $45.36, suggesting this campaign effectively encourages high-value purchases.
+   - **Other Seasonal Sales Date**: Lowest purchase value at $27.34, implying these campaigns attract customers who make smaller purchases on average.
+   - **Interpretation**: High Priority Seasonal campaigns appear successful at motivating customers to spend more per transaction, whereas Other Seasonal Sales attract lower-value purchases.
+
+2. **Average Purchase Frequency by Campaign Type**:
+   - **High Priority Mega Sales Date**: Average purchase frequency is 4.10, indicating moderate customer engagement.
+   - **Additional Mega Sales Date**: Slightly lower frequency at 3.93, showing consistent customer engagement but less frequent than Other Seasonal Sales.
+   - **High Priority Seasonal Sales Date**: Lowest purchase frequency at 2.49, highlighting limited repeat purchases within this campaign.
+   - **Other Seasonal Sales Date**: Highest purchase frequency at 4.78, suggesting customers are more inclined to return during recurring seasonal events.
+   - **Interpretation**: Other Seasonal Sales are effective in generating repeated interactions, likely due to the familiarity or recurring nature of these campaigns.
+
+3. **Average Customer Lifespan by Campaign Type**:
+   - **High Priority Mega Sales Date**: Customer lifespan is relatively short at 0.08 years, indicating limited post-campaign engagement.
+   - **Additional Mega Sales Date**: Marginally longer lifespan at 0.13 years, but still reflects short-term engagement.
+   - **High Priority Seasonal Sales Date**: Minimal lifespan close to 0 years, signifying that this campaign attracts one-time purchases.
+   - **Other Seasonal Sales Date**: Longest lifespan at 0.27 years, showing that these campaigns successfully foster longer-lasting customer relationships.
+   - **Interpretation**: Other Seasonal Sales appear more successful in establishing ongoing customer relationships, unlike high-priority, one-time events, which attract short-term buyers.
+
+4. **Customer Lifetime Value (CLV) by Campaign Type**:
+   - **High Priority Mega Sales Date**: CLV is $10.26, indicating moderate value contribution with limited repeat purchases.
+   - **Additional Mega Sales Date**: CLV increases to $14.82, reflecting slightly better customer retention and value than High Priority Mega Sales.
+   - **High Priority Seasonal Sales Date**: Lowest CLV at $0.31, showing minimal long-term impact despite high individual transaction value.
+   - **Other Seasonal Sales Date**: Highest CLV at $35.85, demonstrating strong returns due to high purchase frequency and longer customer lifespan.
+   - **Interpretation**: Other Seasonal Sales generate the highest CLV, indicating that consistent, recurring events are more effective at sustaining profitable customer relationships than high-intensity, single-day sales.
+
+### Key Insights
+
+1. **Recurring Campaigns Drive Higher CLV**: Other Seasonal Sales Date campaigns outperform in terms of CLV, purchase frequency, and customer lifespan, highlighting the effectiveness of recurring seasonal promotions.
+2. **One-Time High-Priority Sales Lack Longevity**: High Priority campaigns (both Mega and Seasonal) tend to attract high initial purchases but fail to sustain long-term engagement, leading to lower CLV.
+3. **Frequency and Relationship Duration are Critical**: The CLV data underscores that sustained customer engagement and relationship duration contribute more significantly to profitability than one-off, high-value transactions.
+
+---
+
+## Summary of Effectiveness of Current Retention Strategy
+
+The current retention strategy appears **effective for seasonal, recurring campaigns** (especially **Other Seasonal Sales Date**), as these events foster frequent purchases and longer customer relationships, resulting in higher CLV. However, the strategy is **less effective for high-priority, single-day campaigns**, which drive high-value transactions but fail to retain customers long-term.
+
+- **Effective Aspects**:
+   - Recurring seasonal campaigns are successful in promoting repeat purchases and longer customer lifespans, which directly contribute to higher CLV.
+   - **Other Seasonal Sales Date** campaigns achieve the best balance of purchase frequency and lifespan, resulting in the highest CLV.
+
+- **Ineffective Aspects**:
+   - High-priority campaigns, such as **High Priority Mega Sales Date** and **High Priority Seasonal Sales Date**, generate high transaction values but lack retention mechanisms to convert one-time buyers into long-term customers.
+   - The retention strategy does not capitalize on post-campaign engagement opportunities, particularly for high-value customers acquired during high-priority events.
+
+Overall, the strategy is highly effective for seasonal campaigns but requires improvements to increase customer retention from high-priority, one-time campaigns to enhance long-term value.
+
+---
+
+## Recommendations for Further Action
+
+1. **Introduce Post-Campaign Retention Strategies for High-Priority Events**:
+   - **Goal**: Convert high-priority campaign participants into repeat customers.
+   - **Action**: Implement follow-up offers or loyalty incentives to encourage repeat purchases after high-priority campaigns. For example, offer a discount or exclusive access for a future event to customers who participated in high-priority sales.
+   - **Priority**: High — increasing retention for high-priority campaigns could significantly improve overall CLV.
+
+2. **Enhance Seasonal Campaigns with a Loyalty Program**:
+   - **Goal**: Strengthen the impact of recurring seasonal campaigns by building customer loyalty.
+   - **Action**: Create a loyalty program where frequent buyers during seasonal campaigns accumulate points or benefits for future use, encouraging consistent engagement throughout the year.
+   - **Priority**: High — reinforcing loyalty in seasonal campaigns can sustain high CLV and promote customer retention.
+
+3. **Utilize Targeted Re-Engagement for One-Time Buyers**:
+   - **Goal**: Increase the likelihood of one-time, high-priority campaign customers returning.
+   - **Action**: Send personalized follow-up offers or reminders to customers who participated in high-priority events but did not engage afterward. For example, provide a limited-time discount as an incentive to return.
+   - **Priority**: Medium — re-engaging these customers could help convert one-time transactions into recurring revenue.
+
+4. **Implement a Subscription-Based Model for High-Frequency Shoppers**:
+   - **Goal**: Encourage consistent engagement among customers who frequently participate in seasonal campaigns.
+   - **Action**: Offer a subscription or membership option where customers can pay a yearly fee for exclusive benefits across all seasonal sales events, such as priority access, free shipping, or discounts.
+   - **Priority**: Medium — a subscription model can enhance retention and create steady revenue from loyal, high-frequency shoppers.
+
+5. **Experiment with Exclusive Member-Only Sales for High-Value Customers**:
+   - **Goal**: Differentiate high-priority customers and provide them with unique benefits to foster loyalty.
+   - **Action**: Host member-only sales or early-access events for customers who frequently participate in high-priority campaigns, adding an element of exclusivity to retain valuable customers.
+   - **Priority**: Medium — exclusive offerings can strengthen customer loyalty and make high-priority campaigns more attractive for recurring participants.
+
+6. **Refine Campaign Communication Strategies**:
+   - **Goal**: Tailor messaging for each campaign type to maximize customer reach and engagement.
+   - **Action**: Use targeted messaging that reflects the unique appeal of each campaign type (e.g., urgency for high-priority events, community engagement for seasonal events). Test various communication channels (email, SMS, social media) to identify the most effective medium for each campaign.
+   - **Priority**: Medium — effective communication can increase engagement and optimize each campaign’s impact.
+
+By implementing these recommendations, the brand can improve engagement and CLV across different campaign types. Focusing on both immediate conversions and long-term retention will foster stronger customer loyalty, ultimately enhancing profitability and building a more sustainable customer base.
+
+---
 
 
 
