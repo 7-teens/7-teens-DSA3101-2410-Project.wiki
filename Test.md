@@ -1016,4 +1016,447 @@ By implementing these recommendations, the brand can address retention challenge
 
 ---
 
+# 4.3 Analyzing Customer Retention Rates by Gender
+
+In this step, we analyze retention rates by gender to understand how customer loyalty varies between male and female customers. By comparing the retention patterns across genders, we can gain insights into the behaviors of different customer segments.
+
+## Step 1: Load and Prepare Data
+We start by loading the `orders_data` and `customer_data` datasets. Then, we:
+- Convert the `order_time` column in `orders_data` to datetime format for time-based analysis.
+- Extract the month from `order_time` to create an `order_month` column, grouping orders by month.
+- Calculate each customer’s first purchase month, stored in the `first_purchase` column, to establish cohorts for each customer based on when they first made a purchase.
+
+```python
+import pandas as pd  
+import matplotlib.pyplot as plt  
+import seaborn as sns  
+
+orders_data = pd.read_csv('../Cleaned_Datasets/orders.csv')  
+customer_data = pd.read_csv('../Cleaned_Datasets/customers_sg.csv')  
+
+orders_data['order_time'] = pd.to_datetime(orders_data['order_time'], errors='coerce')  
+orders_data['order_month'] = orders_data['order_time'].dt.to_period('M')  
+
+first_purchase = orders_data.groupby('customer_id')['order_month'].min()  
+orders_data = orders_data.join(first_purchase.rename('first_purchase'), on='customer_id')  
+```
+
+---
+
+## Step 2: Merge Gender Information into Orders Data
+To analyze retention rates by gender, we merge gender information from `customer_data` into `orders_data` using `customer_id` as the key. To prevent issues, we drop duplicate `customer_id` entries in `customer_data` before merging.
+
+```python
+orders_data = pd.merge(orders_data, customer_data[['customer_id', 'gender']].drop_duplicates(), on='customer_id', how='left')  
+```
+
+---
+
+## Step 3: Prepare Subplots for Gender-Based Retention Analysis
+We set up a 1x2 grid of subplots, one for each gender, and define color maps for each gender to distinguish between them visually in the retention heatmaps.
+
+```python
+genders = orders_data['gender'].dropna().unique()  
+fig, axes = plt.subplots(1, 2, figsize=(20, 8))  
+color_maps = {'Male': 'YlGnBu', 'Female': 'YlOrBr'}  
+```
+
+---
+
+## Step 4: Calculate and Plot Retention Rates by Gender
+For each gender:
+1. Filter `orders_data` to include only customers of the current gender.
+2. Calculate the retention counts by grouping data by `first_purchase` (cohort) and `order_month` (repeat purchase month).
+3. Calculate cohort sizes for each cohort’s first purchase month as the denominator in the retention rate calculation.
+4. Calculate retention rates for each month by dividing each month’s count by the initial cohort size.
+5. Plot the retention rates for the gender group using a heatmap.
+
+```python
+for i, gender in enumerate(genders):  
+    gender_data = orders_data[orders_data['gender'] == gender]  
+
+    gender_retention = gender_data.groupby(['first_purchase', 'order_month'])['customer_id'].nunique().unstack(fill_value=0)  
+    gender_counts = gender_retention.apply(lambda x: x[x > 0].iloc[0] if x[x > 0].any() else 0, axis=1)  
+    retention_rates = gender_retention.divide(gender_counts, axis=0).fillna(0)  
+
+    sns.heatmap(retention_rates, annot=True, fmt=".0%", cmap=color_maps.get(gender, 'YlGnBu'), ax=axes[i])  
+    axes[i].set_title(f"Retention Rates for {gender} Customers", fontsize=14, fontweight='bold')  
+    axes[i].set_xlabel("Month of Repeat Purchase")  
+    axes[i].set_ylabel("Cohort (First Purchase Month)")  
+```
+
+---
+
+## Step 5: Finalize Plot with Title and Layout Adjustments
+We add a main title, adjust the spacing for readability, and ensure all elements fit within the layout.
+
+```python
+plt.suptitle("Retention Rates by Gender", fontsize=25, fontweight='bold', y=1)  
+plt.subplots_adjust(top=0.3)  
+plt.tight_layout()  
+plt.show()  
+```
+
+![image](https://github.com/user-attachments/assets/ace5d542-be13-4613-8ed5-5f519d1da4f9)
+
+---
+
+## Analysis of Retention Rates by Gender
+
+The heatmaps illustrate retention rates of female and male customers across monthly cohorts, showing how likely customers from each initial purchase month (cohort) are to make repeat purchases in subsequent months. Darker colors represent higher retention rates, with lighter colors indicating lower retention or lack of engagement.
+
+---
+
+### General Observations
+1. **Female Customers**:
+   - The retention rate starts strong in the first few months for each cohort, but it drops consistently over time.
+   - For example, the January 2019 cohort shows a 100% retention rate in the first month, decreasing to 73% in February, then fluctuating between 50-73% until reaching 43% by the end of 2019.
+   - Later cohorts (e.g., May and June) see retention drop more quickly, with a rapid decline to around 0-15% retention by the end of the year (November and December 2019).
+
+2. **Male Customers**:
+   - Similar to females, male customers also show high retention in the first few months but display slightly more stability in certain cohorts (e.g., the August 2019 cohort maintains a higher retention rate through subsequent months).
+   - However, like females, retention rates drop over time, with many cohorts reducing to about 0-15% by the end of the year (November and December 2019).
+
+---
+
+### Key Insights
+1. **Initial Retention Success**: Both genders show a high initial retention rate, suggesting effective engagement strategies at the beginning of the customer journey.
+2. **Rapid Decline Over Time**: Retention rates drop significantly over time for both genders, indicating that the current strategy lacks long-term engagement.
+3. **Slight Variability Across Genders**: Male customers appear to have marginally higher retention in some later months, though the overall trend of decline is present for both genders.
+
+---
+
+## Summary of Effectiveness of Current Retention Strategy
+
+The current retention strategy appears **partially effective** but requires enhancements for long-term engagement. While it successfully attracts customers initially, there is a noticeable drop-off in retention rates within a few months, especially among female customers, indicating that the strategy may be limited in maintaining customer interest over time.
+
+- **Effective Elements**:
+   - The strategy is effective in driving initial engagement, as seen in the high first-month retention rates across both genders. For example, female cohorts show retention rates of around 70-100% in the initial months, suggesting that initial marketing efforts, promotions, or onboarding processes are capturing customer interest effectively.
+   - Male customers exhibit slightly more stable retention rates over time compared to female customers, indicating that some aspects of the strategy may resonate better with male customers, particularly during the first few months post-purchase.
+
+- **Ineffective Elements**:
+   - Retention rates decline significantly after the first few months for both genders, with female customers experiencing a steeper drop-off in retention rates. This suggests that the current retention strategy does not adequately sustain engagement beyond the initial purchase, leading to a rapid loss of interest.
+   - The strategy lacks a gender-specific approach, which may be contributing to the high drop-off rates. There is no evident customization to address the unique preferences and engagement drivers for male and female customers, indicating a gap in tailored long-term engagement efforts.
+   - The very low retention rates (as low as 10-20%) within a year imply that the strategy does not effectively foster loyalty or encourage repeat purchases over time. This indicates an opportunity to incorporate personalized and gender-specific engagement tactics to better meet customers’ evolving needs.
+
+Overall, while the current strategy is successful at capturing initial interest, it does not provide sufficient follow-through to retain customers over the long term, particularly for female customers. Addressing these gaps with targeted engagement strategies for each gender could help strengthen retention and build customer loyalty.
+
+---
+
+## Recommendations for Further Action
+
+1. **Enhance Long-Term Engagement Programs**:
+   - **Personalized Follow-Up Campaigns**: Implement targeted email or in-app messaging campaigns that cater to the specific interests of cohorts after 2-3 months post-purchase to encourage repeat engagement.
+   - **Loyalty Programs**: Introduce loyalty points or rewards systems to incentivize regular purchases. For example, points that accumulate for each purchase can lead to discounts or exclusive offers.
+
+2. **Re-engagement Strategies for At-Risk Cohorts**:
+   - **Win-Back Campaigns**: Identify cohorts with sharp declines in retention and deploy win-back campaigns tailored to these groups. Offering incentives or personalized recommendations can help re-engage these customers.
+   - **Seasonal Promotions**: Utilize seasonal or holiday-based promotions to re-engage customers who have not made a purchase for a few months.
+
+3. **Optimize Customer Feedback Collection**:
+   - **Post-Purchase Surveys**: Send brief, post-purchase surveys to gather feedback on customer satisfaction and potential areas of improvement. Analyzing responses can help identify common drop-off reasons and allow adjustments to the strategy.
+   - **Social Listening**: Monitor social media and other platforms for customer feedback to understand sentiment and make timely adjustments.
+
+4. **Gender-Specific Strategies**:
+   - **Tailored Content**: Design gender-specific marketing content to cater to the observed differences in retention patterns. For instance, if males respond better to certain types of offers or communication channels, tailor future campaigns to these insights.
+   - **Engagement Frequency**: Experiment with the frequency and type of engagements for each gender. For example, try weekly updates for female customers and bi-weekly for male customers, adjusting based on retention responses.
+
+5. **Improve Customer Segmentation for Cohorts**:
+   - **Behavioral Segmentation**: Go beyond gender-based segmentation and incorporate behavioral metrics like browsing history, average spend, and preferred product categories. Target customers with content aligned with their purchasing habits.
+   - **Predictive Retention Modeling**: Use predictive analytics to identify at-risk customers early. Machine learning models can provide insights on which customers are likely to churn, enabling proactive engagement.
+
+6. **Enhance Retention Analytics and Tracking**:
+   - **Monthly Cohort Analysis**: Continue to monitor retention at a monthly cohort level to identify any changes or improvements over time.
+   - **Retention Dashboard**: Develop a dynamic dashboard to track real-time retention rates and key performance indicators for various customer segments, ensuring timely insights for decision-making.
+
+By implementing these strategies, the retention rate for both female and male customers can be improved, fostering sustained engagement and potentially increasing customer lifetime value.
+
+---
+
+# 4.4 Analyzing Customer Retention Rates by Engagement Level (High vs. Low Engagement)
+
+In this step, we analyze customer retention rates by engagement level to understand whether higher engagement correlates with better retention. Customers are divided into **high engagement** and **low engagement** groups based on their activity levels.
+
+## Step 1: Calculate Total Engagement and Define High Engagement
+We calculate total engagement for each customer based on the sum of their open, login, and checkout counts in the last 30 days. Customers with a total engagement score above the median are flagged as **high engagement** customers.
+
+```python
+customer_data['total_engagement'] = (customer_data['open_count_last_30_days'] +  
+                                     customer_data['login_count_last_30_days'] +  
+                                     customer_data['checkout_count_last_30_days'])  
+
+high_engagement_customers = customer_data[customer_data['total_engagement'] > customer_data['total_engagement'].median()]  
+high_engagement_customer_ids = high_engagement_customers['customer_id']  
+orders_data['high_engagement'] = orders_data['customer_id'].isin(high_engagement_customer_ids).astype(int)  
+```
+
+---
+
+## Step 2: Calculate Retention Rates for High Engagement Customers
+To calculate retention rates for high engagement customers:
+- Filter `orders_data` to include only high engagement customers.
+- Calculate cohort retention counts by grouping data by `first_purchase` (cohort) and `order_month` (repeat purchase month).
+- Calculate initial cohort size for each cohort to use as the baseline for calculating retention rates.
+- Divide the retention counts by cohort sizes to get retention rates.
+
+```python
+high_engagement_retention = orders_data[orders_data['high_engagement'] == 1].groupby(  
+    ['first_purchase', 'order_month'])['customer_id'].nunique().unstack(fill_value=0)  
+
+high_engagement_counts = high_engagement_retention.apply(lambda x: x[x > 0].iloc[0] if x[x > 0].any() else 0, axis=1)  
+high_engagement_retention = high_engagement_retention.divide(high_engagement_counts, axis=0).fillna(0)  
+```
+
+---
+
+## Step 3: Calculate Retention Rates for Low Engagement Customers
+Repeat the above steps for low engagement customers:
+- Filter `orders_data` for customers who are not flagged as high engagement.
+- Calculate cohort retention counts and retention rates for low engagement customers.
+
+```python
+low_engagement_retention = orders_data[orders_data['high_engagement'] == 0].groupby(  
+    ['first_purchase', 'order_month'])['customer_id'].nunique().unstack(fill_value=0)  
+
+low_engagement_counts = low_engagement_retention.apply(lambda x: x[x > 0].iloc[0] if x[x > 0].any() else 0, axis=1)  
+low_engagement_retention = low_engagement_retention.divide(low_engagement_counts, axis=0).fillna(0)  
+```
+
+---
+
+## Step 4: Plot Retention Rates for High and Low Engagement Customers
+To visually compare retention rates:
+1. Set up a 1x2 grid of subplots, with high engagement retention rates on the left and low engagement rates on the right.
+2. Use a blue color map for high engagement and a red color map for low engagement, for easy differentiation.
+
+```python
+fig, axes = plt.subplots(1, 2, figsize=(20, 8))  
+
+# Plot high engagement retention rates
+sns.heatmap(high_engagement_retention, annot=True, fmt=".0%", cmap="Blues", ax=axes[0])  
+axes[0].set_title("High Engagement Customer Retention", fontsize=14, fontweight='bold')  
+axes[0].set_xlabel("Month of Repeat Purchase")  
+axes[0].set_ylabel("Cohort (First Purchase Month)")  
+
+# Plot low engagement retention rates
+sns.heatmap(low_engagement_retention, annot=True, fmt=".0%", cmap="Reds", ax=axes[1])  
+axes[1].set_title("Low Engagement Customer Retention", fontsize=14, fontweight='bold')  
+axes[1].set_xlabel("Month of Repeat Purchase")  
+axes[1].set_ylabel("Cohort (First Purchase Month)")  
+```
+
+---
+
+### Step 5: Finalize Plot with Title and Layout Adjustments
+Add a main title for the entire plot and adjust spacing for readability.
+
+```python
+plt.suptitle("Retention Rates by Engagement Level", fontsize=25, fontweight='bold', y=1)  
+plt.subplots_adjust(top=0.3)  
+plt.tight_layout()  
+plt.show()  
+```
+
+![image](https://github.com/user-attachments/assets/fb27affd-ccf1-4ac3-ae79-afec884cbff2)
+
+---
+
+## Analysis of Retention Rates Based on Engagement Level
+
+The heatmaps display retention rates segmented by customer engagement level, differentiating between high engagement and low engagement customers. The x-axis represents the months following the initial purchase, while the y-axis shows the cohort's first purchase month. Color intensity indicates retention rates, with darker shades representing higher retention.
+
+---
+
+### General Observations
+
+1. **High Engagement Customers**:
+   - **Retention Patterns**: High engagement customers exhibit strong initial retention, with the January 2019 cohort showing a retention rate of 100% in the first month, followed by consistently high rates (e.g., 82-84%) over the next few months.
+   - **Long-Term Retention**: Retention gradually decreases over time but stabilizes at a relatively higher rate for high-engagement customers compared to low-engagement ones. For instance, by mid-year (July 2019), most cohorts retain around 40-50% of customers. However, by the end of the year (November and December), retention levels for most cohorts are lower, generally stabilizing between 20-60%.
+   - **Interpretation**: High engagement customers maintain more stable retention, indicating that these customers are more likely to remain loyal and continue engaging with the brand over a longer period.
+
+2. **Low Engagement Customers**:
+   - **Retention Patterns**: Retention among low engagement customers drops significantly within the first few months. The January 2019 cohort starts with a 100% retention rate in the first month, but it drops to around 50-60% within the next two months.
+   - **Long-Term Retention**: The retention rate for low engagement customers decreases sharply, stabilizing at low levels. By mid-year (July 2019), most cohorts retain around 30%, and by the end of the year, retention rates fall to 0-10%.
+   - **Interpretation**: Low engagement customers show minimal long-term retention, suggesting that these customers are not as invested in the brand and may require additional incentives or engagement to retain their interest.
+
+---
+
+### Key Insights
+
+1. **High Initial Retention for Both Engagement Levels**: Both high and low engagement customers show strong initial retention, suggesting that the initial engagement strategy effectively attracts customers, regardless of their engagement level.
+   
+2. **Significantly Better Retention Among High Engagement Customers**: High engagement customers retain at a much higher rate over time than low engagement customers, indicating that engagement level is a strong predictor of long-term retention. This highlights the importance of fostering high engagement early in the customer journey.
+   
+3. **Rapid Decline in Retention for Low Engagement Customers**: Low engagement customers show a quick drop in retention, with most cohorts retaining less than 20% of customers by the middle of the year. This indicates that low engagement customers are more likely to churn, highlighting a potential area for improvement in retention strategies for this segment.
+
+---
+
+## Summary of Effectiveness of Current Retention Strategy
+
+The current retention strategy appears **partially effective** in maintaining engagement for high engagement customers but struggles to retain low engagement customers over the long term. While the initial strategy effectively attracts both high and low engagement customers, there is a significant disparity in long-term retention rates between these two groups.
+
+- **Effective Elements**:
+   - The strategy is effective in securing initial purchases across both high and low engagement customers, as evidenced by high first-month retention rates for both segments. This suggests that initial promotions, product offerings, or onboarding strategies are successful in attracting customers initially.
+   - High engagement customers exhibit sustained retention over time, indicating that the strategy is effective in building loyalty within this segment. Retention rates for high engagement customers remain relatively high even after several months, suggesting that aspects of the strategy resonate well with this group.
+
+- **Ineffective Elements**:
+   - Retention rates for low engagement customers decline sharply within the first few months, stabilizing at very low levels by the end of the year. This indicates that the strategy does not adequately address the needs or interests of low engagement customers, leading to high churn rates in this segment.
+   - The lack of differentiation in retention strategies for high and low engagement customers limits the effectiveness of the strategy, particularly for the low engagement group. A one-size-fits-all approach may not be sufficient to maintain long-term interest and loyalty across varying engagement levels.
+
+Overall, while the current retention strategy successfully engages high engagement customers over the long term, it lacks the flexibility and personalization needed to retain low engagement customers effectively.
+
+---
+
+## Recommendations for Further Action
+
+1. **Tailored Engagement Strategies Based on Engagement Levels**:
+   - **High Engagement Customers**:
+     - **Exclusive Rewards and Recognition**: Offer loyalty rewards, early access to new products, or recognition programs (e.g., "VIP status") to sustain their high level of engagement and loyalty.
+     - **Content-Driven Engagement**: Provide these customers with engaging content such as newsletters, blog posts, or product recommendations that align with their interests to keep them connected with the brand.
+   - **Low Engagement Customers**:
+     - **Targeted Re-Engagement Campaigns**: Implement campaigns to re-engage low engagement customers, including personalized discounts, limited-time offers, or reminders of past purchases.
+     - **Incentives for Increased Engagement**: Offer incentives for these customers to increase their engagement level, such as rewards for repeat purchases, loyalty points for interactions, or discounts based on purchase frequency.
+
+2. **Enhanced Personalization and Segmentation**:
+   - **Engagement-Level-Based Segmentation**: Segment customers based on their engagement level to better understand each segment’s needs and tailor engagement strategies accordingly.
+   - **Personalized Communication**: Use customer data to send personalized messages, offers, and recommendations that align with each engagement level. High engagement customers may appreciate detailed product updates, while low engagement customers may benefit from more practical, incentive-driven messaging.
+
+3. **Introduce a Tiered Loyalty Program to Reward High Engagement**:
+   - **Structured Rewards for Consistent Engagement**: Create a tiered loyalty program that offers greater rewards for customers who consistently engage with the brand. High engagement customers can earn points or reach higher tiers with exclusive benefits, while low engagement customers are incentivized to reach these higher tiers through increased activity.
+   - **Gamified Elements for Engagement**: Introduce gamified aspects to the loyalty program, such as badges, levels, or progress tracking, to encourage both high and low engagement customers to stay active and engaged.
+
+4. **Regular Feedback Collection to Address Low Engagement Pain Points**:
+   - **Customer Satisfaction Surveys**: Implement periodic surveys specifically targeting low engagement customers to understand barriers to increased engagement, identify areas for improvement, and address specific pain points.
+   - **Exit Surveys for Churning Customers**: Conduct exit surveys to understand why low engagement customers stop engaging with the brand and use these insights to refine retention strategies.
+
+5. **Behavioral Retargeting and Re-Engagement Advertising**:
+   - **Retargeting Ads for Low Engagement Customers**: Use retargeting ads on social media and other platforms to re-engage low engagement customers, reminding them of previous interactions or offering incentives for returning.
+   - **Dynamic Email Campaigns**: Send personalized emails with product recommendations, limited-time offers, or incentives targeted at re-engaging low engagement customers.
+
+6. **Content Marketing and Value-Added Experiences**:
+   - **Educational Content for Low Engagement Customers**: Provide low engagement customers with informative content, such as tutorials, how-to guides, or product use cases, to help them realize the product's full value.
+   - **Experiential Marketing for High Engagement Customers**: Offer exclusive experiences, such as online events, product demonstrations, or virtual meet-and-greet sessions, that are tailored to keep high engagement customers invested in the brand.
+
+7. **Predictive Analytics for Proactive Retention**:
+   - **Churn Prediction Models**: Develop churn prediction models based on engagement data to identify at-risk low engagement customers before they churn, allowing for timely intervention.
+   - **Automated Re-Engagement Triggers**: Set up automated alerts to send personalized messages to customers identified as at-risk, encouraging re-engagement through targeted offers or content.
+
+8. **Incorporate Social Proof and Community Engagement**:
+   - **Peer Reviews and Testimonials**: Use testimonials and reviews from high engagement customers to influence low engagement customers, showcasing the value of the brand.
+   - **Community Building Initiatives**: Encourage high engagement customers to participate in community forums or brand social media groups where they can share experiences, which may attract low engagement customers to become more active.
+
+By implementing these tailored recommendations, the brand can improve retention across both high and low engagement customers, fostering long-term loyalty and strengthening customer relationships.
+
+---
+
+# 4.5 Analyzing Customer Retention Rates by Promotional Campaign Type
+
+In this analysis, we examine customer retention rates across different promotional campaign types to understand which campaigns drive repeat purchases effectively.
+
+## Step 1: Load and Prepare Orders Data
+We begin by loading the `orders_data` dataset and converting the `order_time` column to datetime format, which allows us to handle date-based analysis. Next, we extract the month from `order_time` to create an `order_month` column representing monthly periods, and we calculate each customer’s first purchase month as their `first_purchase` cohort.
+
+```python
+import pandas as pd  
+import matplotlib.pyplot as plt  
+import seaborn as sns  
+
+orders_data = pd.read_csv('../Cleaned_Datasets/orders.csv')  
+orders_data['order_time'] = pd.to_datetime(orders_data['order_time'], errors='coerce')  
+orders_data['order_month'] = orders_data['order_time'].dt.to_period('M')  
+
+first_purchase = orders_data.groupby('customer_id')['order_month'].min()  
+orders_data = orders_data.join(first_purchase.rename('first_purchase'), on='customer_id')  
+```
+
+---
+
+## Step 2: Define Custom Color Maps for Each Campaign Type
+To create distinct visuals, we define a color map for each type of promotional campaign. We also set the order of campaigns in `campaign_order` to maintain consistency in subplot arrangement.
+
+```python
+# Define custom color maps for each campaign type
+color_maps = {
+    'Other Seasonal Sales Date': 'YlOrBr',
+    'High Priority Mega Sales Date': 'YlGnBu',
+    'High Priority Seasonal Sales Date': 'Greens',
+    'Additional Mega Sales Date': 'OrRd'
+}
+
+# Specify desired order of campaigns for consistent subplot arrangement
+campaign_order = [
+    'High Priority Mega Sales Date',
+    'Additional Mega Sales Date',
+    'High Priority Seasonal Sales Date',
+    'Other Seasonal Sales Date'
+]
+```
+
+---
+
+## Step 3: Set Up Subplots for Each Campaign Type
+We create a 2x2 grid of subplots, assigning one subplot to each campaign type. The `axes` array is flattened to simplify iteration over the subplots.
+
+```python
+fig, axes = plt.subplots(2, 2, figsize=(20, 14))  
+axes = axes.flatten()  
+```
+
+---
+
+## Step 4: Calculate and Plot Retention Rates by Campaign Type
+For each campaign type:
+1. **Identify Customers**: Retrieve unique customer IDs for customers who participated in the current campaign.
+2. **Filter Orders**: Include only orders from customers involved in the campaign, and drop duplicates to ensure each customer is counted only once per month.
+3. **Calculate Cohort Retention**: Calculate cohort retention by grouping by `first_purchase` and `order_month` to count unique customer purchases in each month.
+4. **Calculate Retention Rates**: Divide each month’s customer count by the initial cohort size to get the retention rate.
+5. **Plot the Retention Rates**: Use a heatmap for each campaign, with the color map corresponding to the campaign type.
+
+```python
+# Iterate through each campaign in the specified order to plot retention data
+for plot_index, promo_name in enumerate(campaign_order):
+    # Identify unique customers for the current campaign
+    promo_customers = orders_data[orders_data['campaign_name'] == promo_name]['customer_id'].unique()
+
+    # Filter orders to include only those from customers who participated in this campaign
+    promo_orders = orders_data[orders_data['customer_id'].isin(promo_customers)].copy()
+
+    # Drop duplicates to ensure one purchase per customer per month
+    promo_orders_unique = promo_orders.drop_duplicates(subset=['customer_id', 'order_month'])
+
+    # Calculate retention by cohort based on first purchase month and order month
+    cohort_counts = promo_orders_unique.groupby(['first_purchase', 'order_month']).size().unstack(fill_value=0)
+    cohort_sizes = cohort_counts.apply(lambda x: x[x > 0].iloc[0] if x[x > 0].any() else 0, axis=1)
+    retention = cohort_counts.divide(cohort_sizes, axis=0).fillna(0)
+
+    # Skip plotting if there is no retention data
+    if retention.empty:
+        continue
+
+    # Get the color map for this campaign, defaulting to 'YlGnBu' if not specified
+    cmap = color_maps.get(promo_name, 'YlGnBu')
+
+    # Plot retention rates for the current campaign in the designated subplot
+    sns.heatmap(retention, annot=True, fmt=".0%", cmap=cmap, ax=axes[plot_index], vmin=0, vmax=1)
+    axes[plot_index].set_title(f"Retention Rates for {promo_name} Campaign", fontsize=14, fontweight='bold')
+    axes[plot_index].set_xlabel("Month of Repeat Purchase")
+    axes[plot_index].set_ylabel("Cohort (First Purchase Month)")
+```
+
+---
+
+## Step 5: Finalize Plot with Title and Layout Adjustments
+We add a main title for the entire figure and adjust spacing to ensure readability.
+
+```python
+plt.suptitle("Retention Rates by Promotional Campaign Type", fontsize=25, fontweight='bold', y=1)  
+plt.subplots_adjust(top=0.3)  
+plt.tight_layout()  
+plt.show() 
+```
+
+![image](https://github.com/user-attachments/assets/fec2e20f-c8d5-4537-a533-af2a1372aa5b)
+
+---
+
 
