@@ -12,37 +12,40 @@
 4. [Integration of FastAPI for Enhanced Chatbot Functionality](#integration-of-fastapi-for-enhanced-chatbot-functionality)  
    - Explanation of how FastAPI was utilized to handle API endpoints, manage asynchronous requests, and enhance scalability, creating a robust interface for the chatbot.
 
-5. [Leveraging Large Language Models (LLMs) for Personalized Customer Support](#leveraging-large-language-models-for-personalized-customer-support)  
+5. [User Guide: Chatbot Interaction](#user-guide-chatbot-interaction)  
+   - Detailed steps for interacting with the chatbot, both through non-API and API methods.
+
+6. [Leveraging Large Language Models (LLMs) for Personalized Customer Support](#leveraging-large-language-models-for-personalized-customer-support)  
    - A detailed look at the use of DialoGPT or other LLMs for generating human-like responses, maintaining conversational context, and providing personalized support. Evaluation of the chatbot’s effectiveness in improving customer experience.
 
-6. [Potential Benefits of this Chatbot for the E-commerce Platform and Customers](#potential-benefits-of-this-chatbot-for-the-e-commerce-platform-and-customers)  
+7. [Potential Benefits of this Chatbot for the E-commerce Platform and Customers](#potential-benefits-of-this-chatbot-for-the-e-commerce-platform-and-customers)  
    - An analysis of the benefits this chatbot provides for both the business and its customers, including improved support efficiency, 24/7 availability, and personalized customer interactions.
 
-7. [Challenges Encountered During Development and How They Were Addressed](#challenges-encountered-during-development-and-how-they-were-addressed)  
+8. [Challenges Encountered During Development and How They Were Addressed](#challenges-encountered-during-development-and-how-they-were-addressed)  
    - Reflection on the key challenges faced, such as intent detection accuracy, context management, and system performance, with insights into the solutions implemented to overcome these obstacles.
 
-8. [Industry Analysis and Competitor Landscape](#industry-analysis-and-competitor-landscape)  
+9. [Industry Analysis and Competitor Landscape](#industry-analysis-and-competitor-landscape)  
    - A comprehensive look at the current industry standards for e-commerce chatbots and a comparison with competitor solutions, highlighting the unique value proposition of this chatbot.
 
-9. [Advanced Modeling Techniques](#advanced-modeling-techniques)  
-   - Exploration of the advanced NLP techniques used, comparing transformer models with alternative chatbot frameworks like Rasa, and a rationale for choosing LLMs for this project.
+10. [Advanced Modeling Techniques](#advanced-modeling-techniques)  
+    - Exploration of the advanced NLP techniques used, comparing transformer models with alternative chatbot frameworks like Rasa, and a rationale for choosing LLMs for this project.
 
-10. [User Feedback and Iteration](#user-feedback-and-iteration)  
+11. [User Feedback and Iteration](#user-feedback-and-iteration)  
     - Explanation of the process for gathering user feedback, key iterations made to improve the chatbot’s performance, and enhancements based on real user interactions.
 
-11. [Ethical Considerations and Impact](#ethical-considerations-and-impact)  
+12. [Ethical Considerations and Impact](#ethical-considerations-and-impact)  
     - Analysis of the ethical aspects, such as data privacy, transparency in AI interactions, and potential social and economic impacts of deploying the chatbot.
 
-12. [Scalability and Performance Testing](#scalability-and-performance-testing)  
+13. [Scalability and Performance Testing](#scalability-and-performance-testing)  
     - Overview of the scalability measures implemented, performance testing outcomes, and optimizations to ensure the chatbot’s reliability and responsiveness at scale.
 
-13. [Integration with Other Systems](#integration-with-other-systems)  
+14. [Integration with Other Systems](#integration-with-other-systems)  
     - Explanation of the chatbot’s interoperability with other systems within the e-commerce platform, such as CRM and order management systems, for seamless data exchange and a unified customer experience.
 
-14. [Recommendations for Strategic Enhancements and Implementation Roadmap](#recommendations-for-strategic-enhancements-and-implementation-roadmap)  
+15. [Recommendations for Strategic Enhancements and Implementation Roadmap](#recommendations-for-strategic-enhancements-and-implementation-roadmap)  
     - Prioritized recommendations for future development, including new features, technical upgrades, and a timeline for phased implementation to maximize the chatbot’s potential.
 
-15. [Areas for Further Research and Potential Enhancements](#areas-for-further-research-and-potential-enhancements)  
+16. [Areas for Further Research and Potential Enhancements](#areas-for-further-research-and-potential-enhancements)  
     - Identification of research opportunities and potential improvements, such as expanding the language support, enhancing intent detection, and integrating more real-time data sources for a continuously improving customer experience.
 
 ---
@@ -220,9 +223,9 @@ In this step, we load the datasets containing information about customers, order
 
 ```python
 # Load datasets
-customers_df = pd.read_csv("../Cleaned_Datasets/customer_SG_only.csv", index_col=0)  # customer data
-orders_df = pd.read_csv("../Cleaned_Datasets/orders_generated.csv", index_col=0)  # order data
-products_df = pd.read_csv("../Cleaned_Datasets/products_cleaned.csv", index_col=0)  # product data
+customers_df = pd.read_csv("../Cleaned_Datasets/customers_sg.csv", index_col=0)  # customer data
+orders_df = pd.read_csv("../Cleaned_Datasets/orders.csv", index_col=0)  # order data
+products_df = pd.read_csv("../Cleaned_Datasets/products.csv", index_col=0)  # product data
 
 # Convert customer_id columns to strings in both DataFrames
 customers_df['customer_id'] = customers_df['customer_id'].astype(str)
@@ -386,7 +389,7 @@ def get_customer_info(customer_id):
             checkout_message = f"and their most recent checkout was {last_checkout_days_ago} days ago on {last_checkout_date}."
         
         context["last_customer"] = customer_id  # Store for future queries
-        return f"Customer {customer_id} last logged in {last_login_days_ago} days ago on {last_login_date} {checkout_message}"
+        return f"Great news! We found the information for customer ID {customer_id}. Customer {customer_id} last logged in {last_login_days_ago} days ago on {last_login_date} {checkout_message}"
     
     return "Could not find the customer. Please check the ID!"
 ```
@@ -478,29 +481,29 @@ In this step, we implement a function to retrieve the status of a specific order
 ```python
 # Function to get order status
 def get_order_status(order_id):
-    order_id = str(order_id)  # Ensure order ID is a string
-    orders_df['order_id'] = orders_df['order_id'].astype(str)
-
-    order = orders_df[orders_df['order_id'] == order_id]
-    if not order.empty:
-        product_id = order['product_id'].values[0]
-        order_time = order['order_time'].values[0]
-        context["last_order"] = order_id  # Store order ID for follow-up
+    # Check if the order_id exists in the DataFrame index
+    if order_id in orders_df.index:
+        # Retrieve the order details using .loc since order_id is the index
+        order = orders_df.loc[order_id]
+        product_id = order['product_id']
+        order_time = order['order_time']
+        
+        # Store the order ID in the context for potential follow-up queries
+        context["last_order"] = order_id  
+        
+        # Return a message with the order time and associated product ID
         return (f"Good news! Order {order_id} was placed on {order_time}. "
                 f"The order includes product {product_id}. ")
     else:
+        # If the order ID is not found, prompt the user to check the ID
         return (f"Oops, it seems there’s no order with ID {order_id}. "
                 "Can you please check the ID and try again? I’m here to help!")
 ```
 
-
 ### Explanation
 
-- **Order ID Conversion**  
-  - The `order_id` is converted to a string to ensure consistency when comparing with the `order_id` column in `orders_df`.
-
-- **Data Lookup**  
-  - The function searches `orders_df` for any entry with the provided `order_id`. This allows it to check if the order exists in the dataset.
+- **Order Lookup**  
+  - The function checks if the provided `order_id` exists in the index of `orders_df`. This allows it to efficiently locate the order in the dataset, as `order_id` is set as the index.
 
 - **Retrieve Product and Order Time**  
   - If a matching order is found, the function retrieves the `product_id` and `order_time` associated with the order. This information is included in the response to inform the user about the details of their order.
@@ -509,7 +512,7 @@ def get_order_status(order_id):
   - The `order_id` is stored in the `context` dictionary for follow-up queries, allowing the chatbot to remember the order in case the user asks additional questions about it.
 
 - **Error Handling**  
-  - If the order ID does not exist in `orders_df`, the function provides a helpful message indicating that the order was not found, prompting the user to check the ID and try again.
+  - If the `order_id` does not exist in `orders_df`, the function provides a helpful message indicating that the order was not found, prompting the user to check the ID and try again.
 
 This function enhances the chatbot's ability to provide real-time order information, allowing customers to quickly check the status and details of their purchases.
 
@@ -601,8 +604,8 @@ def detect_intent_and_entities(user_input):
     # Regex patterns to detect order query intent
     if re.search(r'order.*id', user_input, re.IGNORECASE):
         intent = "order_query"
-        order_id = re.search(r'order_[0-9]+', user_input, re.IGNORECASE)
-        return intent, {"order_id": order_id.group(0)} if order_id else {"order_id": None}
+        order_id = re.search(r'\b\d+\b', user_input)  
+        return intent, {"order_id": int(order_id.group(0))} if order_id else {"order_id": None}
     
     # Regex patterns to detect product price or rating queries
     if re.search(r'price|rating', user_input, re.IGNORECASE):
@@ -624,7 +627,7 @@ def detect_intent_and_entities(user_input):
   - This section uses regular expressions to detect if the user is asking about a specific customer by looking for patterns like "customer id" followed by a number. If found, it assigns the intent as `customer_query` and extracts the `customer_id`.
 
 - **Order Query Detection**  
-  - The function identifies order-related queries by searching for the keyword "order" followed by "id". It extracts the `order_id` if available, sets the intent as `order_query`, and includes the `order_id` in the output. If no `order_id` is found, it returns `None` for `order_id`.
+  - The function identifies order-related queries by searching for the keyword "order" followed by "id". It then looks for any standalone number in the input as the `order_id`. If found, it sets the intent as `order_query` and includes the extracted `order_id` in the output as an integer. If no `order_id` is found, it returns `None` for `order_id`.
 
 - **Product Price or Rating Query Detection**  
   - For price or rating inquiries, the function looks for the keywords "price" or "rating" in the input. It also attempts to capture the product name following "price of" or "rating of". The intent is set based on whether "price" or "rating" was mentioned, and the extracted `product_name` is returned for further processing.
@@ -862,9 +865,9 @@ To support data-driven interactions, customer, order, and product data are loade
     import os
 
     base_dir = os.path.dirname(os.path.abspath(__file__))
-    customers_df = pd.read_csv(os.path.join(base_dir, "../Cleaned_Datasets/customer_SG_only.csv"), index_col=0)
-    orders_df = pd.read_csv(os.path.join(base_dir, "../Cleaned_Datasets/orders_generated.csv"), index_col=0)
-    products_df = pd.read_csv(os.path.join(base_dir, "../Cleaned_Datasets/products_cleaned.csv"), index_col=0)
+    customers_df = pd.read_csv(os.path.join(base_dir, "../Cleaned_Datasets/customers_sg.csv"), index_col=0)
+    orders_df = pd.read_csv(os.path.join(base_dir, "../Cleaned_Datasets/orders.csv"), index_col=0)
+    products_df =  pd.read_csv(os.path.join(base_dir, "../Cleaned_Datasets/products.csv"), index_col=0)
 
     customers_df['customer_id'] = customers_df['customer_id'].astype(str)
     orders_df['customer_id'] = orders_df['customer_id'].astype(str)
@@ -1090,6 +1093,108 @@ Integrating FastAPI has brought significant improvements to the chatbot system. 
 6. **Detailed Analytics and Monitoring**: The `/metrics/` endpoint allows real-time monitoring of response times and average feedback scores, providing insights into the chatbot’s performance. This data supports data-driven decisions to optimize the bot’s responsiveness and accuracy over time.
 
 In summary, the integration of FastAPI transforms the chatbot into a robust, scalable, and efficient tool capable of managing complex interactions and delivering a high-quality user experience. The API-based architecture enhances modularity, maintainability, and scalability, laying a solid foundation for future improvements and expansions.
+
+---
+
+<a name="user-guide-chatbot-interaction"></a>
+
+## User Guide: Chatbot Interaction
+
+This section provides detailed steps for interacting with the chatbot in both Non-API and API modes.
+
+### Steps to Run the Non-API Chatbot
+
+To interact with the chatbot without using an API, follow these steps:
+
+1. **Open the Project Folder in VS Code**
+   - Launch VS Code.
+   - Open the project folder by navigating to: `7-teens DSA3101 2410 Project`.
+
+2. **Locate the Chatbot Notebook**
+   - Inside the Chatbot folder, find the Jupyter notebook file named `chatbot_non_api_with_explanations.ipynb`. This file contains the code and explanations for the chatbot’s functionality.
+
+3. **Run the Chatbot Notebook**
+   - Open the notebook file and click on "Run All" to execute all cells sequentially. This will initialize the chatbot.
+
+4. **Ask Questions to the Chatbot**
+   - After the code runs, a question input box will appear at the top of the notebook.
+   - Type your question here to interact with the chatbot. You can ask a range of questions, and the chatbot will respond based on the implemented logic.
+
+5. **View Chatbot Responses**
+   - The chatbot’s responses will appear below Step 12, where the code processes user inputs and generates replies.
+
+6. **Exit the Chatbot**
+   - When you’re done, type "quit" to end the chatbot session.
+   - After entering "quit," the chatbot will prompt you to rate your experience on a scale from 1 to 5.
+
+7. **Review Chatbot Evaluation Metrics**
+   - After quitting, the chatbot will display:
+     - **Average Response Time:** The average time taken to respond to each question.
+     - **Average Feedback Rating:** An average of all feedback ratings collected in the session.
+
+---
+
+### Steps to Run the API Chatbot
+
+To interact with the chatbot using the API, follow these steps:
+
+1. **Access the Chatbot Wiki**
+   - Navigate to the Chatbot Wiki.
+   - Click on Point 4 in the table of contents related to the API section. [Integration of FastAPI for Enhanced Chatbot Functionality](#integration-of-fastapi-for-enhanced-chatbot-functionality)
+   - Scroll down to Step 6 to find instructions on using the API. [Using the API](#6-using-the-api)
+   - Copy the Uvicorn Server command provided in this section.
+
+2. **Open the Chatbot Project in VS Code**
+   - Launch VS Code.
+   - Open the project folder by navigating to: `7-teens DSA3101 2410 Project`.
+   - Inside the project, go to the Chatbot folder and select the file `chatbot_api.py`.
+
+3. **Run the Uvicorn Server**
+   - Open a new terminal in VS Code.
+   - Paste the Uvicorn Server command from the wiki into the terminal.
+   - Press Enter to execute the command.
+
+4. **Wait for Application Startup**
+   - Allow the terminal to run until you see a message indicating the application has started successfully. Your API chatbot is now running.
+
+5. **Access API Documentation**
+   - Go back to the Chatbot Wiki.
+   - Scroll down to Step 2 to find the link for accessing the API Documentation via Swagger UI.
+   - Copy this link.
+
+6. **Open Swagger UI**
+   - Open a new tab in your web browser.
+   - Paste the Swagger UI link and hit Enter.
+   - You will see endpoints listed for "Chat," "Feedback," and "Metrics."
+
+7. **Interact with the Chat Endpoint**
+   - Click on the "chat" endpoint.
+   - Click the "Try it out" button.
+   - In the "user_input" field, type your question for the chatbot.
+   - Click Execute.
+   - Scroll down to view the chatbot's response in the Responses section.
+
+8. **Provide Feedback**
+   - Click on the "feedback" endpoint.
+   - Click the "Try it out" button.
+   - In the "rating" field, input your feedback score (1 to 5).
+   - Click Execute.
+   - View the average response time, average feedback score, and total feedback count.
+
+9. **Submit Feedback Again**
+   - Repeat the feedback step if desired to give additional ratings.
+   - A thank-you message will confirm your feedback submission.
+
+10. **Check Metrics**
+    - Click on the "metrics" endpoint.
+    - Click the "Try it out" button (no input is needed).
+    - Click Execute to view metrics, including average response time, feedback score, and total feedback count.
+
+11. **Shutdown the Chatbot**
+    - To finish, return to the VS Code terminal.
+    - Press Ctrl + C to stop the Uvicorn server.
+
+Following these steps allows you to interact with the chatbot through both Non-API and API methods, providing valuable feedback and observing performance metrics.
 
 ---
 
@@ -1912,28 +2017,27 @@ In conclusion, implementing these research-backed enhancements would enable the 
 
 - **User**: What’s the last login for **customer ID** 104511?
 
-- **Bot**: Great news! We found the information for **customer ID** 104511. They last logged in 4 days ago on 2024-10-23, and their most recent checkout was 4 days ago on 2024-10-23.
+- **Bot**: Great news! We found the information for customer ID 104511. Customer 104511 last logged in 4 days ago on 2024-11-05 and their most recent checkout was 3 days ago on 2024-11-06.
 
 
 **Question 2**
 
 - **User**: Can you check the details for **customer ID** 20596?
 
-- **Bot**: Great news! We found the information for **customer ID** 20596. They last logged in 64 days ago on 2024-08-24, and this customer has never checked out.
+- **Bot**: Great news! We found the information for customer ID 20596. Customer 20596 last logged in 64 days ago on 2024-09-06 and their most recent checkout was 329 days ago on 2023-12-16.
 
 
 **Question 3**
 
 - **User**: Tell me the last checkout date for **customer ID** 119330!
 
-- **Bot**: Great news! We found the information for **customer ID** 119330. They last logged in 12 days ago on 2024-10-15, and their most recent checkout was 18 days ago on 2024-10-09.
-
+- **Bot**: Great news! We found the information for customer ID 119330. Customer 119330 last logged in 12 days ago on 2024-10-28 and their most recent checkout was 29 days ago on 2024-10-11.
 
 **Question 4**
 
 - **User**: When was the last login for **customer ID** 46400?
 
-- **Bot**: Great news! We found the information for **customer ID** 46400. They last logged in 295 days ago on 2024-01-06, and this customer has never checked out.
+- **Bot**: Great news! We found the information for customer ID 46400. Customer 46400 last logged in 295 days ago on 2024-01-19 and their most recent checkout was 65 days ago on 2024-09-05.
 
 ---
 
@@ -1941,30 +2045,30 @@ In conclusion, implementing these research-backed enhancements would enable the 
 
 **Question 1**
 
-- **User**: What is the status of **order ID** order_123?
+- **User**: What is the status of **order ID** 123?
 
-- **Bot**: Good news! **Order ID** order_123 was placed on 2019-06-25 16:16:43.205354. The order includes product 11756.
+- **Bot**: Good news! Order 123 was placed on 2019-11-24 09:59:00. The order includes product 10372. 
 
 
 **Question 2**
 
-- **User**: Can you check the order status for **order ID** order_987?
+- **User**: Can you check the order status for **order ID** 987?
 
-- **Bot**: Good news! **Order ID** order_987 was placed on 2019-10-12 22:04:03.829836. The order includes product 4533.
+- **Bot**: Good news! Order 987 was placed on 2019-04-04 11:02:00. The order includes product 860.
 
 
 **Question 3**
 
-- **User**: Tell me the order time for **order ID** order_928!
+- **User**: Tell me the order time for **order ID** 928!
 
-- **Bot**: Good news! **Order ID** order_928 was placed on 2019-09-10 20:11:41.736175. The order includes product 6108.
+- **Bot**: Good news! Order 928 was placed on 2019-05-15 22:45:00. The order includes product 6540.
 
 
 **Question 4**
 
-- **User**: What product is included in **order ID** order_65893?
+- **User**: What product is included in **order ID** 65893?
 
-- **Bot**: Good news! **Order ID** order_65893 was placed on 2019-03-25 15:29:08.967064. The order includes product 4471.
+- **Bot**: Good news! Order 65893 was placed on 2019-07-12 09:14:00. The order includes product 19596.
 
 ---
 
@@ -1974,14 +2078,14 @@ In conclusion, implementing these research-backed enhancements would enable the 
 
 - **User**: What’s **the price of** shoulder bag?
 
-- **Bot**: I found the product you're looking for! The '1081 PU SLING BAG KULIT leather Casual Beg Tangan Wanita women Shoulder Wallet Purse Travel READY STOCK QQF WHOLESALE | Shopee Malaysia' is priced at 4.017214855598254.
+- **Bot**: I found the product you're looking for! The '1081 PU SLING BAG KULIT leather Casual Beg Tangan Wanita women Shoulder Wallet Purse Travel READY STOCK QQF WHOLESALE | Shopee Malaysia' is priced at 4.017214855598254
 
 
 **Question 2**
 
 - **User**: Can you find **the price of** wireless keyboard?
 
-- **Bot**: I found the product you're looking for! The 'NIXXOS For iPad10 Wireless Keyboard Ccase for 10.2'' iPad 7th/8th/9th Gen 10.9'' Air4/Air5 2021/2020 Pro 11'' 7-color Backlight Magnetic Keyboard Leather Cover | Shopee Malaysia' is priced at 21.487428297386007.
+- **Bot**: I found the product you're looking for! The '10 inch Mini Bluetooth Wireless Keyboard And Mouse Set Air Slim Keyboard For Phone Android Windows Tablet 蓝牙无线键盘 | Shopee Malaysia' is priced at 3.422417927366264.
 
 
 **Question 3**
@@ -2009,7 +2113,7 @@ In conclusion, implementing these research-backed enhancements would enable the 
 
 - **User**: Tell us **the price of** belt!
 
-- **Bot**: I found the product you're looking for! The 'Men Slimming Slim Singlet Vest Belt Slim n Body Fit Shaper | Shopee Malaysia' is priced at 2.7995939187463796.
+- **Bot**: I found the product you're looking for! The 'Men Slimming Slim Singlet Vest Belt Slim n Body Fit Shaper | Shopee Malaysia' is priced at 2.7995939187463796. 
 
 ---
 
@@ -2026,7 +2130,7 @@ In conclusion, implementing these research-backed enhancements would enable the 
 
 - **User**: Can you find **the rating of** wireless keyboard?
 
-- **Bot**: The 'NIXXOS For iPad10 Wireless Keyboard Ccase for 10.2'' iPad 7th/8th/9th Gen 10.9'' Air4/Air5 2021/2020 Pro 11'' 7-color Backlight Magnetic Keyboard Leather Cover | Shopee Malaysia' has a rating of 4.9 stars.
+- **Bot**: The '10 inch Mini Bluetooth Wireless Keyboard And Mouse Set Air Slim Keyboard For Phone Android Windows Tablet 蓝牙无线键盘 | Shopee Malaysia' has a rating of 4.9 stars.
 
 
 **Question 3**
@@ -2079,7 +2183,7 @@ In conclusion, implementing these research-backed enhancements would enable the 
 
 - **User**: How much is its price? *(User can also ask: What about its price?)*
 
-- **Bot**: I found the product you're looking for! The '1081 PU SLING BAG KULIT leather Casual Beg Tangan Wanita women Shoulder Wallet Purse Travel READY STOCK QQF WHOLESALE | Shopee Malaysia' is priced at 4.017214855598254.
+- **Bot**: : I found the product you're looking for! The '1081 PU SLING BAG KULIT leather Casual Beg Tangan Wanita women Shoulder Wallet Purse Travel READY STOCK QQF WHOLESALE | Shopee Malaysia' is priced at 4.017214855598254.
 
 
 **Conversation 3**
@@ -2091,6 +2195,64 @@ In conclusion, implementing these research-backed enhancements would enable the 
 - **User**: What about its rating? *(User can also ask: Tell me about its rating)*
 
 - **Bot**: The '10 inch Mini Bluetooth Wireless Keyboard And Mouse Set Air Slim Keyboard For Phone Android Windows Tablet 蓝牙无线键盘 | Shopee Malaysia' has a rating of 4.9 stars.
+
+---
+
+### **Product Recommendation Queries:**
+
+Please note that the answers in this section are randomized but are still based on the customer's purchase history. Products that have already been purchased will not be included.
+
+**Note**: In the actual chatbot output, the product titles and prices are displayed in a continuous text format, side by side, rather than as separate lines or in a table. The layout follows a natural conversational flow, where product names and their prices are presented next to each other in a more compact, real-time manner. This format reflects how responses will appear in a live chatbot interaction.
+
+
+**Question 1**
+
+- **User**: Can you give product recommendations for **customer ID** 299?
+
+- **Bot**: Great news! We found the information for customer ID 299. Customer 299 last logged in 1 days ago on 2024-11-08 and their most recent checkout was 9 days ago on 2024-10-31.
+  Based on your purchase history, I recommend these products:
+  
+  title | price_actual
+  
+  Keychain Key Ring Cartoon Keychain Keyfob Portable Party Key chain Free Gift BABY CITY (Shopee Malaysia)  | 0.031141  
+  HIGH CULTURED® Classic Oxford Regular Button-Down Long Sleeve Shirt - 267 (Shopee Malaysia) | 27.995939  
+  10pcs (WHITE/GOLD) KIYOME KINOKI Cleansing Detox Foot Pads Pad Kaki Pembersih Detox (Shopee Malaysia)  | 0.155706
+
+**Question 2**
+
+- **User**: Please provide product recommendations for **customer ID** 126576!
+
+- **Bot**: Great news! We found the information for customer ID 126576. Customer 126576 last logged in 20 days ago on 2024-10-20 and their  most recent checkout was 63 days ago on 2024-09-07.
+  Based on your purchase history, I recommend these products:
+
+  title | price_actual
+
+  Ribena Cheerpack - Regular (330ml x 6) (Shopee Malaysia) | 4.655609  
+  👍🏻Heavy Duty👍🏻 Car Tyre Tubeless Valve Aluminium /Kepala Tayar Tiub Angin Wheel Nut Sport Rim Nuts Tire Tube Valve TR48E (Shopee Malaysia) | 0.267814  
+  Pashaphone Corded Phone KX-T504 with Big Button Landline Telephone TM Unifi Maxis Office Home Telefon 家用电话 (Shopee Malaysia) | 6.197099
+
+**Question 3**
+
+- **User**: Tell me the product recommendations for **customer ID** 105738.
+
+- **Bot**: Great news! We found the information for customer ID 105738. Customer 105738 last logged in 30 days ago on 2024-10-10 and their most recent checkout was 32 days ago on 2024-10-08.
+  Based on your purchase history, I recommend these products:
+
+  title | price_actual
+  
+  Apple iPad 10.9-inch 10th Generation 2022 (Wi-Fi) (Shopee Malaysia) | 653.653797  
+  (Random Color) 1 PCS Classic Pull Flywheel Flash Yo-Yo Toy Multicolor Light Color Flying Saucer Model Luminous (Shopee Malaysia) | 0.183733  
+  Tshirt Dewasa Stand for Palestine / SAVE GAZA (S-XXL) Tshirt Lelaki Perempuan Cotton Lengan Pendek Murah (Shopee Malaysia) | 1.494778
+
+---
+
+### **General Queries (Fallback to DialoGPT):**
+
+- **User**: "Hello!"
+  
+- **User**: "How are you today?"
+  
+- **User**: "What’s the weather like?"
 
 ---
 
