@@ -611,3 +611,88 @@ Implementing these recommendations will address the specific churn issues highli
 
 ---
 
+# 4. Comprehensive Analysis of Customer Retention Rates
+
+# 4.1: Analyzing Monthly Customer Retention Rates
+
+In this step, we analyze monthly retention rates using a cohort analysis. This approach helps us understand customer retention trends by tracking each customer's purchase behavior from their first purchase month.
+
+## Step 1: Convert 'order_time' to datetime format
+To facilitate date-based analysis, we first ensure that the `order_time` column in `orders_data` is in datetime format. This conversion allows us to extract specific date components like the month for analysis.
+
+```python
+orders_data['order_time'] = pd.to_datetime(orders_data['order_time'], errors='coerce')  
+```
+
+---
+
+## Step 2: Cohort Analysis for Monthly Retention Rates
+
+### Extract Month for Cohort Analysis
+We extract the month from each `order_time` to create a new column, `order_month`. This helps us analyze customer purchases on a monthly basis, grouping all orders within the same month together.
+
+```python
+orders_data['order_month'] = orders_data['order_time'].dt.to_period('M')  
+```
+
+### Identify the First Purchase Month for Each Customer
+To establish the first purchase month, we group `orders_data` by `customer_id` and select the earliest `order_month` for each customer. This month represents the cohort (initial entry point) for each customer.
+
+```python
+first_purchase = orders_data.groupby('customer_id')['order_month'].min()  
+orders_data = orders_data.join(first_purchase.rename('first_purchase'), on='customer_id')  
+```
+
+### Remove Duplicates to Ensure Unique Monthly Counts
+To ensure accurate monthly retention rates, we remove duplicates based on `customer_id` and `order_month`. This step ensures each customer is only counted once per month.
+
+```python
+orders_data_unique = orders_data.drop_duplicates(subset=['customer_id', 'order_month'])  
+```
+
+---
+
+## Step 3: Calculate Monthly Retention by Cohort
+
+### Group by Cohort and Month
+We calculate monthly retention by grouping `orders_data_unique` by `first_purchase` (the cohort) and `order_month`. Counting unique customers in each group results in `cohort_counts`, a DataFrame where each row represents a cohort, and each column shows the count of unique customers making purchases in each month.
+
+```python
+cohort_counts = orders_data_unique.groupby(['first_purchase', 'order_month']).size().unstack(fill_value=0)  
+```
+
+### Calculate Initial Cohort Sizes
+To calculate retention rates, we first need the initial size of each cohort. We compute this by selecting the first non-zero value in each row of `cohort_counts`, which represents the number of unique customers in each cohort’s first purchase month.
+
+```python
+cohort_sizes = cohort_counts.apply(lambda x: x[x > 0].iloc[0] if x[x > 0].any() else 0, axis=1)  
+```
+
+### Calculate Retention Rates
+Retention rates are calculated by dividing each month’s customer count by the cohort's initial size. This provides a monthly retention rate indicating the percentage of customers from each cohort who made repeat purchases over time.
+
+```python
+retention = cohort_counts.divide(cohort_sizes, axis=0).fillna(0)  
+```
+
+---
+
+## Step 4: Visualize Retention Rates Using a Heatmap
+
+### Heatmap Visualization
+We visualize retention rates with a heatmap to show how each cohort (first purchase month) retains customers in subsequent months. The heatmap represents retention rates as percentages, where warmer colors (e.g., yellow) indicate higher retention rates and cooler colors (e.g., blue) represent lower retention rates.
+
+```python
+plt.figure(figsize=(12, 8))  
+sns.heatmap(retention, annot=True, fmt=".0%", cmap="YlGnBu")  
+plt.title("Monthly Customer Retention Rates", fontsize=14, fontweight='bold')  
+plt.xlabel("Month of Repeat Purchase")  
+plt.ylabel("Cohort (First Purchase Month)")  
+plt.show()  
+```
+<img width="908" alt="image" src="https://github.com/user-attachments/assets/e7747845-a954-49c4-87d5-48108343a2f7">
+
+---
+
+
+
