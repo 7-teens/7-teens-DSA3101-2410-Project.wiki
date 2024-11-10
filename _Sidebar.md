@@ -1,4 +1,7 @@
 [1: Home Page](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki)
+* aa
+* bb
+* cc
 
 [2: Business Understanding](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/2:-Business-Understanding)
 
