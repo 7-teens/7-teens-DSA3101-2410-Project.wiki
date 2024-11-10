@@ -3415,7 +3415,7 @@ The project delivered a robust analysis of customer retention and CLV, leveragin
 | **customer_id**           | Identifier for the customer who placed the order | Integer  | Unique                                 |
 | **is_campaign**           | Whether the order was part of a campaign       | Boolean    | TRUE, FALSE                            |
 | **additional_discount**   | Additional discount applied to the order       | Float      | 0 - 100+                               |
-| **campaign_name**         | Name of the associated campaign, if any        | String     | Varies                                 |
+| **campaign_name**         | Name of the associated campaign                | String     | Varies                                 |
 
 ---
 
