@@ -1,5 +1,5 @@
-Prioritized list of recommendations
+## Prioritized list of recommendations
 
-Implementation roadmap
+## Implementation roadmap
 
-Expected impact of each recommendation
+## Expected impact of each recommendation
