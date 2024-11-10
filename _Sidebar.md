@@ -1,7 +1,7 @@
 [1: Home Page](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki)
 * [Project overview and objectives](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki#project-overview-and-objectives)
-* [Team members and their roles](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki#project-overview-and-objectives)
-* [Quick-links to key sections](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki#project-overview-and-objectives)
+* [Team members and their roles](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki#team-members-and-their-roles)
+* [Quick-links to key sections](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki#quick-links-to-key-sections)
 
 [2: Business Understanding](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/2:-Business-Understanding)
 * [Detailed description of the business problem](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/2:-Business-Understanding#detailed-description-of-the-business-problem)
@@ -41,28 +41,38 @@
 ](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/5:-Modeling#model-performance-metrics-and-interpretation)
 
 [6: Evaluation](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/6:-Evaluation)
-* []()
-* []()
-* []()
-* []()
+* [Evaluation of model performance against business objectives
+](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/6:-Evaluation#evaluation-of-model-performance-against-business-objectives)
+* [Limitations of current approach
+](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/6:-Evaluation#limitations-of-current-approach)
+* [Suggestions for model improvements
+](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/6:-Evaluation#suggestions-for-model-improvements)
 
 [7: Deployment](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/7:-Deployment)
-* []()
-* []()
-* []()
-* []()
+* [API documentation (Endpoints, Request/response formats, Usage examples)
+](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/7:-Deployment#api-documentation-endpoints-requestresponse-formats-usage-examples)
+* [Instructions for running the Docker container
+](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/7:-Deployment#instructions-for-running-the-docker-container)
+* [Monitoring and maintenance considerations
+](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/7:-Deployment#monitoring-and-maintenance-considerations)
 
 [8: Technical Implementation](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/8:-Technical-Implementation)
-* []()
-* []()
-* []()
-* []()
+* [Repository structure
+](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/8:-Technical-Implementation#repository-structure)
+* [Setup instructions
+](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/8:-Technical-Implementation#setup-instructions)
+* [Dependency management
+](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/8:-Technical-Implementation#dependency-management)
+* [Code style guide adherence
+](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/8:-Technical-Implementation#code-style-guide-adherence)
 
 [9: Analytical Findings](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/9:-Analytical-Findings)
-* []()
-* []()
-* []()
-* []()
+* [Key insights from the data analysis
+](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/9:-Analytical-Findings#key-insights-from-the-data-analysis)
+* [Visualisations and their interpretations
+](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/9:-Analytical-Findings#visualisations-and-their-interpretations)
+* [Answers to the business questions
+](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/9:-Analytical-Findings#answers-to-the-business-questions)
 
 [10: Recommendations](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/10:-Recommendations)
 * []()
