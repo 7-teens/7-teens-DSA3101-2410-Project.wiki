@@ -1657,7 +1657,7 @@ sales_data['order_month'] = sales_data['order_time'].dt.month
 
 ---
 
-## Step 2: Calculate Revenue per Order and Aggregate Data
+## Step 2: Calculate Average Purchase Value (APV)
 We calculate `revenue` by subtracting any `additional_discount` from `price_actual`. Next, we aggregate the data to calculate total revenue and unique purchases per month.
 
 ```python
@@ -1695,7 +1695,7 @@ monthly_grouped = monthly_grouped.merge(average_purchase_frequency_monthly, on=[
 
 ---
 
-## Step 4: Calculate Customer Lifespan
+## Step 4: Calculate Average Customer Lifespan (ACL)
 For each customer, we calculate the lifespan (in days) from their first to last order. We then calculate the average lifespan per month and convert it to years for easier interpretation.
 
 ```python
