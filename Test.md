@@ -3367,7 +3367,7 @@ The project delivered a robust analysis of customer retention and CLV, leveragin
 
 ---
 
-# Appendix
+# Appendices
 
 ## Appendix A: Data Dictionary
 
@@ -3504,7 +3504,86 @@ The project delivered a robust analysis of customer retention and CLV, leveragin
 
 ---
 
-## Appendix B: Technical Glossary
+## **Appendix B: Analytical Methods and Calculations**
+
+This appendix provides a detailed overview of the formulas and calculations used in this project for key metrics, including retention rate, churn rate, customer lifetime value (CLV), and other segmentation metrics. Each formula is documented with definitions of its components.
+
+### 1. **Customer Churn Rate**
+   - **Definition**: The churn rate measures the percentage of customers who stopped engaging with the business over a specific time period.
+   - **Formula**:
+     - Churn Rate = ((Customers active last period - Customers active this period) / Customers active last period) * 100
+   - **Components**:
+      - **Customers active last period**: Number of customers active in the previous time period.
+      - **Customers active this period**: Number of those customers who remained active in the current period.
+   - **Purpose**: To identify the rate at which customers stop engaging with the business, providing insight into retention performance.
+
+### 2. **Customer Retention Rate**
+   - **Definition**: Retention rate is the percentage of customers who remain active with the business from one period to the next.
+   - **Formula**:
+     - Retention Rate = (Customers active this period / Customers active last period) * 100
+   - **Components**:
+      - **Customers active last period**: Number of customers at the start of the period.
+      - **Customers active this period**: Number of customers who remain active at the end of the period.
+   - **Purpose**: To measure the effectiveness of customer retention strategies over time.
+
+### 3. **Customer Lifetime Value (CLV)**
+   - **Definition**: CLV estimates the total revenue a business expects from a customer over their entire relationship.
+   - **Formula**:
+     - CLV = Average Purchase Value * Purchase Frequency * Average Customer Lifespan
+   - **Components**:
+      - **Average Purchase Value**: The average amount spent per transaction by the customer.
+      - **Purchase Frequency**: Average number of purchases made by a customer over a specific time period.
+      - **Average Customer Lifespan**: Expected duration of the customer relationship.
+   - **Purpose**: To estimate the long-term value of a customer, guiding decisions on customer acquisition and retention investments.
+
+### 4. **Average Purchase Frequency**
+   - **Definition**: Indicates how often customers make purchases within a specific period.
+   - **Formula**:
+     - Average Purchase Frequency = Total Purchases / Total Customers
+   - **Components**:
+      - **Total Purchases**: Sum of all purchases made by the customers.
+      - **Total Customers**: Total number of customers who made purchases in that period.
+   - **Purpose**: To assess the frequency of customer purchases, which is a key component in calculating CLV.
+
+### 5. **Average Customer Lifespan**
+   - **Definition**: Average duration over which a customer is active with the business.
+   - **Formula**:
+     - Average Customer Lifespan = Sum of all customer lifespans / Total number of customers
+   - **Components**:
+      - **Customer Lifespan**: Duration (in months or years) that a customer remains active with the business.
+      - **Total number of customers**: Total customers tracked for their active duration.
+   - **Purpose**: Provides an average lifespan for customers, used in CLV calculation to project long-term value.
+
+### 6. **Age-Based Segmentation Calculation**
+   - **Definition**: Segmenting customers based on age to observe differences in retention and CLV by demographic.
+   - **Formula**:
+     - There is no specific formula; rather, age ranges (e.g., 18-24, 25-34) are used to group customers.
+   - **Purpose**: To assess how retention and CLV vary by age demographic, identifying which age groups have higher engagement and value.
+
+### 7. **Engagement Level Segmentation**
+   - **Definition**: Categorizes customers based on engagement level (e.g., high vs. low) to understand the impact of engagement on retention and CLV.
+   - **Formula**:
+     - Total Engagement = open count + login count + checkout count
+     - Segmentation Logic: Customers are segmented into “high engagement” if their total engagement is above the median, and “low engagement” otherwise.
+   - **Purpose**: To determine how different engagement levels contribute to overall business metrics like retention and CLV.
+
+### 8. **Promotional Campaign Retention Analysis**
+   - **Definition**: Measures retention rate by tracking customers across different campaign types to observe which campaigns are most effective.
+   - **Formula**:
+     - Retention rate is calculated separately for each campaign type using the retention rate formula, comparing post-campaign periods.
+   - **Purpose**: To evaluate campaign effectiveness in retaining customers and driving long-term value.
+
+### 9. **Monthly Retention and CLV Tracking**
+   - **Definition**: Tracks retention and CLV metrics on a monthly basis to observe fluctuations and identify seasonal patterns.
+   - **Formula**:
+     - Retention and CLV are calculated using their respective formulas for each month and visualized over time.
+   - **Purpose**: Provides insight into monthly trends, helping identify high and low retention months and CLV peaks associated with campaigns.
+
+Each of these formulas and calculations supports the project’s goal to assess and improve customer retention and lifetime value through data-driven insights.
+
+---
+
+## Appendix C: Technical Glossary
 
 | Term                         | Definition                                                                                                                                                                        |
 |------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
