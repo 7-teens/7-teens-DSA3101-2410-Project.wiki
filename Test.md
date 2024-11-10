@@ -1,3 +1,41 @@
+# Table of Contents
+
+1. [Project Overview, Objectives, and Success Criteria for Enhancing Customer Retention and CLV in E-Commerce](#project-overview-objectives-and-success-criteria-for-enhancing-customer-retention-and-clv-in-e-commerce)
+   - This section provides a summary of the project's purpose, key objectives, and success criteria focused on improving customer retention and lifetime value through data analysis for an e-commerce business.
+
+2. [Code Implementation Breakdown](#code-implementation-breakdown)
+   - Details of the code implementation, including analysis methods, segmentation strategies, and the recommendations generated from the analysis.
+
+3. [Evaluation of Analysis Performance Against Business Objectives](#evaluation-of-analysis-performance-against-business-objectives)
+   - Comprehensive evaluation of how well the analysis aligns with business objectives, performance metrics, and areas for improvement.
+
+4. [Recommendations for Enhancing Customer Retention and Lifetime Value](#recommendations-for-enhancing-customer-retention-and-lifetime-value)
+   - A summary of the effectiveness of the current retention strategy and targeted recommendations to improve customer retention and maximize lifetime value.
+
+5. [Identification of Areas for Further Research](#identification-of-areas-for-further-research)
+   - Suggestions for future research directions and potential enhancements to refine retention strategies and improve model performance.
+
+6. [Project Reflection: Challenges, Insights, and Team Approach](#project-reflection-challenges-insights-and-team-approach)
+   - Reflections on the challenges faced during the project, insights gained from the analysis, and a discussion of the team's collaborative approach.
+
+7. [References](#references)
+   - A list of references used throughout the project, including relevant studies, articles, and resources.
+
+8. [Appendices](#appendices)
+   - Supplementary material including data dictionary, analytical methods, calculations, and a technical glossary to assist non-technical stakeholders.
+
+   - [Appendix A: Data Dictionary](#appendix-a-data-dictionary)
+     - A glossary of the dataset used, detailing each variable and its purpose in the analysis.
+
+   - [Appendix B: Analytical Methods and Calculations](#appendix-b-analytical-methods-and-calculations)
+     - Documentation of the analytical formulas and calculations, including churn rate, retention rate, CLV, and segmentation metrics.
+
+   - [Appendix C: Technical Glossary](#appendix-c-technical-glossary)
+     - Definitions and explanations of technical terms to ensure accessibility for non-technical stakeholders.
+
+---
+
+<a name="project-overview-objectives-and-success-criteria-for-enhancing-customer-retention-and-clv-in-e-commerce"></a>
 # Project Overview, Objectives, and Success Criteria for Enhancing Customer Retention and CLV in E-Commerce
 
 ## Project Overview
@@ -72,6 +110,7 @@ By systematically examining churn, retention, and CLV across these dimensions, t
 
 ---
 
+<a name="code-implementation-breakdown"></a>
 # Code Implementation Breakdown
 
 # 1. Exploratory Data Analysis (EDA)
@@ -2995,6 +3034,7 @@ By implementing these recommendations, the brand can improve engagement and CLV 
 
 ---
 
+<a name="evaluation-of-analysis-performance-against-business-objectives"></a>
 # Evaluation of Analysis Performance Against Business Objectives
 
 Our analyses aimed to address key business objectives: improving customer retention, identifying at-risk customers, and maximizing Customer Lifetime Value (CLV) across various segments. The performance evaluation below highlights the extent to which each analytical step contributed to these goals, including detailed insights on retention rates, churn calculations, and CLV patterns, as well as identified limitations and improvement suggestions.
@@ -3123,6 +3163,7 @@ By implementing these well-prioritized recommendations, the e-commerce business 
 
 ---
 
+<a name="recommendations-for-enhancing-customer-retention-and-lifetime-value"></a>
 # **Recommendations for Enhancing Customer Retention and Lifetime Value**
 
 ## **Overall Summary of Current Retention Strategy Effectiveness**
