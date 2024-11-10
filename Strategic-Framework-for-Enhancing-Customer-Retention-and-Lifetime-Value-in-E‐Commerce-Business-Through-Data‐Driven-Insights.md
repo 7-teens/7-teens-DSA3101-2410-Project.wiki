@@ -3526,7 +3526,7 @@ This appendix provides a detailed overview of the formulas and calculations used
 
 - **Definition**: The churn rate measures the percentage of customers who stopped engaging with the business over a specific time period.
 - **Formula**:
-  - **Churn Rate** = ((Customers active last period - Customers active this period) / Customers active last period) * 100
+  - Churn Rate = ((Customers active last period - Customers active this period) / Customers active last period) * 100
 - **Components**:
   - **Customers active last period**: Number of customers active in the previous time period.
   - **Customers active this period**: Number of those customers who remained active in the current period.
@@ -3563,7 +3563,7 @@ This means that 20% of the customers who were active in January stopped engaging
 
 - **Definition**: Retention rate is the percentage of customers who remain active with the business from one period to the next.
 - **Formula**:
-  - **Retention Rate** = (Customers active this period / Customers active last period) * 100
+  - Retention Rate = (Customers active this period / Customers active last period) * 100
 - **Components**:
   - **Customers active last period**: Number of customers at the start of the period.
   - **Customers active this period**: Number of customers who remain active at the end of the period.
