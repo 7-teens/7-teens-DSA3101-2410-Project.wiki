@@ -1,4 +1,4 @@
-Areas for further research
+## Areas for further research
 
-Potential enhancements to the current solution
+## Potential enhancements to the current solution
 
