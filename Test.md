@@ -1349,13 +1349,13 @@ The heatmaps display retention rates segmented by customer engagement level, dif
 ### General Observations
 
 1. **High Engagement Customers**:
-   - **Retention Patterns**: High engagement customers exhibit strong initial retention, with the January 2019 cohort showing a retention rate of 100% in the first month, followed by consistently high rates (e.g., 82-84%) over the next few months.
-   - **Long-Term Retention**: Retention gradually decreases over time but stabilizes at a relatively higher rate for high-engagement customers compared to low-engagement ones. For instance, by mid-year (July 2019), most cohorts retain around 40-50% of customers. However, by the end of the year (November and December), retention levels for most cohorts are lower, generally stabilizing between 20-60%.
+   - **Retention Patterns**: High engagement customers exhibit strong initial retention, with the January 2019 cohort showing a retention rate of 82% in the first month, followed by consistently high rates (e.g., 82-84%) over the next few months.
+   - **Long-Term Retention**: Retention gradually decreases over time but stabilizes at a relatively higher rate for high-engagement customers compared to low-engagement ones. For example, most cohorts retain around 40-50% of customers about four months after their initial purchase. However, by November 2019, retention levels for most cohorts drop further, generally stabilizing between 20-30%. Interestingly, retention rates rises again in December 2019, with some cohorts reaching levels of 50-70% and even up to 100%.
    - **Interpretation**: High engagement customers maintain more stable retention, indicating that these customers are more likely to remain loyal and continue engaging with the brand over a longer period.
 
 2. **Low Engagement Customers**:
-   - **Retention Patterns**: Retention among low engagement customers drops significantly within the first few months. The January 2019 cohort starts with a 100% retention rate in the first month, but it drops to around 50-60% within the next two months.
-   - **Long-Term Retention**: The retention rate for low engagement customers decreases sharply, stabilizing at low levels. By mid-year (July 2019), most cohorts retain around 30%, and by the end of the year, retention rates fall to 0-10%.
+   - **Retention Patterns**: Retention among low engagement customers drops significantly within the first few months. The March 2019 cohort starts with a 46% retention rate in the first month, but it drops to around 34% within the next two months.
+   - **Long-Term Retention**: The retention rate for low engagement customers decreases sharply, stabilizing at low levels. Most cohorts retain around 30% about four months after their initial purchase, and by the end of the year, retention rates fall to 0-10%.
    - **Interpretation**: Low engagement customers show minimal long-term retention, suggesting that these customers are not as invested in the brand and may require additional incentives or engagement to retain their interest.
 
 ---
@@ -1547,22 +1547,22 @@ The heatmaps show retention rates across different promotional campaign types, w
 ### General Observations
 
 1. **High Priority Mega Sales Date Campaign**:
-   - **Retention Patterns**: High priority mega sales campaigns show strong initial retention rates, with many cohorts maintaining 80-90% retention in the early months. For example, the January 2019 cohort sustains 80-90% for up to nine months.
+   - **Retention Patterns**: High priority mega sales campaigns show strong initial retention rates, with many cohorts maintaining 60-100% retention in the early months. For example, the January 2019 cohort sustains 80-90% for up to nine months.
    - **Long-Term Retention**: Although retention declines over time, it remains relatively high compared to other campaigns, with some cohorts retaining around 50% by the end of the year.
    - **Interpretation**: This campaign type successfully attracts customers and maintains a strong retention rate over time, suggesting that high-priority mega sales dates are effective in driving long-term engagement.
 
 2. **Additional Mega Sales Date Campaign**:
-   - **Retention Patterns**: Retention rates for additional mega sales date campaigns are lower than high-priority campaigns, with a steeper decline after the first few months. The January 2019 cohort starts with a strong retention rate but quickly decreases to around 60-70%.
+   - **Retention Patterns**: Retention rates for additional mega-sale date campaigns are lower than those for high-priority campaigns, showing a steeper decline after the first few months. For example, the July 2019 cohort begins with a strong retention rate of 78% but quickly drops to 11% three months after their initial purchase.
    - **Long-Term Retention**: Retention stabilizes at a lower rate, with most cohorts retaining approximately 30% or fewer customers by the end of the year. Notably, by April, retention declines further, reaching as low as 8% by year-end.
    - **Interpretation**: While additional mega sales campaigns attract initial interest, they are less effective in retaining customers over the long term compared to high priority campaigns.
 
 3. **High Priority Seasonal Sales Date Campaign**:
-   - **Retention Patterns**: High priority seasonal campaigns exhibit excellent retention, with retention rates often exceeding 90% in the early months. The January 2019 cohort, for instance, retains more than 95% for the first several months.
-   - **Long-Term Retention**: Retention remains strong, with some cohorts retaining over 60% of customers even after 12 months, indicating a high level of customer engagement and loyalty.
+   - **Retention Patterns**: High priority seasonal campaigns exhibit excellent retention, with retention rates often exceeding 90% in the early months. The January 2019 cohort, for instance, retains more than 95% for the first few months.
+   - **Long-Term Retention**: Retention remains strong, with certain cohorts retaining over 60% of customers in the month following their initial purchase, and some cohorts even sustaining 100% retention rates until November 2019. In December 2019, retention rates decline from November but stabilize around 50-80%, reflecting a high level of customer engagement and loyalty.
    - **Interpretation**: High priority seasonal sales dates are highly effective for customer retention, making this campaign type particularly valuable for long-term engagement.
 
 4. **Other Seasonal Sales Date Campaign**:
-   - **Retention Patterns**: Retention rates for other seasonal sales dates begin at moderate levels and decline relatively quickly compared to high-priority seasonal sales campaigns. For instance, the January 2019 cohort starts with approximately 85% retention, decreasing to 72% by the sixth month, and further dropping to 60% by the tenth month.
+   - **Retention Patterns**: Retention rates for other seasonal sales campaigns begin at moderate levels and decline relatively quickly compared to high-priority seasonal campaigns. For example, the January 2019 cohort starts with a retention rate of approximately 85%, which decreases to 72% six months after the initial purchase and further declines to 60% ten months after the initial purchase.
    - **Long-Term Retention**: Retention stabilizes at low levels by the end of the year, with most cohorts retaining less than 30% of customers.
    - **Interpretation**: While these campaigns attract initial interest, they do not retain customers as effectively as high-priority seasonal sales, suggesting they may benefit from additional engagement tactics.
 
