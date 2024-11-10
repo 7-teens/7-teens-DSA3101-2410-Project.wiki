@@ -1,8 +1,8 @@
-Challenges faced and how they were overcome
+## Challenges faced and how they were overcome
 
-Insights gained during the project
+## Insights gained during the project
 
-Reflections on the team’s approach and process
+## Reflections on the team’s approach and process
 
 
 
