@@ -1,5 +1,5 @@
-Key insights from the data analysis
+## Key insights from the data analysis
 
-Visualisations and their interpretations
+## Visualisations and their interpretations
 
-Answers to the business questions
+## Answers to the business questions
