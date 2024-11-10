@@ -34,62 +34,64 @@
      - Definitions and explanations of technical terms to ensure accessibility for non-technical stakeholders.
 
 ---
+
 <a name="project-overview-objectives-and-success-criteria-for-enhancing-customer-retention-and-clv-in-e-commerce"></a>
 
 # Project Overview, Objectives, and Success Criteria for Enhancing Customer Retention and Lifetime Value in E-Commerce
-## Project Overview
-
+# Project Overview
 This project seeks to empower an e-commerce business with the insights needed to enhance customer retention and optimize Customer Lifetime Value (CLV), driving long-term profitability and competitive advantage. Given the fast-paced and highly competitive nature of e-commerce, understanding customer behavior, identifying at-risk customers, and deploying strategies to engage these customers effectively over time are crucial to sustained growth and maximizing revenue.
 
 To achieve these goals, the project will focus on analyzing customer churn rates and retention patterns across diverse customer segments. Specifically, we aim to identify periods and segments with heightened risk of customer disengagement and to evaluate the impact of existing retention strategies on customer loyalty and long-term value. By segmenting customer data by demographics, engagement levels, and campaign types, we will provide a holistic view of customer retention and CLV, allowing the business to tailor retention initiatives and build a data-driven approach for customer loyalty.
 
-## Stakeholders and Success Criteria
+---
 
-1. **Marketing and Retention Teams**  
+# Stakeholders and Success Criteria
+
+### 1. **Marketing and Retention Teams**  
    - **Needs**: Insights into customer behavior and segment-specific retention trends to tailor engagement campaigns that target at-risk customer groups.
    - **Success Criteria**: Identification of high-risk segments, optimized campaigns to reduce churn, and targeted recommendations for increasing CLV through strategic engagement efforts.
    
-2. **Data and Analytics Teams**  
+### 2. **Data and Analytics Teams**  
    - **Needs**: Comprehensive data on customer lifetime value and churn metrics for analysis, enabling accurate tracking of retention initiatives' effectiveness.
    - **Success Criteria**: Implementation of reliable churn and CLV calculations segmented by customer demographics, engagement, and campaign type, allowing precise monitoring and evaluation.
 
-3. **Product and Customer Experience Teams**  
+### 3. **Product and Customer Experience Teams**  
    - **Needs**: Understanding of key drivers behind customer loyalty to improve the overall user experience and ensure alignment with customer needs.
    - **Success Criteria**: Insights into customer preferences and behaviors, translating to actionable recommendations that enhance the value provided by products and services.
 
-4. **Executive Leadership**  
+### 4. **Executive Leadership**  
    - **Needs**: High-level understanding of retention and CLV trends to assess business performance and prioritize investments that maximize customer profitability.
    - **Success Criteria**: Strategic recommendations on high-value segments, along with quantified benefits of proposed retention strategies, demonstrating clear impact on long-term profitability.
 
 ---
 
-## Key Objectives: Improving Customer Retention and Lifetime Value
+# Key Objectives: Improving Customer Retention and Lifetime Value
 
-### Primary Goal
+## Primary Goal
 **Enhance customer retention and lifetime value (CLV)** by identifying high-risk segments, evaluating the effectiveness of current retention strategies, and refining approaches to maximize long-term profitability. This project focuses on uncovering actionable insights through the analysis of churn, retention, and CLV across critical dimensions, enabling the business to craft targeted, data-driven strategies for optimized customer engagement and profitability.
 
-### Key Success Criteria
-1. **Accurate Identification of High-Risk Customer Segments**  
+## Key Success Criteria
+### 1. **Accurate Identification of High-Risk Customer Segments**  
    - **Metric**: Precise monthly churn rates across customer segments.
    - **Success Measure**: Identification of demographic groups, engagement levels, or campaign participants with above-average churn, guiding targeted retention actions.
 
-2. **Measurable Increase in Customer Retention and CLV**  
-   - **Metric**: Retention and CLV improvements following new initiatives.
+### 2. **Measurable Increase in Customer Retention and CLV**  
+   - **Metric**: Retention rate and CLV improvements following new initiatives.
    - **Success Measure**: 10-15% increase in retention rates or CLV among identified segments, reflecting the efficacy of revised retention strategies.
 
-3. **Campaign Performance Analysis and Recommendations**  
-   - **Metric**: Retention and CLV by campaign type.
+### 3. **Campaign Performance Analysis and Recommendations**  
+   - **Metric**: Retention rates and CLV by campaign type.
    - **Success Measure**: Comprehensive insights into campaign effectiveness, highlighting high-impact campaigns that drive long-term customer engagement and profitability.
 
 ---
 
-## Project Scope
+# Project Scope
 
-1. **Calculate Monthly Customer Churn Rate**  
+### 1. **Calculate Monthly Customer Churn Rates**  
    - **Objective**: Detect patterns of customer attrition to uncover periods with heightened churn risk, enabling proactive retention strategies.
    - **Approach**: Perform month-to-month churn calculations to observe disengagement trends, facilitating timely intervention.
 
-2. **Comprehensive Analysis of Customer Retention Rates**  
+### 2. **Comprehensive Analysis of Customer Retention Rates**  
    - **Objective**: Understand retention dynamics across demographic and behavioral segments, identifying groups that are more or less engaged and loyal.
    - **Approach**:
       - **Monthly Retention Trends**: Track month-by-month retention rates to identify seasonal or time-based fluctuations impacting customer loyalty.
@@ -97,7 +99,7 @@ To achieve these goals, the project will focus on analyzing customer churn rates
       - **Retention by Engagement Level**: Analyze differences between highly engaged and less engaged customers, emphasizing the role of engagement in customer loyalty.
       - **Retention by Promotional Campaign Type**: Evaluate campaign effectiveness in fostering long-term customer loyalty.
 
-3. **In-Depth Analysis of Customer Lifetime Value (CLV)**  
+### 3. **In-Depth Analysis of Customer Lifetime Value (CLV)**  
    - **Objective**: Identify customer segments that generate the most long-term revenue, informing retention strategies focused on high-value customers.
    - **Approach**:
       - **CLV by Month**: Monitor monthly CLV to detect peak value periods, guiding engagement initiatives.
