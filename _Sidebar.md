@@ -11,22 +11,34 @@
 ](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/2:-Business-Understanding#success-criteria-for-the-project)
 
 [3: Data Understanding](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/3:-Data-Understanding)
-* []()
-* []()
-* []()
-* []()
+* [Data sources and collection methods
+](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/3:-Data-Understanding#data-sources-and-collection-methods)
+* [Data dictionary and Entity Relationship Diagram (ERD)
+](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/3:-Data-Understanding#data-dictionary-and-entity-relationship-diagram-erd)
+* [Initial data exploration findings
+](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/3:-Data-Understanding#initial-data-exploration-findings)
+* [Data quality assessment
+](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/3:-Data-Understanding#data-quality-assessment)
 
 [4: Data Preparation](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/4:-Data-Preparation)
-* []()
-* []()
-* []()
-* []()
+* [Data cleaning processes
+](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/4:-Data-Preparation#data-cleaning-processes)
+* [Feature engineering techniques
+](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/4:-Data-Preparation#feature-engineering-techniques)
+* [SQL queries used for data transformation (with explanations)
+](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/4:-Data-Preparation#sql-queries-used-for-data-transformation-with-explanations)
+* [Final dataset structure
+](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/4:-Data-Preparation#final-dataset-structure)
 
 [5: Modeling](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/5:-Modeling)
-* []()
-* []()
-* []()
-* []()
+* [Modeling techniques considered
+](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/5:-Modeling#modeling-techniques-considered)
+* [Model selection criteria
+](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/5:-Modeling#model-selection-criteria)
+* [Detailed description of the chosen model(s)
+](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/5:-Modeling#detailed-description-of-the-chosen-models)
+* [Model performance metrics and interpretation
+](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/5:-Modeling#model-performance-metrics-and-interpretation)
 
 [6: Evaluation](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/6:-Evaluation)
 * []()
