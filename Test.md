@@ -3339,7 +3339,7 @@ This project focused on understanding customer retention and lifetime value (CLV
 
 ---
 
-### **Comprehensive Discussion on Team's Approach**
+## **Discussion on Team's Approach**
 
 1. **Systematic Workflow and Modular Code Structure**:
    - The team adopted a systematic approach by breaking down the analysis into modular steps: data cleaning, calculating churn and retention, segmentation by various factors, and CLV analysis. This modular structure allowed each team member to focus on specific tasks, making the workflow efficient and ensuring consistency across analyses.
@@ -3361,7 +3361,7 @@ This project focused on understanding customer retention and lifetime value (CLV
    - The team balanced immediate action points, like identifying high-churn months for quick retention efforts, with long-term strategies, such as implementing a data-driven loyalty program. This approach ensured that our recommendations addressed both immediate retention challenges and sustainable growth strategies.
    - By aligning recommendations with both short-term performance goals and long-term CLV growth, the team provided a comprehensive roadmap for continuous improvement.
 
-### **Conclusion**
+## **Conclusion**
 
 The project delivered a robust analysis of customer retention and CLV, leveraging data-driven insights to create a tailored retention strategy for the business. Through a structured approach, collaborative teamwork, and evidence-backed recommendations, we were able to provide valuable insights that will guide the business in enhancing customer loyalty, sustaining engagement, and ultimately driving long-term growth in CLV and profitability. These insights serve as the foundation for a strategic approach to customer retention, emphasizing the importance of consistent engagement, targeted personalization, and sustainable growth efforts in today’s competitive e-commerce landscape.
 
