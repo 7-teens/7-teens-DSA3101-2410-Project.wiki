@@ -1,3 +1,3 @@
-Additional information (not included in the main sections)
+## Additional information (not included in the main sections)
 
-Technical explanations or proofs (if necessary)
+## Technical explanations or proofs (if necessary)
