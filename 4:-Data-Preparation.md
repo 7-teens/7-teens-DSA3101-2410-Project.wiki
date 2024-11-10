@@ -1,9 +1,9 @@
-Data cleaning processes
+## Data cleaning processes
 
-Feature engineering techniques
+## Feature engineering techniques
 
-SQL queries used for data transformation (with explanations)
+## SQL queries used for data transformation (with explanations)
 
-Final dataset structure
+## Final dataset structure
 
 
