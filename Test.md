@@ -3367,6 +3367,40 @@ The project delivered a robust analysis of customer retention and CLV, leveragin
 
 ---
 
+# References
+
+1. Salesforce. (2022). *Salesforce*. Retrieved from [https://www.salesforce.com/ap/sales/analytics/customer-churn/](https://www.salesforce.com/ap/sales/analytics/customer-churn/)
+
+2. Zendesk. (2020, April 22). *Churn rate: What it is + how to calculate it*. Retrieved from [https://www.zendesk.com/sg/blog/customer-churn-rate/](https://www.zendesk.com/sg/blog/customer-churn-rate/)
+
+3. Bernazzani, S. (2022, October 24). *What Is Churn Rate? [Formula]*. Retrieved from [https://blog.hubspot.com/service/what-is-churn-rate](https://blog.hubspot.com/service/what-is-churn-rate)
+
+4. Lagunes, P. (2022, September 14). *How to calculate churn rate: A better formula*. Recurly, Inc. Retrieved from [https://recurly.com/blog/better-way-to-calculate-your-churn-rate/](https://recurly.com/blog/better-way-to-calculate-your-churn-rate/)
+
+5. Shad, A. A. (2023, October 30). *Cohort Retention Analysis 101: How to Measure User Retention? Thoughts about Product Adoption, User Onboarding and Good UX*. Userpilot Blog. Retrieved from [https://userpilot.com/blog/cohort-retention-analysis/](https://userpilot.com/blog/cohort-retention-analysis/)
+
+6. Christian, T. (2023, February 7). *Cohort Retention Analysis*. Medium. Retrieved from [https://medium.com/@beananalytics_/cohort-retention-analysis-c058faddd764](https://medium.com/@beananalytics_/cohort-retention-analysis-c058faddd764)
+
+7. Kamath, A. (2019, September 18). *How To Use Cohort Retention Analysis To Reduce Customer Churn*. MoEngage. Retrieved from [https://www.moengage.com/blog/cohort-retention-analysis/](https://www.moengage.com/blog/cohort-retention-analysis/)
+
+8. CleverTap. (n.d.). *Customer Lifetime Value: What is it and How to Calculate*. Retrieved from [https://clevertap.com/blog/customer-lifetime-value/](https://clevertap.com/blog/customer-lifetime-value/)
+
+9. Fontanella, C. (2022, April 1). *How to Calculate Customer Lifetime Value*. Hubspot. Retrieved from [https://blog.hubspot.com/service/how-to-calculate-customer-lifetime-value](https://blog.hubspot.com/service/how-to-calculate-customer-lifetime-value)
+
+10. Qualtrics. (2021, October 12). *Calculating Customer Lifetime Value in 2021*. Qualtrics AU. Retrieved from [https://www.qualtrics.com/en-au/experience-management/customer/how-to-calculate-customer-lifetime-value/](https://www.qualtrics.com/en-au/experience-management/customer/how-to-calculate-customer-lifetime-value/)
+
+11. Zendesk. (2013, April 8). *What is the impact of customer service on lifetime customer value?* Retrieved from [https://www.zendesk.com/blog/customer-service-and-lifetime-customer-value/](https://www.zendesk.com/blog/customer-service-and-lifetime-customer-value/)
+
+12. Nguyen, T. (2024, August 3). *How To Calculate Customer Retention Rate: Meaning & Formula*. Idomoo Personalized Video. Retrieved from [https://www.idomoo.com/blog/how-to-calculate-retention-rate-a-beginners-guide/](https://www.idomoo.com/blog/how-to-calculate-retention-rate-a-beginners-guide/)
+
+13. Usermaven.com. (2023). *Cohort analysis: How to measure user retention?* Retrieved from [https://usermaven.com/blog/cohort-analysis-to-measure-user-retention](https://usermaven.com/blog/cohort-analysis-to-measure-user-retention)
+
+14. FineBI. (n.d.). *Retention Analysis: What is it and How to do it?* Retrieved from [https://intl.finebi.com/en-US/blog/retention-analysis](https://intl.finebi.com/en-US/blog/retention-analysis)
+
+15. Filtenborg, M. (2024). *6 steps to effective retention analysis*. LinkedIn. Retrieved from [https://www.linkedin.com/pulse/6-steps-effective-retention-analysis-maximilian-filtenborg-jpvke?utm_source=share&utm_medium=member_ios&utm_campaign=share_via](https://www.linkedin.com/pulse/6-steps-effective-retention-analysis-maximilian-filtenborg-jpvke?utm_source=share&utm_medium=member_ios&utm_campaign=share_via)
+
+---
+
 # Appendices
 
 ## Appendix A: Data Dictionary
