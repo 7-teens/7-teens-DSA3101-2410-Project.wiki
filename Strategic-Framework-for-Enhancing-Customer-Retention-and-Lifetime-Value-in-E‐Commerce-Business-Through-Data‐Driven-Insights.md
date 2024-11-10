@@ -3628,6 +3628,8 @@ This means that 80% of the customers who were active in January remained active 
       - **Total Customers**: Total number of customers who made purchases in that period.
    - **Purpose**: To assess the frequency of customer purchases, which is a key component in calculating CLV.
 
+---
+
 ### 6. **Average Customer Lifespan**
    - **Definition**: Average duration over which a customer is active with the business.
    - **Formula**:
@@ -3637,11 +3639,15 @@ This means that 80% of the customers who were active in January remained active 
       - **Total number of customers**: Total customers tracked for their active duration.
    - **Purpose**: Provides an average lifespan for customers, used in CLV calculation to project long-term value.
 
+---
+
 ### 7. **Age-Based Segmentation Calculation**
    - **Definition**: Segmenting customers based on age to observe differences in retention and CLV by demographic.
    - **Formula**:
      - There is no specific formula; rather, age ranges (e.g., 18-24, 25-34) are used to group customers.
    - **Purpose**: To assess how retention and CLV vary by age demographic, identifying which age groups have higher engagement and value.
+
+---
 
 ### 8. **Engagement Level Segmentation**
    - **Definition**: Categorizes customers based on engagement level (e.g., high vs. low) to understand the impact of engagement on retention and CLV.
@@ -3650,11 +3656,15 @@ This means that 80% of the customers who were active in January remained active 
      - Segmentation Logic: Customers are segmented into “high engagement” if their total engagement is above the median, and “low engagement” otherwise.
    - **Purpose**: To determine how different engagement levels contribute to overall business metrics like retention and CLV.
 
+---
+
 ### 9. **Promotional Campaign Retention Analysis**
    - **Definition**: Measures retention rate by tracking customers across different campaign types to observe which campaigns are most effective.
    - **Formula**:
      - Retention rate is calculated separately for each campaign type using the retention rate formula, comparing post-campaign periods.
    - **Purpose**: To evaluate campaign effectiveness in retaining customers and driving long-term value.
+
+---
 
 ### 10. **Monthly Retention and CLV Tracking**
    - **Definition**: Tracks retention and CLV metrics on a monthly basis to observe fluctuations and identify seasonal patterns.
