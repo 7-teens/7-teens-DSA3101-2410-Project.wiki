@@ -4,9 +4,11 @@
 * [Quick-links to key sections](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki#project-overview-and-objectives)
 
 [2: Business Understanding](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/2:-Business-Understanding)
-* []()
-* []()
-* []()
+* [Detailed description of the business problem](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/2:-Business-Understanding#detailed-description-of-the-business-problem)
+* [Key stakeholders and their needs
+](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/2:-Business-Understanding#key-stakeholders-and-their-needs)
+* [Success criteria for the project
+](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/2:-Business-Understanding#success-criteria-for-the-project)
 
 [3: Data Understanding](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/3:-Data-Understanding)
 * []()
@@ -25,46 +27,55 @@
 * []()
 * []()
 * []()
+
 [6: Evaluation](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/6:-Evaluation)
 * []()
 * []()
 * []()
 * []()
+
 [7: Deployment](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/7:-Deployment)
 * []()
 * []()
 * []()
 * []()
+
 [8: Technical Implementation](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/8:-Technical-Implementation)
 * []()
 * []()
 * []()
 * []()
+
 [9: Analytical Findings](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/9:-Analytical-Findings)
 * []()
 * []()
 * []()
 * []()
+
 [10: Recommendations](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/10:-Recommendations)
 * []()
 * []()
 * []()
 * []()
+
 [11: Future Work](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/11:-Future-Work)
 * []()
 * []()
 * []()
 * []()
+
 [12: Lessons Learned](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/12:-Lessons-Learned)
 * []()
 * []()
 * []()
 * []()
+
 [13: References](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/13:-References)
 * []()
 * []()
 * []()
 * []()
+
 [14: Appendices](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/14:-Appendices)
 * []()
 * []()
