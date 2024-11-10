@@ -1,8 +1,8 @@
-# Data sources and collection methods
+## Data sources and collection methods
 
-# Data dictionary and Entity Relationship Diagram (ERD)		             
+## Data dictionary and Entity Relationship Diagram (ERD)		             
 
-# Initial data exploration findings
+## Initial data exploration findings
 
-# Data quality assessment
+## Data quality assessment
 
