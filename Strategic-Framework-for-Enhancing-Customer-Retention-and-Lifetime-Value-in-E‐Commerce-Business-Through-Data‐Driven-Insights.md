@@ -1,6 +1,6 @@
 # Table of Contents
 
-1. [Project Overview, Objectives, and Success Criteria for Enhancing Customer Retention and CLV in E-Commerce](#project-overview-objectives-and-success-criteria-for-enhancing-customer-retention-and-clv-in-e-commerce)
+1. [Project Overview, Objectives, and Success Criteria for Enhancing Customer Retention and Lifetime Value in E-Commerce](#project-overview-objectives-and-success-criteria-for-enhancing-customer-retention-and-clv-in-e-commerce)
    - This section provides a summary of the project's purpose, key objectives, and success criteria focused on improving customer retention and lifetime value through data analysis for an e-commerce business.
 
 2. [Code Implementation Breakdown](#code-implementation-breakdown)
@@ -35,9 +35,9 @@
 
 ---
 <a name="project-overview-objectives-and-success-criteria-for-enhancing-customer-retention-and-clv-in-e-commerce"></a>
-## Project Overview
 
-# Project Overview, Objectives, and Success Criteria for Enhancing Customer Retention and CLV in E-Commerce
+# Project Overview, Objectives, and Success Criteria for Enhancing Customer Retention and Lifetime Value in E-Commerce
+## Project Overview
 
 This project seeks to empower an e-commerce business with the insights needed to enhance customer retention and optimize Customer Lifetime Value (CLV), driving long-term profitability and competitive advantage. Given the fast-paced and highly competitive nature of e-commerce, understanding customer behavior, identifying at-risk customers, and deploying strategies to engage these customers effectively over time are crucial to sustained growth and maximizing revenue.
 
@@ -3291,8 +3291,6 @@ To enhance customer retention and lifetime value (CLV), future research should f
 ## **Potential Enhancements to the Current Solution**
 
 Building on existing analyses, the following potential enhancements aim to expand real-time monitoring capabilities, increase predictive accuracy, and develop a more customized approach to customer retention. These improvements will contribute to a more robust, data-driven strategy that can adapt to changing customer behaviors.
-
-### Potential Enhancements to the Current Solution
 
 1. **Incorporate Real-Time Data Streaming for Dynamic Retention Monitoring**
    - **Description**: Transitioning from static to real-time data tracking allows for agile decision-making and rapid response to changing retention metrics, enabling the business to adjust strategies immediately as trends shift.
