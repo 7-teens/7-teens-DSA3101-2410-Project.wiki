@@ -35,7 +35,8 @@
 
 ---
 
-<a name="project-overview-objectives-and-success-criteria-for-enhancing-customer-retention-and-clv-in-e-commerce"></a>
+
+
 # Project Overview, Objectives, and Success Criteria for Enhancing Customer Retention and CLV in E-Commerce
 
 ## Project Overview
