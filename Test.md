@@ -783,7 +783,7 @@ Analyzing first purchase cohorts provides valuable insights into customer retent
 3. **Low Retention for Later Cohorts**: Later cohorts (e.g., from September 2019 onward) display lower retention rates. For instance, the retention rate for the September 2019 cohort drops to 0% in October and remains at 0% in both November and December 2019.
 
 ### Key Insights
-1. **Early Cohorts Show Strong Initial Retention**: Cohorts such as January, February, and March 2019 maintain relatively higher retention rates over a few months. For instance, the March 2019 cohort has a retention rate of 100% in the first month and maintains a reasonable rate (51%) even three months after the initial purchase. Similarly, the February 2019 cohort has a retention rate of 100% in the first month and maintains a reasonable rate (55%) even four months after the initial purchase.
+1. **Early Cohorts Show Strong Initial Retention**: Cohorts such as January, February, and March 2019 maintain relatively higher retention rates over a few months. For instance, the March 2019 cohort maintains a reasonable retention rate of 51% even three months after the initial purchase. Similarly, the February 2019 cohort maintains a reasonable rate of 55% even four months after the initial purchase.
 2. **Retention Drops Rapidly Over Time**: Across all cohorts, there is a noticeable decline in retention rates within a few months. This suggests that while customers initially engage with repeat purchases, maintaining engagement becomes challenging over longer periods.
 3. **Retention Stability for August 2019 Cohort**: The August 2019 cohorts display unique retention patterns. It shows a high retention rate of 100% in the second and third months of repeat purchases, and still mantain 30-40% customer by the end of the year. These patterns suggest that certain factors in August may have contributed to stronger customer retention during these months.
 4. **Challenges in Retaining Later Cohorts**: The retention rates for cohorts starting from September 2019 are particularly low, with most rates falling to 0% within a few months. This drop could imply seasonal trends, diminishing customer interest, or issues with the retention strategy.
@@ -969,35 +969,38 @@ plt.show()
 ![image](https://github.com/user-attachments/assets/cd528b9c-5b3f-4e61-b3a3-5f3cc2776dc7)
 
 ---
+
 ## Analysis of Retention Rates Based on Age
 
 The heatmaps represent retention rates segmented by age group, illustrating the likelihood of repeat purchases for each cohort over time. The x-axis represents the months after the first purchase, while the y-axis shows the initial purchase month for each cohort. The color intensity highlights the retention rate, with darker colors representing higher retention. This visualization reveals age-specific trends, providing insights into each age group's engagement patterns.
 
+---
+
 ### General Observations
 
 1. **Under 18 Age Group**:
-   - **Retention Patterns**: There is a strong initial retention rates for each cohort (starting at 100%) in the first month. This indicates that new customers in this age group are initially engaged and likely to make repeat purchases in the month following their first purchase.  However, there is a notable decline in retention rates as months progress. For example, for the Januarty 2019 cohort, retention drops from 100% in the first month to 56% in the second month and continues to decline gradually, showing only 44% by the last month of the year. Additionally, retention varies significantly across cohorts. Some cohorts, like January 2019 and February 2019, maintain relatively higher retention rates, while others, such as March 2019 and May 2019, drop quickly to 0%, indicating a lack of long-term engagement in certain groups.
+   - **Retention Patterns**: There is a strong initial retention rates for each cohort in the first month. This indicates that new customers in this age group are initially engaged and likely to make repeat purchases in the month following their first purchase.  However, there is a notable decline in retention rates as months progress. For example, for the March 2019 cohort, retention drops from 100% in the first month after their initial purchase to 50% in the second month and continues to decline rapidly, reaching 0% by September 2019 and remaining at that level through the end of the year. Additionally, retention varies significantly across cohorts. Some cohorts, like January 2019 and February 2019, maintain relatively higher retention rates, while others, such as March 2019 and May 2019, drop quickly to 0%, indicating a lack of long-term engagement in certain groups.
    - **Long-Term Retention**: There is a general trend of diminishing retention rates over time. For several cohorts, retention falls to 0% after a few months, especially for those starting later in the year, like March 2019 and May 2019. This suggests that customers in this age group struggle with long-term engagement and are less likely to make repeat purchases after a few months. Additionally, the cohorts from the beginning of the year (e.g., January 2019) exhibit slightly better long-term retention than later cohorts, though this still declines significantly over time. This could indicate seasonal purchasing behaviors or marketing campaigns that were more effective earlier in the year.
    - **Interpretation**: Since the initial retention of this age group is high but declines sharply, the business might benefit from implementing strategies to maintain engagement beyond the first few months. Loyalty programs, personalized offers, or reminder notifications could encourage repeat purchases. Besides, considering the varying retention rates across cohorts, it would be useful to analyze the effectiveness of any campaigns or engagement strategies employed at different times of the year. Identifying successful practices from high-retention cohorts like January 2019 could provide insights to replicate in future campaigns.
 
 2. **18-24 Age Group**:
-   - **Retention Patterns**: Retention for this age group is relatively strong in the initial months, particularly for cohorts that made their first purchase early in the year. The January 2019 cohort begins with 100% retention, maintaining around 70-73% for the next few months, showing a steady but gradual decline. Similar patterns are observed in the February and March cohorts, though they decline slightly faster.
-   - **Long-Term Retention**: By June to October 2019, retention rates continue to decrease gradually, with most cohorts stabilizing at around 30-45%. For example, the March cohort reaches 32% by October 2109, indicating a consistent drop-off over time. Retention rates decline even further toward the end of the year, with most cohorts dropping to around 0-20% in November and December.
+   - **Retention Patterns**: Retention for this age group is relatively strong in the initial months, particularly for cohorts that made their first purchase early in the year. The January 2019 cohort begins with 73% retention after in the first month after initial purchase, maintaining around 70% for the next few months, showing a steady but gradual decline. Similar patterns are observed in the February and March cohorts, though they decline slightly faster.
+   - **Long-Term Retention**: By June to October 2019, retention rates continue to decrease gradually, with most cohorts stabilizing at around 30-45%. For example, the March cohort reaches 32% by October 2019, indicating a consistent drop-off over time. Retention rates decline even further toward the end of the year, with most cohorts dropping to around 0-20% in November and December.
    - **Interpretation**: This age group likely needs a mix of engaging content and value-driven incentives to sustain interest beyond the first few months, as engagement drops off without substantial long-term reinforcement.
 
 3. **25-34 Age Group**:
-   - **Retention Patterns**: The January 2019 cohort shows high retention in the initial months, with retention rates starting at 100% and remaining around 75-79% through April and May. This reflects strong initial engagement. Other cohorts show a gradual decrease in retention over time, but still maintain moderate rates for a few months after the first purchase. For instance, the May 2019 cohort retains around 39-44% in the following months of June and July.
-   - **Long-Term Retention**: Retention rates tend to decrease gradually over time. For instance, the January cohort stabilizes around 50-57% by **July and August**, while later cohorts have lower long-term retention, often between 20-40%. This indicates that customers in this age group may initially engage well but gradually reduce repeat purchases over time.
+   - **Retention Patterns**: The January 2019 cohort shows high retention in the initial months, with retention rates starting at 77% and remaining around 75-79% through March, April, and May. This reflects strong initial engagement. Other cohorts show a gradual decrease in retention over time, but still maintain moderate rates for a few months after the first purchase. For instance, the May 2019 cohort retains around 39-44% in the following months of June and July.
+   - **Long-Term Retention**: Retention rates tend to decrease gradually over time. For instance, the January cohort stabilizes around 57% by **July and August**, while later cohorts have lower long-term retention, often between 30-40%. This indicates that customers in this age group may initially engage well but gradually reduce repeat purchases over time.
    - **Interpretation**: Customers in this age group appear to find value in the offerings, suggesting that a tailored long-term retention strategy could leverage their initial interest to foster loyalty and repeat engagement. 
 
 4. **35-44 Age Group**:
-   - **Retention Patterns**: Across multiple cohorts, initial retention remains high in the initial month of each cohort's purchase. For example, February 2019 and March 2019 cohorts each begin with 100% retention in their first month, similar to the January 2019 cohort. However, by the second and third months, retention rates start declining noticeably. The February 2019 cohort drops to 55% in March and further declines to 49% in April, while the March 2019 cohort retains 47% in April before continuing to decrease. This trend shows a consistent pattern of high engagement initially, followed by a gradual but steady decline over time.
+   - **Retention Patterns**: Across multiple cohorts, initial retention remains high in the initial month of each cohort's purchase. However, by the second and third months, retention rates start declining noticeably. For example, The February 2019 cohort drops to 55% in March and further declines to 49% in April, while the March 2019 cohort retains 47% in April before continuing to decrease. This trend shows a consistent pattern of high engagement initially, followed by a gradual but steady decline over time.
    - **Long-Term Retention**: Retention rates remain relatively low in the long term, with some months showing 0% retention in later stages. The occasional increase (such as the October 2019 cohort) suggests possible seasonal or campaign-driven engagement.
    - **Interpretation**: This age group demonstrates an initial willingness to re-engage but experiences a significant drop-off after the first few months. Loyalty-building efforts might be effective if applied soon after the initial purchase to maintain engagement, as long-term retention tends to be lower without ongoing initiatives.
 
 5. **45-54 Age Group**:
-   - **Retention Patterns**: This age group displays a strong initial retention rate, with retention beginning to drop off around months 4-6. However, the decline is less steep, with several cohorts retaining around 15-20% by later months.
-   - **Long-Term Retention**: Long-term retention rates taper off, with most cohorts, like June 2019, dropping to around 17% by October 2019. However, a few cohorts, such as July 2019 and August 2019, continue to maintain higher retention rates, ranging from 60% to 100% in the later months.The August 2019 cohorts show notably high retention (100%) through several months, suggesting specific factors—such as campaigns or seasonal trends—that may have influenced their engagement.
+   - **Retention Patterns**: This age group displays a strong initial retention rate, with retention beginning to drop off around the three after the first initial purchase. However, the decline is less steep, with several cohorts retaining around 35-50% by later months.
+   - **Long-Term Retention**: Long-term retention rates taper off, with most cohorts, like June 2019, dropping to around 17% by October 2019. However, a few cohorts, such as July 2019 and August 2019, continue to maintain higher retention rates, ranging from 60% to 100% in the later months. The August 2019 cohorts show notably high retention (100%) through several months, suggesting specific factors—such as campaigns or seasonal trends—that may have influenced their engagement.
    - **Interpretation**: The retention pattern indicates that the this age group has moderate loyalty, with consistent engagement in the early months. However, retention gradually declines over time. This demographic may respond well to targeted loyalty initiatives, especially as engagement levels start to stabilize. Offering exclusive content, loyalty rewards, or periodic re-engagement campaigns could help boost retention in the long term.
 
 6. **55-64 Age Group**:
@@ -1009,6 +1012,8 @@ The heatmaps represent retention rates segmented by age group, illustrating the 
    - **Retention Patterns**: This group shows high initial retention, particularly for the January cohort, but quickly decreases in subsequent months.
    - **Long-Term Retention**: Retention declines significantly over time for most cohorts, with only a small portion of customers remaining engaged in the long term, often stabilizing at low levels or dropping to 0% for some cohorts.
    - **Interpretation**: The rapid disengagement indicates that current strategies may not resonate well with this age group. This suggests that a more tailored retention strategy, focusing on personalized communication or value-driven engagement, could help retain their interest and encourage repeat purchases among this demographic.
+
+---
 
 ### Key Insights
 
@@ -1027,7 +1032,7 @@ The heatmaps represent retention rates segmented by age group, illustrating the 
 The current retention strategy appears **partially effective** but lacks long-term engagement capabilities. While initial retention rates for some early cohorts are relatively strong, there is a significant decline within a few months, with some cohorts showing retention rates as low as 0% just a few months after their initial purchase. This trend indicates that the retention strategy may successfully attract customers initially but struggles to maintain their interest over time.
 
 - **Effective Elements**: 
-   - The strategy is effective in engaging customers initially, as evidenced by high first-month retention rates. For example, the January 2019 cohort shows retention rates around 70-100% in the first month, suggesting that initial promotions, onboarding processes, or first-purchase incentives are effective in capturing customer interest.
+   - The strategy is effective in engaging customers initially, as evidenced by high first-month retention rates. For example, the January 2019 cohort shows retention rates around 60-70% across all age groups in the first month after their initial purchase, suggesting that initial promotions, onboarding processes, or first-purchase incentives are effective in capturing customer interest.
    - The middle age groups (25-54) exhibit relatively stable retention over time compared to other groups, indicating that the current strategy has some appeal to this demographic, potentially due to loyalty programs or value-driven offerings.
 
 - **Ineffective Elements**:
@@ -1184,7 +1189,7 @@ The heatmaps illustrate retention rates of female and male customers across mont
 ### General Observations
 1. **Female Customers**:
    - The retention rate starts strong in the first few months for each cohort, but it drops consistently over time.
-   - For example, the January 2019 cohort shows a 100% retention rate in the first month, decreasing to 73% in February, then fluctuating between 50-73% until reaching 43% by the end of 2019.
+   - For example, the January 2019 cohort shows a 71% retention rate in the first month after their initial purchase, then fluctuating between 50-73% until reaching 43% by the end of 2019.
    - Later cohorts (e.g., May and June) see retention drop more quickly, with a rapid decline to around 0-15% retention by the end of the year (November and December 2019).
 
 2. **Male Customers**:
@@ -1205,7 +1210,7 @@ The heatmaps illustrate retention rates of female and male customers across mont
 The current retention strategy appears **partially effective** but requires enhancements for long-term engagement. While it successfully attracts customers initially, there is a noticeable drop-off in retention rates within a few months, especially among female customers, indicating that the strategy may be limited in maintaining customer interest over time.
 
 - **Effective Elements**:
-   - The strategy is effective in driving initial engagement, as seen in the high first-month retention rates across both genders. For example, female cohorts show retention rates of around 70-100% in the initial months, suggesting that initial marketing efforts, promotions, or onboarding processes are capturing customer interest effectively.
+   - The strategy is effective in driving initial engagement, as seen in the high first-month retention rates across both genders. For example, several female and male cohorts demonstrate retention rates of around 50-100% in the initial months after their first purchase, indicating that early marketing efforts, promotions, or onboarding processes are effectively capturing customer interest.
    - Male customers exhibit slightly more stable retention rates over time compared to female customers, indicating that some aspects of the strategy may resonate better with male customers, particularly during the first few months post-purchase.
 
 - **Ineffective Elements**:
@@ -3003,7 +3008,7 @@ Our analyses aimed to address key business objectives: improving customer retent
 
 2. **Detailed Retention Analysis by Demographics and Behavioral Segments**:
    - **Success**: Comprehensive retention analysis by age, gender, engagement level, and campaign type provided a nuanced understanding of which segments are more likely to retain or churn. This segmentation allowed us to assess retention rates among distinct customer groups, identifying at-risk segments such as low-engagement customers or certain age groups.
-   - **Insight**: For instance, middle age group (25-54 age group) and high-engagement customers exhibited higher retention rates, indicating that specific demographics respond better to current engagement efforts. Additionally, analyzing retention by campaign type revealed that high-priority sales campaigns effectively drive short-term engagement but may lack long-term impact.
+   - **Insight**: For instance, middle age group and high-engagement customers exhibited higher retention rates, indicating that specific demographics respond better to current engagement efforts. Additionally, analyzing retention by campaign type revealed that high-priority sales campaigns effectively drive short-term engagement but may lack long-term impact.
    - **Impact**: Identifying retention rates across demographic and behavioral segments enables the business to tailor retention strategies specifically for each group. For example, younger demographics may benefit from social media engagement, while low-engagement customers might need stronger loyalty incentives.
 
 3. **Customer Lifetime Value (CLV) Analysis to Maximize Profitability**:
