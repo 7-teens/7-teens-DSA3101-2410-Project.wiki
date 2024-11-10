@@ -3504,3 +3504,41 @@ The project delivered a robust analysis of customer retention and CLV, leveragin
 
 ---
 
+## Appendix B: Technical Glossary
+
+| Term                         | Definition                                                                                                                                                                        |
+|------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Abandoned Cart Reminder**  | A notification or email sent to a customer who added items to their shopping cart but did not complete the purchase, encouraging them to return and complete the transaction.    |
+| **Anniversary Offer**        | A personalized promotion provided to customers on key dates, like the anniversary of their first purchase or registration, to foster a stronger relationship.                    |
+| **At-Risk Customers**        | Customers identified as having a high likelihood of churning based on predictive analytics or behavioral indicators.                                                             |
+| **Binary Engagement Levels** | Basic classification of customer engagement into two groups (e.g., high and low) without accounting for moderate levels or varying engagement behavior.                         |
+| **Churn Rate**               | The percentage of customers who have stopped engaging with the business during a given time period. Calculated as (Lost Customers / Active Customers in the Previous Month) x 100. |
+| **Cohort Analysis**          | A type of analysis that groups customers based on shared characteristics, such as the month of their first purchase, to observe behavior over time.                             |
+| **Customer Churn**           | The rate at which customers stop doing business with a company over a specified period. Churn rate is often used to measure the effectiveness of retention efforts.               |
+| **Customer Lifetime Value (CLV)** | The total value a customer is expected to bring to a business over the entire duration of their relationship, factoring in repeat purchases and engagement.       |
+| **Customer Retention**       | The ability of a business to keep its customers over a specified period. High customer retention is often a sign of customer satisfaction and loyalty.                             |
+| **Customer Segmentation Model** | A framework that classifies customers into groups based on behaviors or demographics, used to target marketing strategies and personalize engagement efforts.             |
+| **Data-Driven Personalization** | A method of customizing customer interactions based on data insights such as purchase history and preferences, aiming to make engagement more relevant and timely.        |
+| **Double Points Day**        | A loyalty program feature offering customers double the usual reward points for purchases on specific days, incentivizing repeat engagement.                                    |
+| **Dynamic Segmentation**     | An approach to customer segmentation that updates in real time or periodically based on recent data, allowing for a more flexible, responsive marketing strategy.                |
+| **Engagement Level**         | A measure of how actively a customer interacts with a business, which can be categorized into levels such as low or high based on frequency and recency of interactions.         |
+| **Flash Sale**               | A type of promotional campaign that offers significant discounts for a short period, aimed at boosting immediate sales and customer engagement.                                |
+| **High CLV During Campaign Peaks** | The elevated Customer Lifetime Value (CLV) observed during promotional or seasonal sales events, highlighting periods where customer spending increases sharply.          |
+| **High Engagement**          | Customers who interact frequently with the business, indicated by regular purchases and interaction with promotional content.                                                     |
+| **Loyalty Incentives**       | Rewards or benefits offered to customers to encourage ongoing engagement, such as discounts, free products, or bonus points.                                                     |
+| **Machine Learning Model**   | A computational model that learns from historical data patterns to make predictions or automate decisions, such as predicting customer churn.                                    |
+| **Members-Only Specials**    | Exclusive benefits, products, or sales events available only to loyalty program members or subscribers, encouraging engagement through a sense of exclusivity.                  |
+| **Monthly Retention Rates**  | The percentage of customers who continue to engage with the business month by month, used to assess the effectiveness of retention strategies over time.                        |
+| **Multivariate Analysis**    | An analytical approach that examines the influence of multiple variables at once to understand complex interactions and identify patterns across segments.                       |
+| **Personalized Touchpoints** | Specific, customized interactions with customers, such as follow-up emails, exclusive offers, or product recommendations, aimed at improving engagement and satisfaction.       |
+| **Predictive Analytics**     | Using historical data and statistical techniques to predict future behavior, such as identifying customers likely to churn.                                                     |
+| **Promotional Campaign**     | A marketing strategy involving time-limited offers or discounts designed to increase customer engagement and purchases during specific periods.                                  |
+| **Real-Time Monitoring**     | Continuously tracking metrics (e.g., CLV, retention rates) as new data comes in, allowing for timely adjustments to strategies based on recent customer activity.               |
+| **Recommendation Algorithm** | A tool used to suggest products to customers based on their previous purchases, browsing behavior, and similar customer profiles, increasing the relevance of engagement.       |
+| **Retention Strategy**       | A set of methods and actions used by a business to keep customers actively engaged and reduce churn over time.                                                                  |
+| **Seasonal Analysis**        | Reviewing customer behavior in relation to specific seasons or holidays, to identify engagement trends and optimize campaign timing for maximum impact.                          |
+| **Short-Term Retention Success** | The initial retention of customers following a recent purchase or campaign event, often indicating immediate engagement effectiveness without a long-term guarantee.           |
+| **Subscription or Membership Program** | A loyalty-based offering where customers pay a recurring fee in exchange for exclusive benefits, encouraging ongoing commitment.                                          |
+| **Targeted Retention Strategies** | Retention tactics customized to specific customer segments, such as age or engagement level, to address unique needs and enhance engagement.                               |
+| **Tiered Loyalty Program**   | A structured customer loyalty program that offers increasing benefits as customers reach higher levels or “tiers” based on their spending or engagement.                        |
+| **VIP Support**              | Enhanced customer service provided to top-tier or high-value customers, often including faster response times, priority handling, and exclusive support options.                |
