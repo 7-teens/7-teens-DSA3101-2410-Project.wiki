@@ -3257,6 +3257,7 @@ These recommendations, prioritized for impact, balance short-term boosts with lo
 
 ---
 
+<a name="identification-of-areas-for-further-research"></a>
 # **Identification of Areas for Further Research**
 
 To enhance customer retention and lifetime value (CLV), future research should focus on expanding the scope of analysis beyond transactional data, identifying additional behavior-driven insights, and exploring market trends and external factors. These areas will provide a deeper understanding of customer motivations and engagement drivers, allowing the business to refine and expand its retention strategies effectively.
@@ -3323,6 +3324,7 @@ These enhancements provide a roadmap for creating a more flexible, data-driven a
 
 ---
 
+<a name="project-reflection-challenges-insights-and-team-approach"></a>
 # **Project Reflection: Challenges, Insights, and Team Approach**
 
 This project focused on understanding customer retention and lifetime value (CLV) for an e-commerce business, aimed at identifying patterns, calculating retention metrics, and providing targeted recommendations for improving customer loyalty. Below is a reflection on the challenges we encountered and the strategies we employed to address them, along with insights gained from our analysis and a detailed discussion of our team’s approach.
@@ -3408,6 +3410,7 @@ The project delivered a robust analysis of customer retention and CLV, leveragin
 
 ---
 
+<a name="references"></a>
 # References
 
 1. Salesforce. (2022). *Salesforce*. Retrieved from [https://www.salesforce.com/ap/sales/analytics/customer-churn/](https://www.salesforce.com/ap/sales/analytics/customer-churn/)
@@ -3442,6 +3445,7 @@ The project delivered a robust analysis of customer retention and CLV, leveragin
 
 ---
 
+<a name="appendices"></a>
 # Appendices
 
 ## Appendix A: Data Dictionary
