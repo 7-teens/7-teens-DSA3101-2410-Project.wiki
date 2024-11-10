@@ -3532,13 +3532,40 @@ This appendix provides a detailed overview of the formulas and calculations used
    - **Purpose**: To identify the rate at which customers stop engaging with the business, providing insight into retention performance.
 
 ### 2. **Customer Retention Rate**
-   - **Definition**: Retention rate is the percentage of customers who remain active with the business from one period to the next.
-   - **Formula**:
-     - Retention Rate = (Customers active this period / Customers active last period) * 100
-   - **Components**:
-      - **Customers active last period**: Number of customers at the start of the period.
-      - **Customers active this period**: Number of customers who remain active at the end of the period.
-   - **Purpose**: To measure the effectiveness of customer retention strategies over time.
+
+- **Definition**: Retention rate is the percentage of customers who remain active with the business from one period to the next.
+- **Formula**:
+  - **Retention Rate** = (Customers active this period / Customers active last period) * 100
+- **Components**:
+  - **Customers active last period**: Number of customers at the start of the period.
+  - **Customers active this period**: Number of customers who remain active at the end of the period.
+- **Purpose**: To measure the effectiveness of customer retention strategies over time.
+
+---
+
+### **Example: Calculating Retention Rate**
+
+Suppose we want to calculate the retention rate from January to February for a business.
+
+1. **January (Previous Period)**:
+   - Number of customers active at the start of January: **200**
+
+2. **February (Current Period)**:
+   - Number of those same customers who remain active at the end of February: **160**
+
+#### Formula
+
+Retention Rate = (Customers active this period / Customers active last period) * 100
+
+#### Calculation
+
+Retention Rate = (160 / 200) * 100 = 80%
+
+#### Interpretation
+
+This means that 80% of the customers who were active in January remained active in February. This retention rate helps the business assess the effectiveness of its retention strategies over time.
+
+---
 
 ### 3. **Customer Lifetime Value (CLV)**
    - **Definition**: CLV estimates the total revenue a business expects from a customer over their entire relationship.
