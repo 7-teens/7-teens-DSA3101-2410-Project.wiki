@@ -113,6 +113,8 @@ By systematically examining churn, retention, and CLV across these dimensions, t
 <a name="code-implementation-breakdown"></a>
 # Code Implementation Breakdown
 
+For further code implementation, please refer to the [Analysis of Customer Retention and Lifetime Value Notebook](https://github.com/7-teens/7-teens-DSA3101-2410-Project/blob/main/Subgroup%20A/Question%202_Analysis%20of%20Customer%20Retention%20and%20Lifetime%20Value.ipynb) in the GitHub repository.
+
 # 1. Exploratory Data Analysis (EDA)
 
 ## Step 1.1 Import Libraries
