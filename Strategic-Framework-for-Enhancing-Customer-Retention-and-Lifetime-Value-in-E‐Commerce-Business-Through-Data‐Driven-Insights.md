@@ -3608,13 +3608,14 @@ This means that 80% of the customers who were active in January remained active 
 ---
 
 ### 4. **Customer Acquisition Cost (CAC)**
-   - **Definition**:CAC istheaverage cost spentbythe business toacquirea new customer.
-   - **Formula**:
-     -CAC = Total Campaign Cost / Number of New Customers Acquired
-   - **Components**:
-      - **Total Campaign Cost**:The total cost investedin marketing campaigns (including advertising, promotions, etc.) aimedat acquiring new customers.
-      - **Number of New Customers Acquired**:The total number of new customers acquiredthrough specific marketing effortsduringthe campaign period.
-   - **Purpose**:CAC measures the cost efficiencyof acquisition campaigns. It helps businesses assess the effectiveness of their marketing spendand understand whether the cost per new customeris sustainableover time.
+
+- **Definition**: CAC is the average cost spent by the business to acquire a new customer.
+- **Formula**:
+  - CAC = Total Campaign Cost / Number of New Customers Acquired
+- **Components**:
+  - **Total Campaign Cost**: The total cost invested in marketing campaigns (including advertising, promotions, etc.) aimed at acquiring new customers.
+  - **Number of New Customers Acquired**: The total number of new customers acquired through specific marketing efforts during the campaign period.
+- **Purpose**: CAC measures the cost efficiency of acquisition campaigns. It helps businesses assess the effectiveness of their marketing spend and understand whether the cost per new customer is sustainable over time.
 
 ---
 
