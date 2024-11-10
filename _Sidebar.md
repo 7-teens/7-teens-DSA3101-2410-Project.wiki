@@ -2,6 +2,7 @@
 * [Project overview and objectives](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki#project-overview-and-objectives)
 * [Team members and their roles](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki#project-overview-and-objectives)
 * [Quick-links to key sections](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki#project-overview-and-objectives)
+
 [2: Business Understanding](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/2:-Business-Understanding)
 * []()
 * []()
