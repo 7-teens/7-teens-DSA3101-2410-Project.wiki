@@ -75,31 +75,35 @@
 ](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/9:-Analytical-Findings#answers-to-the-business-questions)
 
 [10: Recommendations](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/10:-Recommendations)
-* []()
-* []()
-* []()
-* []()
+* [Prioritized list of recommendations
+](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/10:-Recommendations#prioritized-list-of-recommendations)
+* [Implementation roadmap
+](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/10:-Recommendations#implementation-roadmap)
+* [Expected impact of each recommendation
+](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/10:-Recommendations#expected-impact-of-each-recommendation)
 
 [11: Future Work](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/11:-Future-Work)
-* []()
-* []()
-* []()
-* []()
+* [Areas for further research
+](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/11:-Future-Work#areas-for-further-research)
+* [Potential enhancements to the current solution
+](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/11:-Future-Work#potential-enhancements-to-the-current-solution)
 
 [12: Lessons Learned](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/12:-Lessons-Learned)
-* []()
-* []()
-* []()
-* []()
+* [Challenges faced and how they were overcome
+](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/12:-Lessons-Learned#challenges-faced-and-how-they-were-overcome)
+* [Insights gained during the project
+](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/12:-Lessons-Learned#insights-gained-during-the-project)
+* [Reflections on the team’s approach and process
+](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/12:-Lessons-Learned#reflections-on-the-teams-approach-and-process)
 
 [13: References](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/13:-References)
-* []()
-* []()
-* []()
-* []()
+* [List of citations for any external sources used
+](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/13:-References#list-of-citations-for-any-external-sources-used)
+* [Links to relevant documentation or research papers
+](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/13:-References#links-to-relevant-documentation-or-research-papers)
 
 [14: Appendices](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/14:-Appendices)
-* []()
-* []()
-* []()
-* []()
+* [Additional information (not included in the main sections)
+](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/14:-Appendices#additional-information-not-included-in-the-main-sections)
+* [Technical explanations or proofs (if necessary)
+](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/14:-Appendices#technical-explanations-or-proofs-if-necessary)
