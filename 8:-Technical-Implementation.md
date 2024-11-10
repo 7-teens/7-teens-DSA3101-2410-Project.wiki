@@ -1,7 +1,7 @@
-Repository structure
+## Repository structure
 
-Setup instructions
+## Setup instructions
 
-Dependency management
+## Dependency management
 
-Code style guide adherence
+## Code style guide adherence
