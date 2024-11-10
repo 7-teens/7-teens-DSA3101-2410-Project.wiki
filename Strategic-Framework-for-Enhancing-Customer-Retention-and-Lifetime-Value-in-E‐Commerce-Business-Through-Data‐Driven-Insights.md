@@ -3523,13 +3523,41 @@ The project delivered a robust analysis of customer retention and CLV, leveragin
 This appendix provides a detailed overview of the formulas and calculations used in this project for key metrics, including retention rate, churn rate, customer lifetime value (CLV), and other segmentation metrics. Each formula is documented with definitions of its components.
 
 ### 1. **Customer Churn Rate**
-   - **Definition**: The churn rate measures the percentage of customers who stopped engaging with the business over a specific time period.
-   - **Formula**:
-     - Churn Rate = ((Customers active last period - Customers active this period) / Customers active last period) * 100
-   - **Components**:
-      - **Customers active last period**: Number of customers active in the previous time period.
-      - **Customers active this period**: Number of those customers who remained active in the current period.
-   - **Purpose**: To identify the rate at which customers stop engaging with the business, providing insight into retention performance.
+
+- **Definition**: The churn rate measures the percentage of customers who stopped engaging with the business over a specific time period.
+- **Formula**:
+  - **Churn Rate** = ((Customers active last period - Customers active this period) / Customers active last period) * 100
+- **Components**:
+  - **Customers active last period**: Number of customers active in the previous time period.
+  - **Customers active this period**: Number of those customers who remained active in the current period.
+- **Purpose**: To identify the rate at which customers stop engaging with the business, providing insight into retention performance.
+
+---
+
+### **Example: Calculating Churn Rate**
+
+Suppose we want to calculate the churn rate from January to February for a business.
+
+1. **January (Previous Period)**:
+   - Number of customers active at the start of January: **200**
+
+2. **February (Current Period)**:
+   - Number of those same customers who remain active at the end of February: **160**
+
+#### Formula
+
+Churn Rate = ((Customers active last period - Customers active this period) / Customers active last period) * 100
+
+#### Calculation
+
+Churn Rate = ((200 - 160) / 200) * 100 = 20%
+
+#### Interpretation
+
+This means that 20% of the customers who were active in January stopped engaging with the business by February. This churn rate provides insight into customer attrition and can help the business identify areas to improve customer retention efforts.
+
+
+---
 
 ### 2. **Customer Retention Rate**
 
