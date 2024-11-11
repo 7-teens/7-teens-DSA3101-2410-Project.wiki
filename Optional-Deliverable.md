@@ -1,5 +1,5 @@
 ## [Chatbot](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/E%E2%80%90Commerce-Chatbot-with-LLM-Integration-Using-Pandas-and-DialoGPT)
-# Table of Contents
+## Table of Contents
 
 1. [Project Overview](#project-overview)  
    - A summary of the project's purpose and the overall approach to creating a conversational AI chatbot for an e-commerce platform using LLM technology.
