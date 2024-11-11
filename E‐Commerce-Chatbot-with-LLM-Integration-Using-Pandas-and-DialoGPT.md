@@ -479,7 +479,6 @@ This function allows the chatbot to provide personalized and relevant product re
 In this step, we implement a function to retrieve the status of a specific order using the order ID. This function checks if the provided order ID exists in the order dataset and retrieves relevant details if found.
 
 ```python
-# Function to get order status
 def get_order_status(order_id):
     # Check if the order_id exists in the DataFrame index
     if order_id in orders_df.index:
@@ -606,6 +605,7 @@ def detect_intent_and_entities(user_input):
         intent = "order_query"
         order_id = re.search(r'\b\d+\b', user_input)  
         return intent, {"order_id": int(order_id.group(0))} if order_id else {"order_id": None}
+
     
     # Regex patterns to detect product price or rating queries
     if re.search(r'price|rating', user_input, re.IGNORECASE):
@@ -617,8 +617,6 @@ def detect_intent_and_entities(user_input):
     # Fallback for general queries
     return "general", {}
 ```
-
-### Explanation
 
 - **Recommendation Detection**  
   - This part checks if the user is requesting product recommendations by looking for the keywords "recommend" and "customer" in the input. If both words are present, the function identifies this as a recommendation request and extracts the `customer_id` for further processing.
