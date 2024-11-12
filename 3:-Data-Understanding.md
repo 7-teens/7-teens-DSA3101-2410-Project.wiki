@@ -2,7 +2,7 @@
 
 # Data Dictionary and Entity Relationship Diagram (ERD)		             
 
-## Data Dictionary 
+# Data Dictionary 
 
 **customer_data.csv**
 
