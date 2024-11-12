@@ -66,11 +66,10 @@
 * [Code style guide adherence
 ](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/8:-Technical-Implementation#code-style-guide-adherence)
 
-[9.1: Analytical Findings (Subgroup A)](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/9.1:-Analytical-Findings)
-
-* [What are the key factors influencing customer purchasing behavior?](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/9.1:-Analytical-Findings#what-are-the-key-factors-influencing-customer-purchasing-behavior)
-* [How can we improve customer retention and lifetime value?](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/9.1:-Analytical-Findings#how-can-we-improve-customer-retention-and-lifetime-value)
-* [What are the most effective marketing channels and campaigns?](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/9.1:-Analytical-Findings#what-are-the-most-effective-marketing-channels-and-campaigns)
+[9.1: Analytical Findings (Subgroup A)](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/9.1:-Analytical-Findings-(Subgroup-A))
+* [What are the key factors influencing customer purchasing behavior?](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/9.1:-Analytical-Findings-(Subgroup-A)#what-are-the-key-factors-influencing-customer-purchasing-behavior)
+* [How can we improve customer retention and lifetime value?](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/9.1:-Analytical-Findings-(Subgroup-A)#how-can-we-improve-customer-retention-and-lifetime-value)
+* [What are the most effective marketing channels and campaigns?](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/9.1:-Analytical-Findings-(Subgroup-A)#what-are-the-most-effective-marketing-channels-and-campaigns)
 
 [10: Recommendations](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/10:-Recommendations)
 * [Prioritized list of recommendations
