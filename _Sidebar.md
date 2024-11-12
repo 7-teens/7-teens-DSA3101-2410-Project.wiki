@@ -67,9 +67,9 @@
 ](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/8:-Technical-Implementation#code-style-guide-adherence)
 
 [9.1: Analytical Findings (Subgroup A)](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/9.1:-Analytical-Findings-(Subgroup-A))
-* [Analysis of Key Factors Influencing Customer Purchasing Behavior](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/9.1:-Analytical-Findings-(Subgroup-A)#analysis-of-key-factors-influencing-customer-purchasing-behavior)
-* [Analysis of Customer Retention and Lifetime Value](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/9.1:-Analytical-Findings-(Subgroup-A)#analysis-of-customer-retention-and-lifetime-value)
-* [Analysis of The Most Effective Marketing Channels and Campaigns](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/9.1:-Analytical-Findings-(Subgroup-A)#analysis-of-the-most-effective-marketing-channels-and-campaigns)
+* [A. Analysis of Key Factors Influencing Customer Purchasing Behavior](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/9.1:-Analytical-Findings-(Subgroup-A)#A.-analysis-of-key-factors-influencing-customer-purchasing-behavior)
+* [B. Analysis of Customer Retention and Lifetime Value](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/9.1:-Analytical-Findings-(Subgroup-A)#B.-analysis-of-customer-retention-and-lifetime-value)
+* [C. Analysis of The Most Effective Marketing Channels and Campaigns](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/9.1:-Analytical-Findings-(Subgroup-A)#C.-analysis-of-the-most-effective-marketing-channels-and-campaigns)
 
 [9.2: Analytical Findings (Subgroup B)](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/9.2:-Analytical-Findings-(Subgroup-B))
 * [How can we optimize inventory levels to minimize costs while ensuring product availability?](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/9.2:-Analytical-Findings-(Subgroup-B)#how-can-we-optimize-inventory-levels-to-minimize-costs-while-ensuring-product-availability)
