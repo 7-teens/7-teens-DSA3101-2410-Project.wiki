@@ -71,6 +71,11 @@
 * [How can we improve customer retention and lifetime value?](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/9.1:-Analytical-Findings-(Subgroup-A)#how-can-we-improve-customer-retention-and-lifetime-value)
 * [What are the most effective marketing channels and campaigns?](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/9.1:-Analytical-Findings-(Subgroup-A)#what-are-the-most-effective-marketing-channels-and-campaigns)
 
+[9.2: Analytical Findings (Subgroup B)](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/9.2:-Analytical-Findings-(Subgroup-B))
+* [How can we optimize inventory levels to minimize costs while ensuring product availability?](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/9.2:-Analytical-Findings-(Subgroup-B)#how-can-we-optimize-inventory-levels-to-minimize-costs-while-ensuring-product-availability)
+* [What pricing strategies can we implement to maximize revenue?](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/9.2:-Analytical-Findings-(Subgroup-B)#what-pricing-strategies-can-we-implement-to-maximize-revenue)
+* [How can we improve the efficiency of our supply chain?](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/9.2:-Analytical-Findings-(Subgroup-B)#how-can-we-improve-the-efficiency-of-our-supply-chain)
+
 [10: Recommendations](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/10:-Recommendations)
 * [Prioritized list of recommendations
 ](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/10:-Recommendations#prioritized-list-of-recommendations)
