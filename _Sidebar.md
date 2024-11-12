@@ -66,13 +66,11 @@
 * [Code style guide adherence
 ](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/8:-Technical-Implementation#code-style-guide-adherence)
 
-[9: Analytical Findings](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/9:-Analytical-Findings)
-* [Key insights from the data analysis
-](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/9:-Analytical-Findings#key-insights-from-the-data-analysis)
-* [Visualisations and their interpretations
-](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/9:-Analytical-Findings#visualisations-and-their-interpretations)
-* [Answers to the business questions
-](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/9:-Analytical-Findings#answers-to-the-business-questions)
+[9.1: Analytical Findings (Subgroup A)](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/9.1:-Analytical-Findings)
+
+* [What are the key factors influencing customer purchasing behavior?](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/9.1:-Analytical-Findings#what-are-the-key-factors-influencing-customer-purchasing-behavior)
+* [How can we improve customer retention and lifetime value?](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/9.1:-Analytical-Findings#how-can-we-improve-customer-retention-and-lifetime-value)
+* [What are the most effective marketing channels and campaigns?](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/9.1:-Analytical-Findings#what-are-the-most-effective-marketing-channels-and-campaigns)
 
 [10: Recommendations](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/10:-Recommendations)
 * [Prioritized list of recommendations
