@@ -72,9 +72,9 @@
 * [C Analysis of The Most Effective Marketing Channels and Campaigns](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/9.1:-Analytical-Findings-(Subgroup-A)#c-analysis-of-the-most-effective-marketing-channels-and-campaigns)
 
 [9.2: Analytical Findings (Subgroup B)](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/9.2:-Analytical-Findings-(Subgroup-B))
-* [How can we optimize inventory levels to minimize costs while ensuring product availability?](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/9.2:-Analytical-Findings-(Subgroup-B)#a-how-can-we-optimize-inventory-levels-to-minimize-costs-while-ensuring-product-availability)
-* [What pricing strategies can we implement to maximize revenue?](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/9.2:-Analytical-Findings-(Subgroup-B)#b-what-pricing-strategies-can-we-implement-to-maximize-revenue)
-* [How can we improve the efficiency of our supply chain?](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/9.2:-Analytical-Findings-(Subgroup-B)#c-how-can-we-improve-the-efficiency-of-our-supply-chain)
+* [A How can we optimize inventory levels to minimize costs while ensuring product availability?](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/9.2:-Analytical-Findings-(Subgroup-B)#a-how-can-we-optimize-inventory-levels-to-minimize-costs-while-ensuring-product-availability)
+* [B What pricing strategies can we implement to maximize revenue?](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/9.2:-Analytical-Findings-(Subgroup-B)#b-what-pricing-strategies-can-we-implement-to-maximize-revenue)
+* [C How can we improve the efficiency of our supply chain?](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/9.2:-Analytical-Findings-(Subgroup-B)#c-how-can-we-improve-the-efficiency-of-our-supply-chain)
 
 [10: Recommendations](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/10:-Recommendations)
 * [Prioritized list of recommendations
