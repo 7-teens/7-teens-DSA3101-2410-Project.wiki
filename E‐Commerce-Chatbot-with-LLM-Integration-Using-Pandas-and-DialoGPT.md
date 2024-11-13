@@ -9,8 +9,8 @@
 3. [Code Implementation Breakdown](#code-implementation-breakdown)  
    - An overview of the code structure, including data handling, intent recognition, response generation, and model integration. This section outlines key components and processes used in the chatbot’s development.
 
-4. [Integration of FastAPI for Enhanced Chatbot Functionality](#integration-of-fastapi-for-enhanced-chatbot-functionality)  
-   - Explanation of how FastAPI was utilized to handle API endpoints, manage asynchronous requests, and enhance scalability, creating a robust interface for the chatbot.
+4. [Integrating FastAPI and Streamlit for a Robust and Interactive Chatbot Interface](#integrating-fastapi-and-streamlit-for-a-robust-and-interactive-chatbot-interface)  
+   - Explanation of how FastAPI and Streamlit were utilized to handle API endpoints, manage asynchronous requests, and enhance scalability, creating a seamless and interactive interface for the chatbot.
 
 5. [User Guide: Chatbot Interaction](#user-guide-chatbot-interaction)  
    - Detailed steps for interacting with the chatbot, both through non-API and API methods.
@@ -830,11 +830,11 @@ This chatbot function serves as the core interaction loop, handling various type
 
 ---
 
-<a name="integration-of-fastapi-for-enhanced-chatbot-functionality"></a>
+<a name="integrating-fastapi-and-streamlit-for-a-robust-and-interactive-chatbot-interface"></a>
 
 # Integration of FastAPI and Streamlit for an Enhanced Chatbot Interface
 
-For further code implementation, please refer to the [Chatbot API Python file](https://github.com/7-teens/7-teens-DSA3101-2410-Project/blob/main/Chatbot/chatbot_api.py) in the GitHub repository.
+[UPDATE] For further code implementation, please refer to the [Chatbot API Python file](https://github.com/7-teens/7-teens-DSA3101-2410-Project/blob/main/Chatbot/chatbot_api.py) in the GitHub repository.
 
 The integration of FastAPI and Streamlit has transformed the chatbot into an interactive, efficient, and scalable web application. FastAPI provides the backend for asynchronous processing and structured API endpoints, while Streamlit offers an intuitive frontend for users to communicate with the chatbot in real-time. The chatbot handles diverse user queries, such as retrieving customer details, checking order status, and recommending products, while also collecting feedback and tracking performance metrics.
 
@@ -892,11 +892,11 @@ The chatbot uses a pre-trained DialoGPT model to handle general conversational q
 
 The model processes user inputs and generates responses based on conversation context.
 
-### 4. Core API Endpoints
+## 4. Core API Endpoints
 
 FastAPI hosts multiple endpoints, allowing the chatbot to handle different types of user queries.
 
-- **/chat Endpoint**: Handles user inputs, detects intent, and routes the query to the correct handler (e.g., checking order status, providing recommendations).
+- **`/chat/` Endpoint**: Handles user inputs, detects intent, and routes the query to the correct handler (e.g., checking order status, providing recommendations).
 
 ```python
     from fastapi import Request
@@ -908,22 +908,26 @@ FastAPI hosts multiple endpoints, allowing the chatbot to handle different types
         return {"response": response, "chat_history_ids": chat_history_ids}
 ```
 
-- **/feedback Endpoint**: Collects feedback ratings to evaluate and improve chatbot performance.
+- **`/feedback/` Endpoint**: Collects feedback ratings to evaluate and improve chatbot performance.
 
+```python
     @app.post("/feedback/")
     async def collect_feedback(feedback: FeedbackRequest):
         feedback_scores.append(feedback.rating)
         return {"message": f"Thank you for your feedback! You rated this session {feedback.rating}/5."}
+```
 
-- **/metrics Endpoint**: Provides metrics on average response time and feedback scores, enabling ongoing performance monitoring.
+- **`/metrics/` Endpoint**: Provides metrics on average response time and feedback scores, enabling ongoing performance monitoring.
 
+```python
     @app.get("/metrics/")
     async def get_metrics():
         return {"average_response_time": avg_response_time, "average_feedback_score": avg_feedback_score}
+```
 
 These endpoints support dynamic responses to user queries, feedback collection, and performance monitoring.
 
-### 5. Example API Interaction Workflow
+## 5. Example API Interaction Workflow
 
 To illustrate the chatbot’s capabilities, here’s an example interaction workflow using the FastAPI integration:
 
@@ -932,50 +936,62 @@ To illustrate the chatbot’s capabilities, here’s an example interaction work
 1. **User Interaction**: The user inputs, "What is the price of Apple Pencil?"
 2. **Intent Detection**: The `/chat/` endpoint detects a "product_price" intent and identifies "Apple Pencil" as the product.
 3. **Data Querying**: The `get_product_info` function is called, querying the product dataset for the price of "Apple Pencil."
-4. **Response Generation**: The bot responds with, "The Apple Pencil is priced at $99," or another relevant price based on the data.
+4. **Response Generation**: The bot responds with, "The Apple Pencil is priced at $139," or another relevant price based on the data.
 5. **Feedback Collection**: If the user provides feedback on the interaction via the `/feedback/` endpoint, it is recorded for further analysis.
 
-### 6. Using FastAPI and Streamlit for the Chatbot Interface
+## 6. Using FastAPI and Streamlit for the Chatbot Interface
 
-#### Instructions for Running the Application
+## Instructions for Running the Application
 
-**1. Open the First Terminal Window**
+### **1. Open the First Terminal Window**
 
    - **Run the FastAPI server**:
-     - Navigate to the directory where `chatbot_api.py` is located (in this case, `7-teens-DSA3101-2410-Project/Chatbot`).
+     - Navigate to the directory where `chatbot_api.py` is located:
+       ```bash
+       cd /path/to/7-teens-DSA3101-2410-Project/Chatbot
+       ```
      - Execute the following command to start the FastAPI server:
-       
+       ```bash
        uvicorn chatbot_api:app --reload
+       ```
 
-**2. Open the Second Terminal Window**
+### **2. Open the Second Terminal Window**
 
    - **Run the Streamlit Application**:
-     - In the second terminal, navigate to the same directory as above.
+     - In the second terminal, navigate to the same directory as above:
+       ```bash
+       cd /path/to/7-teens-DSA3101-2410-Project/Chatbot
+       ```
      - Run the Streamlit app using:
-       
+       ```bash
        streamlit run app.py
+       ```
+
+*Note: Replace `/path/to/` with the actual path on your system.*
 
 After these steps, the chatbot will be accessible via the Streamlit interface, where users can type their questions and interact with the bot.
 
-#### Post-Chat Actions
+### Post-Chat Actions
 
-**3. Submitting Feedback**
+### **3. Submitting Feedback**
    - After using the chatbot, users can submit a rating by:
      - Opening the "Rate this session" section.
      - Using the slider to select a rating between 1 and 5.
      - Clicking "Submit Rating" to send the feedback to FastAPI.
 
-**4. Viewing Chatbot Metrics**
+### **4. Viewing Chatbot Metrics**
    - Users can view metrics like average response time and average feedback score by:
      - Clicking the "Show Chatbot Metrics" button in the sidebar.
 
-**5. Deleting Chat History**
+### **5. Deleting Chat History**
    - To clear chat history, users can click the "Delete Chat History" button in the sidebar.
 
-**6. Shutting Down the Chatbot**
+### **6. Shutting Down the Chatbot**
    - To close the application, go to each terminal window and press `CTRL+C` to stop the FastAPI and Streamlit servers.
 
-### 7. Advantages of the FastAPI and Streamlit Integration
+---
+
+## 7. Advantages of the FastAPI and Streamlit Integration
 
 The integration of FastAPI and Streamlit brings several benefits:
 
@@ -997,7 +1013,7 @@ This FastAPI and Streamlit setup provides a user-friendly and scalable solution 
 
 <a name="user-guide-chatbot-interaction"></a>
 
-## User Guide: Chatbot Interaction
+# User Guide: Chatbot Interaction [UPDATE] 
 
 This section provides detailed steps for interacting with the chatbot in both Non-API and API modes.
 
