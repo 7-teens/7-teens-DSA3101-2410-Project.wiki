@@ -110,6 +110,6 @@
 * [Technical explanations or proofs (if necessary)
 ](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/14:-Appendices#technical-explanations-or-proofs-if-necessary)
 
-[Optional Deliverable](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/Optional-Deliverable)
+[15: Optional Deliverable](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/15.-Optional-Deliverable)
 * [Chatbot](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/E%E2%80%90Commerce-Chatbot-with-LLM-Integration-Using-Pandas-and-DialoGPT)
 * [Dashboard](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/Optional-Deliverable#dashbot)
