@@ -1,3 +1,5 @@
+[Video Link], Change the title into [ShopEase: ]
+
 # Table of Contents
 
 1. [Project Overview](#project-overview)  
