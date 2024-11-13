@@ -1,4 +1,4 @@
-# Challenges faced and how they were overcome
+# Challenges Faced and How They Were Overcome
 
 1. **Data Consistency and Quality Issues**:
    - **Challenge**: Early data exploration revealed inconsistencies across multiple datasets, such as missing values in critical fields, varying date formats, and redundant entries. These inconsistencies posed a challenge, particularly for calculating metrics that required precise data continuity, like monthly retention and churn rates.
@@ -31,7 +31,7 @@
 
 ---
 
-# Insights gained during the project
+# Insights Gained During The Project
 
 1. **Understanding Short-Term vs. Long-Term Retention**:
    - The project revealed a clear distinction between short-term engagement from promotional campaigns and the challenges in maintaining long-term retention. While campaigns were effective in capturing initial customer interest, sustaining this engagement required additional retention efforts.
@@ -51,7 +51,7 @@
 
 ---
 
-# Reflections on the team’s approach and process
+# Reflections on The Team’s Approach and Process
 
 1. **Systematic Workflow and Modular Code Structure**:
    - The team adopted a systematic approach by breaking down the analysis into modular steps: data cleaning, calculating churn and retention, segmentation by various factors, and CLV analysis. This modular structure allowed each team member to focus on specific tasks, making the workflow efficient and ensuring consistency across analyses.
