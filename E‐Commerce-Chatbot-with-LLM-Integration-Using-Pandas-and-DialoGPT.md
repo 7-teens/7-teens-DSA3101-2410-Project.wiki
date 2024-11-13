@@ -12,40 +12,37 @@
 4. [Integrating FastAPI and Streamlit for a Robust and Interactive Chatbot Interface](#integrating-fastapi-and-streamlit-for-a-robust-and-interactive-chatbot-interface)  
    - Explanation of how FastAPI and Streamlit were utilized to handle API endpoints, manage asynchronous requests, and enhance scalability, creating a seamless and interactive interface for the chatbot.
 
-5. [User Guide: Chatbot Interaction](#user-guide-chatbot-interaction)  
-   - Detailed steps for interacting with the chatbot, both through non-API and API methods.
-
-6. [Leveraging Large Language Models (LLMs) for Personalized Customer Support](#leveraging-large-language-models-for-personalized-customer-support)  
+5. [Leveraging Large Language Models (LLMs) for Personalized Customer Support](#leveraging-large-language-models-for-personalized-customer-support)  
    - A detailed look at the use of DialoGPT or other LLMs for generating human-like responses, maintaining conversational context, and providing personalized support. Evaluation of the chatbot’s effectiveness in improving customer experience.
 
-7. [Potential Benefits of this Chatbot for the E-commerce Platform and Customers](#potential-benefits-of-this-chatbot-for-the-e-commerce-platform-and-customers)  
+6. [Potential Benefits of this Chatbot for the E-commerce Platform and Customers](#potential-benefits-of-this-chatbot-for-the-e-commerce-platform-and-customers)  
    - An analysis of the benefits this chatbot provides for both the business and its customers, including improved support efficiency, 24/7 availability, and personalized customer interactions.
 
-8. [Challenges Encountered During Development and How They Were Addressed](#challenges-encountered-during-development-and-how-they-were-addressed)  
+7. [Challenges Encountered During Development and How They Were Addressed](#challenges-encountered-during-development-and-how-they-were-addressed)  
    - Reflection on the key challenges faced, such as intent detection accuracy, context management, and system performance, with insights into the solutions implemented to overcome these obstacles.
 
-9. [Industry Analysis and Competitor Landscape](#industry-analysis-and-competitor-landscape)  
+8. [Industry Analysis and Competitor Landscape](#industry-analysis-and-competitor-landscape)  
    - A comprehensive look at the current industry standards for e-commerce chatbots and a comparison with competitor solutions, highlighting the unique value proposition of this chatbot.
 
-10. [Advanced Modeling Techniques](#advanced-modeling-techniques)  
+9. [Advanced Modeling Techniques](#advanced-modeling-techniques)  
     - Exploration of the advanced NLP techniques used, comparing transformer models with alternative chatbot frameworks like Rasa, and a rationale for choosing LLMs for this project.
 
-11. [User Feedback and Iteration](#user-feedback-and-iteration)  
+10. [User Feedback and Iteration](#user-feedback-and-iteration)  
     - Explanation of the process for gathering user feedback, key iterations made to improve the chatbot’s performance, and enhancements based on real user interactions.
 
-12. [Ethical Considerations and Impact](#ethical-considerations-and-impact)  
+11. [Ethical Considerations and Impact](#ethical-considerations-and-impact)  
     - Analysis of the ethical aspects, such as data privacy, transparency in AI interactions, and potential social and economic impacts of deploying the chatbot.
 
-13. [Scalability and Performance Testing](#scalability-and-performance-testing)  
+12. [Scalability and Performance Testing](#scalability-and-performance-testing)  
     - Overview of the scalability measures implemented, performance testing outcomes, and optimizations to ensure the chatbot’s reliability and responsiveness at scale.
 
-14. [Integration with Other Systems](#integration-with-other-systems)  
+13. [Integration with Other Systems](#integration-with-other-systems)  
     - Explanation of the chatbot’s interoperability with other systems within the e-commerce platform, such as CRM and order management systems, for seamless data exchange and a unified customer experience.
 
-15. [Recommendations for Strategic Enhancements and Implementation Roadmap](#recommendations-for-strategic-enhancements-and-implementation-roadmap)  
+14. [Recommendations for Strategic Enhancements and Implementation Roadmap](#recommendations-for-strategic-enhancements-and-implementation-roadmap)  
     - Prioritized recommendations for future development, including new features, technical upgrades, and a timeline for phased implementation to maximize the chatbot’s potential.
 
-16. [Areas for Further Research and Potential Enhancements](#areas-for-further-research-and-potential-enhancements)  
+15. [Areas for Further Research and Potential Enhancements](#areas-for-further-research-and-potential-enhancements)  
     - Identification of research opportunities and potential improvements, such as expanding the language support, enhancing intent detection, and integrating more real-time data sources for a continuously improving customer experience.
 
 ---
@@ -978,7 +975,7 @@ To illustrate the chatbot’s capabilities, here’s an example interaction work
 
 After these steps, the chatbot will be accessible via the Streamlit interface, where users can type their questions and interact with the bot.
 
-### Post-Chat Actions
+## Post-Chat Actions
 
 ### **3. Submitting Feedback**
    - After using the chatbot, users can submit a rating by:
@@ -1015,108 +1012,6 @@ The integration of FastAPI and Streamlit brings several benefits:
 6. **Contextual and Data-Driven Responses**: By leveraging both the customer, order, and product data loaded in FastAPI, the chatbot provides personalized responses that reflect a user’s history or preferences. Context tracking in Streamlit further enhances user experience by maintaining a continuous flow in conversations.
 
 This FastAPI and Streamlit setup provides a user-friendly and scalable solution that can adapt to future needs, making it an effective framework for handling complex chatbot interactions.
-
----
-
-<a name="user-guide-chatbot-interaction"></a>
-
-# User Guide: Chatbot Interaction [UPDATE] 
-
-This section provides detailed steps for interacting with the chatbot in both Non-API and API modes.
-
-### Steps to Run the Non-API Chatbot
-
-To interact with the chatbot without using an API, follow these steps:
-
-1. **Open the Project Folder in VS Code**
-   - Launch VS Code.
-   - Open the project folder by navigating to: `7-teens DSA3101 2410 Project`.
-
-2. **Locate the Chatbot Notebook**
-   - Inside the Chatbot folder, find the Jupyter notebook file named `chatbot_non_api_with_explanations.ipynb`. This file contains the code and explanations for the chatbot’s functionality.
-
-3. **Run the Chatbot Notebook**
-   - Open the notebook file and click on "Run All" to execute all cells sequentially. This will initialize the chatbot.
-
-4. **Ask Questions to the Chatbot**
-   - After the code runs, a question input box will appear at the top of the notebook.
-   - Type your question here to interact with the chatbot. You can ask a range of questions, and the chatbot will respond based on the implemented logic.
-
-5. **View Chatbot Responses**
-   - The chatbot’s responses will appear below Step 12, where the code processes user inputs and generates replies.
-
-6. **Exit the Chatbot**
-   - When you’re done, type "quit" to end the chatbot session.
-   - After entering "quit," the chatbot will prompt you to rate your experience on a scale from 1 to 5.
-
-7. **Review Chatbot Evaluation Metrics**
-   - After quitting, the chatbot will display:
-     - **Average Response Time:** The average time taken to respond to each question.
-     - **Average Feedback Rating:** An average of all feedback ratings collected in the session.
-
----
-
-### Steps to Run the API Chatbot
-
-To interact with the chatbot using the API, follow these steps:
-
-1. **Access the Chatbot Wiki**
-   - Navigate to the Chatbot Wiki.
-   - Click on Point 4 in the table of contents related to the API section. [Integration of FastAPI for Enhanced Chatbot Functionality](#integration-of-fastapi-for-enhanced-chatbot-functionality)
-   - Scroll down to Step 6 to find instructions on using the API. [Using the API](#6-using-the-api)
-   - Copy the Uvicorn Server command provided in this section.
-
-2. **Open the Chatbot Project in VS Code**
-   - Launch VS Code.
-   - Open the project folder by navigating to: `7-teens DSA3101 2410 Project`.
-   - Inside the project, go to the Chatbot folder and select the file `chatbot_api.py`.
-
-3. **Run the Uvicorn Server**
-   - Open a new terminal in VS Code.
-   - Paste the Uvicorn Server command from the wiki into the terminal.
-   - Press Enter to execute the command.
-
-4. **Wait for Application Startup**
-   - Allow the terminal to run until you see a message indicating the application has started successfully. Your API chatbot is now running.
-
-5. **Access API Documentation**
-   - Go back to the Chatbot Wiki.
-   - Scroll down to Step 2 to find the link for accessing the API Documentation via Swagger UI.
-   - Copy this link.
-
-6. **Open Swagger UI**
-   - Open a new tab in your web browser.
-   - Paste the Swagger UI link and hit Enter.
-   - You will see endpoints listed for "Chat," "Feedback," and "Metrics."
-
-7. **Interact with the Chat Endpoint**
-   - Click on the "chat" endpoint.
-   - Click the "Try it out" button.
-   - In the "user_input" field, type your question for the chatbot.
-   - Click Execute.
-   - Scroll down to view the chatbot's response in the Responses section.
-
-8. **Provide Feedback**
-   - Click on the "feedback" endpoint.
-   - Click the "Try it out" button.
-   - In the "rating" field, input your feedback score (1 to 5).
-   - Click Execute.
-   - View the average response time, average feedback score, and total feedback count.
-
-9. **Submit Feedback Again**
-   - Repeat the feedback step if desired to give additional ratings.
-   - A thank-you message will confirm your feedback submission.
-
-10. **Check Metrics**
-    - Click on the "metrics" endpoint.
-    - Click the "Try it out" button (no input is needed).
-    - Click Execute to view metrics, including average response time, feedback score, and total feedback count.
-
-11. **Shutdown the Chatbot**
-    - To finish, return to the VS Code terminal.
-    - Press Ctrl + C to stop the Uvicorn server.
-
-Following these steps allows you to interact with the chatbot through both Non-API and API methods, providing valuable feedback and observing performance metrics.
 
 ---
 
