@@ -1,7 +1,7 @@
 ## Data cleaning processes
 
 ## Feature engineering techniques
-### Outlier Detection and Treatment
+### 1. Outlier Detection and Treatment
 
 **Data Cleaning for products_cleaned dataset:**
 We want to clean the products_cleaned dataset so that we can make use of the products sold on Shopee to generate synthetic data for our sales dataset.
