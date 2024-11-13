@@ -834,7 +834,14 @@ This chatbot function serves as the core interaction loop, handling various type
 
 # Integration of FastAPI and Streamlit for an Enhanced Chatbot Interface
 
-[UPDATE] For further code implementation, please refer to the [Chatbot API Python file](https://github.com/7-teens/7-teens-DSA3101-2410-Project/blob/main/Chatbot/chatbot_api.py) in the GitHub repository.
+For the full code implementation, please refer to the following files in the GitHub repository:
+
+- [Chatbot API (`chatbot_api.py`)](https://github.com/7-teens/7-teens-DSA3101-2410-Project/blob/main/Chatbot/chatbot_api.py): Manages the backend API for the chatbot, including handling requests and responses.
+- [Chatbot Interface App (`app.py`)](https://github.com/7-teens/7-teens-DSA3101-2410-Project/blob/main/Chatbot/app.py): Provides the Streamlit-based user interface for interacting with the chatbot.
+
+These files offer a comprehensive view of both backend and frontend components.
+
+---
 
 The integration of FastAPI and Streamlit has transformed the chatbot into an interactive, efficient, and scalable web application. FastAPI provides the backend for asynchronous processing and structured API endpoints, while Streamlit offers an intuitive frontend for users to communicate with the chatbot in real-time. The chatbot handles diverse user queries, such as retrieving customer details, checking order status, and recommending products, while also collecting feedback and tracking performance metrics.
 
