@@ -14,7 +14,8 @@
 
 7. Usermaven.com. (2023). *Cohort analysis: How to measure user retention?* Retrieved from [https://usermaven.com/blog/cohort-analysis-to-measure-user-retention](https://usermaven.com/blog/cohort-analysis-to-measure-user-retention)
 
+8. Seller Education Hub. (n.d.). *About Customer Service*. Seller.shopee.sg. Retrieved from [https://seller.shopee.sg/edu/article/6819/about-customer-service](https://seller.shopee.sg/edu/article/6819/about-customer-service)
+
 ---
 
-https://seller.shopee.sg/edu/article/6819/about-customer-service
 
