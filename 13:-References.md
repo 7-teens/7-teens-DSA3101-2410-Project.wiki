@@ -1,4 +1,4 @@
-# List of citations for any external sources used
+# List of Citations for External Sources Used and Links to Relevant Documentation or Research Papers
 
 1. Salesforce. (2022). *Salesforce*. Retrieved from [https://www.salesforce.com/ap/sales/analytics/customer-churn/](https://www.salesforce.com/ap/sales/analytics/customer-churn/)
 
@@ -15,8 +15,6 @@
 7. Usermaven.com. (2023). *Cohort analysis: How to measure user retention?* Retrieved from [https://usermaven.com/blog/cohort-analysis-to-measure-user-retention](https://usermaven.com/blog/cohort-analysis-to-measure-user-retention)
 
 ---
-
-# Links to relevant documentation or research papers
 
 https://seller.shopee.sg/edu/article/6819/about-customer-service
 
