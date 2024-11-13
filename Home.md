@@ -12,8 +12,8 @@ The goal is to develop a comprehensive analysis framework that can help e-commer
 ## Subgroup A
 1. Shielda Kamilia Hidajat (): Question 1
 2. Angelie Shania Reva (A0262336H): Question 2 
-3. 
-4.
+3. Tan Rui En Raine (A0257087U): Question 3
+4. Deryn Lee Yen Ping (A ): Question 3
 
 ## Subgroup B
 1.
