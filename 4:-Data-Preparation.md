@@ -602,15 +602,15 @@ campaign_df = campaign_df.merge(customers_df[['customer_id', 'target_audience']]
 campaign_df['target_audience'].fillna('new customer', inplace=True)
 ```
 
-* **Merging Data: **The campaign DataFrame is merged with an existing DataFrame `customers_df` to include a `target_audience `column. This column specifies whether the customer is a new or returning customer.
+* **Merging Data:** The campaign data frame is merged with an existing data frame `customers_df` to include a `target_audience `column. This column specifies whether the customer is a new or returning customer.
 * The merge is performed on the customer_id column, and it uses a left join to ensure all campaign entries are retained.
-*** Handling Missing Values: **After the merge, any missing values in the `target_audience` column are filled with the string 'new customer', indicating that customers without a specified audience type are considered new.
+* ** Handling Missing Values:** After the merge, any missing values in the `target_audience` column are filled with the string 'new customer', indicating that customers without a specified audience type are considered new.
 
 ### Exporting the Campaign DataFrame to CSV
 ```
 campaign_df.to_csv('synthetic_campaign_data.csv', index=False)
 ```
-CSV Export: The final DataFrame is exported to a CSV file named synthetic_campaign_data.csv. The index=False argument ensures that the row indices are not included in the CSV output, which keeps the file cleaner and easier to read.
+CSV Export: The final data frame is exported to a CSV file named synthetic_campaign_data.csv. The index=False argument ensures that the row indices are not included in the CSV output, which keeps the file cleaner and easier to read.
 
 # **Shopee Sales Dataset**
 ### Setup and Initialisation
@@ -641,7 +641,7 @@ np.random.shuffle(unique_session_ids)
 extended_session_ids = unique_session_ids[:100000]
 ```
 * Order IDs: Random integers are generated to represent unique order IDs for each sales transaction.
-* Session IDs: Unique session IDs are extracted from the `campaign_df` DataFrame, shuffled, and limited to the first 100,000 entries for use in the sales dataset.
+* Session IDs: Unique session IDs are extracted from the `campaign_df` data frame, shuffled, and limited to the first 100,000 entries for use in the sales dataset.
 
 ### Product and Customer ID Generation
 ```
@@ -651,7 +651,7 @@ all_campaign_types = campaign_df['campaign_type'].unique().tolist() + ['Regular 
 ```
 
 * Duplicated Product IDs: Randomly selects product IDs from the existing `products_cleaned `dataset with probabilities based on the earlier calculated product category probabilities.
-* Duplicated Customer IDs: Randomly selects customer IDs from the `campaign_df `DataFrame, allowing for potential repeat customers in the sales dataset. This selection allows the simulation of multiple sales per customer, reflecting the reality that many customers will participate in multiple campaigns over time.
+* Duplicated Customer IDs: Randomly selects customer IDs from the `campaign_df `data frame, allowing for potential repeat customers in the sales dataset. This selection allows the simulation of multiple sales per customer, reflecting the reality that many customers will participate in multiple campaigns over time.
 
 ### Campaign Type Assignment
 ```
@@ -701,7 +701,7 @@ campaign_data = pd.DataFrame({
     'is_campaign': is_campaign
 })
 ```
-Campaign DataFrame Creation: A new DataFrame named `campaign_data` is created to store `campaign_type` and 'is_campaign'.
+Campaign Data Frame Creation: A new data frame named `campaign_data` is created to store `campaign_type` and 'is_campaign'.
 * `campaign_type`: This column contains the types of campaigns assigned to each order (e.g., Mega Sales, Flash Sale).
 * `is_campaign`: This column is a binary flag indicating whether an entry is part of a campaign (1) or not (0), providing a quick reference for filtering and analysis later.
 
@@ -716,7 +716,7 @@ Columns selected from the `products_cleaned` dataset:
 * `title`: The product title.
 * `Stock`: The number of products available for sale.
 
-### Creating the Orders DataFrame
+### Creating the Orders Data Frame
 ```
 orders = pd.DataFrame({
     'order_id': order_id,
@@ -727,7 +727,7 @@ orders = pd.DataFrame({
 })
 ```
 
-Orders DataFrame Creation: A new DataFrame named orders is created to store details of each sales transaction:
+Orders Data Frame Creation: A new Data Frame named orders is created to store details of each sales transaction:
 * `order_id`: Unique identifier for each order, ensuring that every transaction can be referenced distinctly.
 *` product_id`: The ID of the product associated with the order, linking it to the product information.
 * `session_id`: The session ID under which the order was placed, allowing tracking of user interactions.
@@ -738,9 +738,9 @@ Orders DataFrame Creation: A new DataFrame named orders is created to store deta
 ```
 orders = orders.merge(product_df, on='product_id', how='left')
 ```
-Merging with Product Data: The `orders` DataFrame is merged with the `product_df` DataFrame based on the `product_id` column.
-* Left Join: The how='left' argument ensures that all entries in the orders DataFrame are retained, while only matching product details from `product_df` are added. This means that even if an order references a product that does not exist in `product_df`, it will still be included in the `orders` DataFrame, but without product details.
-* Result of Merge: After this operation, the `orders` DataFrame now includes additional columns from `product_df`, such as `main_category`, `price`, `total_sold`, `title`, and `Stock`, enriching the dataset with product-related information.
+Merging with Product Data: The `orders` data frame is merged with the `product_df` data frame based on the `product_id` column.
+* Left Join: The how='left' argument ensures that all entries in the orders data frame are retained, while only matching product details from `product_df` are added. This means that even if an order references a product that does not exist in `product_df`, it will still be included in the `orders` data frame, but without product details.
+* Result of Merge: After this operation, the `orders` data frame now includes additional columns from `product_df`, such as `main_category`, `price`, `total_sold`, `title`, and `Stock`, enriching the dataset with product-related information.
 
 ### Merging with `campaign_df` 
 ```
@@ -748,7 +748,7 @@ orders = orders.merge(campaign_df[['session_id','customer_id', 'campaign_type', 
 orders['campaign'] = orders['campaign_type']
 orders.drop(columns=['campaign_type'], inplace=True)
 ```
-Merging with Campaign Data: The orders DataFrame is merged with the campaign_df to incorporate campaign-related information.
+Merging with Campaign Data: The orders data frame is merged with the campaign_df to incorporate campaign-related information.
 * Columns Selected from campaign_df:
   * `session_id`: Used as the key for merging.
   * `customer_id:` The ID of the customer who made the order.
@@ -1007,7 +1007,7 @@ GROUP BY
 ORDER BY
     ROI DESC;
 
-# Execute the query and load results into a dataframe
+# Execute the query and load results into a Data Frame
 roi_results = pd.read_sql_query(first_query, conn)
 print('ROI based on channel expenditure and revenue')
 print(roi_results)
