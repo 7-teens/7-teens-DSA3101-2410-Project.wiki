@@ -1,4 +1,4 @@
-[Video Link], Change the title into [ShopEase: ]
+[Watch the ShopEase Demo Video](#): A comprehensive walkthrough of ShopEase's features, real-time assistance capabilities, and setup instructions.
 
 # Table of Contents
 
@@ -11,7 +11,7 @@
 3. [Code Implementation Breakdown](#code-implementation-breakdown)  
    - An overview of the code structure, including data handling, intent recognition, response generation, and model integration. This section outlines key components and processes used in the chatbot’s development.
 
-4. [Integrating FastAPI and Streamlit for a Robust and Interactive Chatbot Interface](#integrating-fastapi-and-streamlit-for-a-robust-and-interactive-chatbot-interface)  
+4. [Integration of FastAPI and Streamlit for an Enhanced Chatbot Interface](#integration-of-fastapi-and-streamlit-for-an-enhanced-chatbot-interface)
    - Explanation of how FastAPI and Streamlit were utilized to handle API endpoints, manage asynchronous requests, and enhance scalability, creating a seamless and interactive interface for the chatbot.
 
 5. [Leveraging Large Language Models (LLMs) for Personalized Customer Support](#leveraging-large-language-models-for-personalized-customer-support)  
@@ -829,7 +829,7 @@ This chatbot function serves as the core interaction loop, handling various type
 
 ---
 
-<a name="integrating-fastapi-and-streamlit-for-a-robust-and-interactive-chatbot-interface"></a>
+<a name="integration-of-fastapi-and-streamlit-for-an-enhanced-chatbot-interface"></a>
 
 # Integration of FastAPI and Streamlit for an Enhanced Chatbot Interface
 
