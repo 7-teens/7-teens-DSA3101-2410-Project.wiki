@@ -1,22 +1,28 @@
-This optional deliverable demonstrates how Natural Language Processing (NLP) can be applied to analyze customer reviews for the Alexa product. Customer reviews are invaluable sources of feedback that can guide product enhancements, improve customer service, and shape effective marketing strategies. By performing sentiment analysis and exploring common themes within this feedback, this analysis aims to understand customer satisfaction levels and uncover recurring issues or suggestions.
+This deliverable demonstrates how Natural Language Processing (NLP) can be applied to analyze customer reviews for the Alexa product. Customer reviews are invaluable sources of feedback that can guide product enhancements, improve customer service, and shape effective marketing strategies. By performing sentiment analysis and exploring common themes within this feedback, this analysis aims to understand customer satisfaction levels and uncover recurring issues or suggestions.
 
-We began by classifying each review as Positive, Mixed, or Negative, based on the customer’s rating score:
-* Ratings of 4 and 5 are categorized as "Positive."
-* Ratings of 1 and 2 are classified as "Negative."
-* Ratings of 3 are considered "Mixed."
-
-![Picture1](https://github.com/user-attachments/assets/25692d98-ea72-4b6d-a9d5-81b9400c8762)
-
+We began by classifying each review as **Positive**, **Mixed**, or **Negative**, based on the customer’s rating score:
+* Ratings of **4 and 5** are categorized as "Positive."
+* Ratings of **1 and 2** are classified as "Negative."
+* Ratings of **3** are considered "Mixed."
 
 This initial classification based on rating scores provides a quick overview of customer sentiment, offering insights into the overall mood toward the Alexa product. Visualizations of rating-based sentiment enable us to observe general satisfaction trends and set a baseline for further analysis.
 
- 
+![Picture1](https://github.com/user-attachments/assets/25692d98-ea72-4b6d-a9d5-81b9400c8762)
+
+**Sentiment Analysis Metrics **
 To gain a more refined understanding, we implemented a True Sentiment Analysis using VADER (Valence Aware Dictionary and sEntiment Reasoner), a pre-trained NLP tool specifically designed for sentiment analysis. The VADER model calculates a "true sentiment score" for each review text, capturing nuances such as sarcasm or mixed emotions that may not align with the rating score alone.
 This True Sentiment Score ranges from negative to positive, providing a more objective measurement of sentiment. Here’s how the true sentiment analysis was conducted:
 * Sentiment Calculation: Each review text was processed by VADER to generate a sentiment score.
 * Classification Adjustment: If either the rating-based sentiment or the true sentiment score was negative, we classified the review as negative; otherwise, it was classified as positive.
- 
-This refined sentiment classification captures subtle discrepancies between the rating and the written sentiment, helping to identify cases where the text sentiment conflicts with the rating. For example, one review read, “The outlet does not work with it. Was disappointed in that,” yet had a high rating, indicating that the sentiment in the text was misaligned with the rating score. This discrepancy suggests that ratings alone may not always reflect customer sentiment accurately. By identifying such mismatches, true sentiment analysis can help:
+
+![Picture2](https://github.com/user-attachments/assets/bc1d5c42-dea0-4be0-b464-58e8286b8278)
+![Picture4](https://github.com/user-attachments/assets/a66ee378-2700-45bc-9c0a-7126b49f6d98)
+
+This refined sentiment classification captures subtle discrepancies between the rating and the written sentiment, helping to identify cases where the text sentiment conflicts with the rating. 
+
+![Picture3](https://github.com/user-attachments/assets/75fb421d-96ca-403c-b08c-d7445a809d14)
+
+For example, one review read, “The outlet does not work with it. Was disappointed in that,” yet had a high rating, indicating that the sentiment in the text was misaligned with the rating score. This discrepancy suggests that ratings alone may not always reflect customer sentiment accurately. By identifying such mismatches, true sentiment analysis can help:
 * Improve Sentiment Accuracy: Detect and correct cases where ratings may inaccurately reflect the written sentiment.
 * Identify Customer Frustrations: Pinpoint instances of underlying dissatisfaction that might otherwise go unnoticed.
 * Provide Richer Feedback Insights: Enable a deeper, more contextually aware understanding of customer feedback.
