@@ -26,7 +26,7 @@ By addressing these business questions, we aim to provide actionable insights th
 
 ## Subgroup B
 1. Muhammad Ibnu Fauzan (): Question 1
-2. Kum Weng How (): Question 2 
+2. Kum Weng How (A0252488U): Question 2 
 3. Lip Pink Ray (): Question 3
 4. Saw Yi Fan Clifton (A0254988E): Question 3
 
