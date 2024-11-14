@@ -96,11 +96,14 @@ In today’s competitive e-commerce landscape, understanding and responding to c
 
 
 # Subgroup B: Strategies for Effective Inventory Management and Optimal Pricing
-Overview
+
+### Overview
+
 To enhance our supply chain efficiency by reducing delivery times and minimizing return rates, we propose implementing two key strategies:
-Return-to-Stock Optimization: Leverage returned products as local inventory to improve delivery times and customer satisfaction.
-Automated 24/7 Chatbot: Reduce seller response times to common inquiries, providing immediate customer support and allowing sellers to focus on complex questions.
-Return-to-Stock Optimization
+1. Return-to-Stock Optimization: Leverage returned products as local inventory to improve delivery times and customer satisfaction.
+1. Automated 24/7 Chatbot: Reduce seller response times to common inquiries, providing immediate customer support and allowing sellers to focus on complex questions.
+
+### Return-to-Stock Optimization
 Existing Infrastructure and Procedures
 We currently have several systems and processes in place that efficiently manage returns and support customer satisfaction. Key components of our current infrastructure include:
 Return Processing: Our Singapore fulfilment center quickly manages returned products, providing a smooth experience for customers and supporting efficient restocking.
