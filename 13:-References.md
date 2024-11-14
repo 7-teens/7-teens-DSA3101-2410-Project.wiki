@@ -32,6 +32,18 @@
 
 16. Statista. (2024). *Global e-commerce market size 2024*. Retrieved from https://www.statista.com/statistics/379046/worldwide-retail-e-commerce-sales/
 
+17. Tech Wire Asia. (2020, November 16). *What's behind Southeast Asia's monthly sales hype?* Tech Wire Asia. Retrieved from https://techwireasia.com/2020/11/whats-behind-southeast-asias-monthly-sales-hype/#:~:text=Shopee%2C%20for%20instance%2C%20has%20spent,million%20sales%20and%20marketing%20budget.
+
+18. Daxue Consulting. (n.d.). *Southeast Asia’s E-commerce: Market potential and trends.* Daxue Consulting. Retrieved from https://daxueconsulting.com/southeast-asias-e-commerce/
+
+19. MECLABS Institute. (n.d.). *MarketingSherpa E-commerce Benchmark Study.* Retrieved from https://cdn2.meclabs.com/pubs/MarketingSherpa-E-commerce-Benchmark-Study.pdf
+
+20. Converted. (2022, January 10). *The ultimate guide to understanding click-through rate for e-commerce.* Converted. Retrieved from https://blog.converted.in/en-us/blog/the-ultimate-guide-to-understanding-click-through-rate-for-ecommerce#:~:text=The%202022%20average%20CTR%20for,marketing%20CTR%20is%20around%202.3%25
+
+21. ConvertCart. (2022, March 15). *E-commerce bounce rate: Everything you need to know.* ConvertCart. Retrieved from https://www.convertcart.com/blog/ecommerce-bounce-rate
+
+22. Invesp. (n.d.). *Conversion rate by industry.* Invesp. Retrieved from https://www.invespcro.com/cro/conversion-rate-by-industry/
+
 
 ---
 
