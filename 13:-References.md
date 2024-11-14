@@ -16,6 +16,23 @@
 
 8. Seller Education Hub. (n.d.). *About Customer Service*. Seller.shopee.sg. Retrieved from [https://seller.shopee.sg/edu/article/6819/about-customer-service](https://seller.shopee.sg/edu/article/6819/about-customer-service)
 
+9. Amazon. (2023). *Amazon in Southeast Asia*. Retrieved from https://www.aboutamazon.com/southeast-asia
+
+10. Lazada Group. (2023). *About Lazada*. Retrieved from https://www.lazada.com/about
+
+11. Sea Limited. (2023). *About Shopee*. Retrieved from https://www.sea.com/about
+
+12. Sea Limited. (2023). *Annual Report 2023*. Retrieved from https://www.sea.com/investor/annual-reports
+
+13. Shopee. (2023). *Customer Feedback and Reviews*. Retrieved from https://shopee.sg/customer-feedback
+
+14. Shopee. (2023). *Our Values*. Retrieved from https://careers.shopee.sg/values
+
+15. Shopee. (2023). *Shopee’s Market Segmentation*. Retrieved from https://shopee.sg/market-segmentation
+
+16. Statista. (2024). *Global e-commerce market size 2024*. Retrieved from https://www.statista.com/statistics/379046/worldwide-retail-e-commerce-sales/
+
+
 ---
 
 
