@@ -42,11 +42,11 @@ By addressing these areas, Shopee can enhance its operational efficiency, improv
 
 ### 5. **Sellers/Customer Service Teams**  
    - **Needs**: Efficient inventory management, up-to-date order tracking and delivery status information, accurate product details, and quick response times are essential for optimizing operations and enhancing customer satisfaction.
-   - **Success Criteria**: Strategic recommendations on high-value segments, along with quantified benefits of proposed retention strategies, demonstrating clear impact on long-term profitability.
 
 ### 6. **Customers**  
    - **Needs**: High product availability, fast delivery, reliable support, and easy return options are key to providing a seamless and satisfying customer experience.
 ## Success criteria for the project
+Subgroup B: We are able to correctly identify the more impactful issues that occur throughout the supply chain using our datasets, and thereafter reduce the impacts of these bottlenecks by providing effective recommendations that target these specific issues. 
 
 ## Company and industry analysis
 
