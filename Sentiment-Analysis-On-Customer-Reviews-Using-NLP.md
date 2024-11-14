@@ -1,0 +1,31 @@
+This optional deliverable demonstrates how Natural Language Processing (NLP) can be applied to analyze customer reviews for the Alexa product. Customer reviews are invaluable sources of feedback that can guide product enhancements, improve customer service, and shape effective marketing strategies. By performing sentiment analysis and exploring common themes within this feedback, this analysis aims to understand customer satisfaction levels and uncover recurring issues or suggestions.
+
+We began by classifying each review as Positive, Mixed, or Negative, based on the customer’s rating score:
+●	Ratings of 4 and 5 are categorized as "Positive."
+●	Ratings of 1 and 2 are classified as "Negative."
+●	Ratings of 3 are considered "Mixed."
+
+This initial classification based on rating scores provides a quick overview of customer sentiment, offering insights into the overall mood toward the Alexa product. Visualizations of rating-based sentiment enable us to observe general satisfaction trends and set a baseline for further analysis.
+
+ 
+To gain a more refined understanding, we implemented a True Sentiment Analysis using VADER (Valence Aware Dictionary and sEntiment Reasoner), a pre-trained NLP tool specifically designed for sentiment analysis. The VADER model calculates a "true sentiment score" for each review text, capturing nuances such as sarcasm or mixed emotions that may not align with the rating score alone.
+This True Sentiment Score ranges from negative to positive, providing a more objective measurement of sentiment. Here’s how the true sentiment analysis was conducted:
+●	Sentiment Calculation: Each review text was processed by VADER to generate a sentiment score.
+●	Classification Adjustment: If either the rating-based sentiment or the true sentiment score was negative, we classified the review as negative; otherwise, it was classified as positive.
+ 
+This refined sentiment classification captures subtle discrepancies between the rating and the written sentiment, helping to identify cases where the text sentiment conflicts with the rating. For example, one review read, “The outlet does not work with it. Was disappointed in that,” yet had a high rating, indicating that the sentiment in the text was misaligned with the rating score. This discrepancy suggests that ratings alone may not always reflect customer sentiment accurately. By identifying such mismatches, true sentiment analysis can help:
+●	Improve Sentiment Accuracy: Detect and correct cases where ratings may inaccurately reflect the written sentiment.
+●	Identify Customer Frustrations: Pinpoint instances of underlying dissatisfaction that might otherwise go unnoticed.
+●	Provide Richer Feedback Insights: Enable a deeper, more contextually aware understanding of customer feedback.
+
+To further enhance the insights, we examined the content of negative and mixed reviews to identify common issues or frequently mentioned themes. This analysis involved:
+●	Filtering with Custom Stop Words and N-Grams: This step ensured that only meaningful terms appeared in the analysis, filtering out generic words and phrases.
+●	Word Cloud Visualization: By visualizing key phrases in a word cloud, we highlighted frequently mentioned issues.
+ 
+For instance, one of the most common phrases observed was "sound quality," which suggests that sound quality of Alexa could be a significant area of concern for customers. This insight has direct implications for product development, as it allows product teams to:
+●	Target Specific Pain Points: By identifying common complaints or praised features, companies can focus on improving areas such as sound quality that directly impact the customer experience, driving higher satisfaction and loyalty.
+●	Prioritize Development Efforts: Feedback from sentiment analysis highlights which aspects of a product are most important to customers. This allows product teams to prioritize high-impact improvements and address the most commonly cited issues first to maximize the impact on customer experience.
+●	Drive Competitive Advantage: Sentiment analysis offers a data-driven approach to staying attuned to market needs and responding swiftly. By continuously monitoring customer sentiment, companies can adapt to changes in customer expectations faster than competitors, strengthening their position in the market.
+
+In conclusion, implementing sentiment analysis on customer reviews offers significant business advantages, particularly in understanding and responding to customer needs effectively and at a scale. By automating the analysis of vast amounts of unstructured feedback, businesses gain insights into customer satisfaction, recurring issues, and emerging trends. 
+
