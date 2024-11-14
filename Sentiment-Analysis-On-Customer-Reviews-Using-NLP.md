@@ -31,7 +31,7 @@ To further enhance the insights, we examined the content of negative reviews to 
 * Filtering with Custom Stop Words and N-Grams: This step ensured that only meaningful terms appeared in the analysis, filtering out generic words and phrases.
 * Word Cloud Visualization: By visualizing key phrases in a word cloud, we highlighted frequently mentioned issues.
 
-## Using Bigrams and Trigrams
+### Using Bigrams and Trigrams
 Bigrams and trigrams reveal common phrases rather than single words
  
 For instance, one of the most common phrases observed was "sound quality," which suggests that sound quality of Alexa could be a significant area of concern for customers. This insight has direct implications for product development, as it allows product teams to:
