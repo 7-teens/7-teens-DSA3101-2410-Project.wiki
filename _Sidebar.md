@@ -111,5 +111,5 @@
 ](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/14:-Appendices#technical-explanations-or-proofs-if-necessary)
 
 [15: Optional Deliverable](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/15.-Optional-Deliverable)
-* [Chatbot](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/Optional-Deliverable#Chatbot)
+* [Chatbot](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/ShopEase:-An-Intelligent-E%E2%80%90Commerce-Chatbot-for-Real%E2%80%90Time-Shopping-Assistance-and-Customer-Engagement)
 * [Dashboard](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/Optional-Deliverable#Dashboard)
