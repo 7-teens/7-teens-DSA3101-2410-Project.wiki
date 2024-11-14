@@ -19,15 +19,24 @@ The primary business problem for Shopee is maximizing revenue while staying rele
 4. **Implementing Dynamic Pricing:** Competitive pricing is a key factor in attracting and retaining customers. Shopee must analyze price elasticity and develop dynamic pricing models that adjust prices based on demand, competition, and other market factors to maximize revenue.
 
 5. **Streamlining Supply Chain Operations:** A well-functioning supply chain is critical for timely order fulfillment and customer satisfaction. Shopee needs to identify and address bottlenecks in its supply chain, optimize supplier performance, and enhance order fulfillment processes to reduce delivery times and costs.
-An e-commerce supply chain encompasses a series of logistics processes essential for operating an online store. The process of all the stages, from start to finish (i.e left to right), can be visualised as follows:
-![image](https://github.com/user-attachments/assets/315e4e94-7b84-41f5-8623-4cf3037e4a06)
-Goods and products would be flowing across the supply chain from suppliers (or sellers) to customers. Between every stage, information is exchanged along the way, due to the nature of an online business. This brings us to one of the main goals of an e-commerce business - maintaining an efficient supply chain to deliver quality service and products to customers that minimizes costs.
-Since the supply chain consists of many stages that are interdependent on each other, with each stage having its own potential issues, it can be difficult and complex for all stages to work in sync. 
-An example is that suppose we have a Product X that is high in demand and many customers have ordered X. However, in ‘inventory management’, demand for X is not forecasted accurately, and is thus understocked. This causes issues in ‘order management’, whereby the system is not able to fulfill customer’s orders. Also, for ‘returns & reverse logistics’, customers who experience long delays may then cancel orders or request returns, leading to strains on ‘customer service’ for post-purchase.
-From the above example, we can see how issues in one stage can easily snowball to others, thus creating a more complex problem to be solved. When one or more stages have issues, it is likely that it will also cause further issues in other stages. 
-In recent years, one stage from the supply chain process is becoming increasingly concerning — ‘Returns & Reverse Logistics’. In 2020 alone, customers returned products worth a whopping $428 billion dollars (over 10% of the total retail sales), and ecommerce return rates increased by 70%, compared to 2019 (Wilson, 2023). 
-Also, research shows that return processing can consume anywhere from 20% to 65% of the product’s initial value, which can significantly impact a retailer’s expenses as they incur costs for shipping, restocking and often a reduced resale value for returned items (Bleich, 2024). This makes cost control in this area highly essential for maintaining profitability and thus maximizing revenue for ecommerce businesses.
-This highlights the need to optimize the supply chain to make it not only more cost-efficient but also faster, ensuring quicker delivery times and lower operational costs. It is critical to the overarching goal of maximising revenue by reducing costs and unnecessary expenses.
+
+> An e-commerce supply chain encompasses a series of logistics processes essential for operating an online store. The process of all the stages, from start to finish (i.e left to right), can be visualised as follows:
+
+> ![image](https://github.com/user-attachments/assets/315e4e94-7b84-41f5-8623-4cf3037e4a06)
+
+> Goods and products would be flowing across the supply chain from suppliers (or sellers) to customers. Between every stage, information is exchanged along the way, due to the nature of an online business. This brings us to one of the main goals of an e-commerce business - maintaining an efficient supply chain to deliver quality service and products to customers that minimizes costs.
+
+> Since the supply chain consists of many stages that are interdependent on each other, with each stage having its own potential issues, it can be difficult and complex for all stages to work in sync. 
+
+> An example is that suppose we have a Product X that is high in demand and many customers have ordered X. However, in ‘inventory management’, demand for X is not forecasted accurately, and is thus understocked. This causes issues in ‘order management’, whereby the system is not able to fulfill customer’s orders. Also, for ‘returns & reverse logistics’, customers who experience long delays may then cancel orders or request returns, leading to strains on ‘customer service’ for post-purchase.
+
+> From the above example, we can see how issues in one stage can easily snowball to others, thus creating a more complex problem to be solved. When one or more stages have issues, it is likely that it will also cause further issues in other stages. 
+
+> In recent years, one stage from the supply chain process is becoming increasingly concerning — ‘Returns & Reverse Logistics’. In 2020 alone, customers returned products worth a whopping $428 billion dollars (over 10% of the total retail sales), and ecommerce return rates increased by 70%, compared to 2019 (Wilson, 2023). 
+
+> Also, research shows that return processing can consume anywhere from 20% to 65% of the product’s initial value, which can significantly impact a retailer’s expenses as they incur costs for shipping, restocking and often a reduced resale value for returned items (Bleich, 2024). This makes cost control in this area highly essential for maintaining profitability and thus maximizing revenue for ecommerce businesses.
+
+> This highlights the need to optimize the supply chain to make it not only more cost-efficient but also faster, ensuring quicker delivery times and lower operational costs. It is critical to the overarching goal of maximising revenue by reducing costs and unnecessary expenses.
 
 By addressing these areas, Shopee can enhance its operational efficiency, improve customer satisfaction, and ultimately maximize its revenue. Staying relevant in the competitive e-commerce market requires continuous innovation and data-driven decision-making to adapt to changing consumer demands and market conditions, which is what our project aims to help Shopee Singapore achieve. 
 
