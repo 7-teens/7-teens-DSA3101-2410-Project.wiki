@@ -67,4 +67,32 @@ In today’s competitive e-commerce landscape, understanding and responding to c
      - **Loyalty Bonuses for At-Risk Customers**: Provide additional points, free shipping, or small rewards for customers who have not engaged in a certain period, offering a timely incentive to re-engage.
    - **Expected Outcome**: Predictive analytics allow for early intervention, helping to retain at-risk customers and lower churn rates. A proactive engagement approach bolsters retention, contributing to a steady increase in CLV across all customer segments.
 
+## 8. **Maximize ROI with KOL and Social Media Investments**
+   - **Objective**: Increase Shopee’s brand engagement and conversion rates by focusing on high-ROI marketing channels.
+   - **Rationale**: KOL and Social Media have demonstrated superior ROI and CTR, making them the most effective for broader brand reach and engagement.
+   - **Action**:
+     - **Increase Budget Allocation**: Prioritize higher budgets for KOL and Social Media campaigns, especially around key promotional periods like Mega Sales.
+     - **Enhance KOL and Social Media Marketing**: Expand advertisements to more Social Media platforms and launch monthly influencer-led campaigns on social media or co-create branded content with key influencers to promote high-value campaigns to strengthen customer loyalty.
+   - **Expected Outcome**: Higher budget allocation to these channels should amplify brand visibility and conversions, directly impacting sales performance and customer acquisition.
+
+
+## 9. **Enhance AOV through Targeted Promotions on Livestream Exclusives and Mega Sales**
+   - **Objective**: Boost Average Order Value (AOV) by optimizing promotional strategies for high-value campaigns.
+   - **Rationale**: Livestream Exclusives and Mega Sales contribute to exceptionally high AOV, suggesting strong customer interest in these offerings.
+   - **Action**:
+     - **Optimize Livestream Content and Offers**: Host exclusive livestream events with limited-time, high-value deals featuring top-selling products that encourage impulse buying. Use influencers or popular hosts to engage viewers and highlight product benefits in real-time, which increases trust and can drive higher sales.
+     - **Amplify Mega Sales with Premium Bundling Options**: Design premium bundles specifically for Mega Sales events, combining complementary products that appeal to customers seeking value for larger purchases. Dynamic pricing or tiered discounting can be used within Mega Sales to encourage customers to add more items to their cart to reach the next discount level. Offering additional incentives like free shipping or loyalty points for higher spending tiers, making larger purchases more appealing.
+     - **Targeted SMS and Email Campaigns for Pre-Event Hype**: Leverage SMS and email to build anticipation for Livestream Exclusives and Mega Sales. Send reminders leading up to these events, emphasizing limited-time offers or exclusive deals. Personalize communications based on customer preferences, recommending relevant high-value products or bundles to increase AOV.
+   - **Expected Outcome**: This strategy should drive larger transactions and maximize revenue per purchase, especially during campaign peaks for Shopee's top performing campaigns, further enhancing Shopee’s revenue.
+
+## 10. **Optimize Low-ROI Channels for Strategic, High-AOV Transactions**
+   - **Objective**: Use SMS, Website, and Email for high-value, targeted promotions instead of routine marketing.
+   - **Rationale**: While these channels have a lower ROI, they contribute to high AOV for specific campaigns like Bundle Promotions and Livestream Exclusives.
+   - **Action**:
+     - **Selective Usage**: Limit SMS and email to high-AOV campaigns for those channels such as Livestream Exclusives, Bundle Promotions, and Mega Sales.
+     - **Strategic Timing**: Use these channels to deliver exclusive, time-sensitive offers, encouraging customers to make larger purchases.
+     - **Pre-Announce Key Events**: Send email or SMS notifications ahead of livestreams or bundle offers to build anticipation.
+   - **Expected Outcome**: This approach could help to maximise the unique strengths of SMS, Website, and Email, driving high-value transactions without overextending the budget, potentially improving the ROI of these channels.
+
+
 # Subgroup B: Strategies for Effective Inventory Management and Optimal Pricing
