@@ -104,14 +104,18 @@ To enhance our supply chain efficiency by reducing delivery times and minimizing
 1. Automated 24/7 Chatbot: Reduce seller response times to common inquiries, providing immediate customer support and allowing sellers to focus on complex questions.
 
 ### Return-to-Stock Optimization
-Existing Infrastructure and Procedures
+
+1. Existing Infrastructure and Procedures
+
 We currently have several systems and processes in place that efficiently manage returns and support customer satisfaction. Key components of our current infrastructure include:
-Return Processing: Our Singapore fulfilment center quickly manages returned products, providing a smooth experience for customers and supporting efficient restocking.
-Condition Assessment: A standardized checklist allows us to assess the condition and usability of returned items, ensuring that they meet quality standards for resale. This process ensures that only products in acceptable condition are offered as resale options.
-Return to Seller: Protocols are in place to return non-resalable items to overseas sellers after the condition assessment, including dispute resolution procedures to handle any discrepancies.
+* Return Processing: Our Singapore fulfilment center quickly manages returned products, providing a smooth experience for customers and supporting efficient restocking.
+* Condition Assessment: A standardized checklist allows us to assess the condition and usability of returned items, ensuring that they meet quality standards for resale. This process ensures that only products in acceptable condition are offered as resale options.
+* Return to Seller: Protocols are in place to return non-resalable items to overseas sellers after the condition assessment, including dispute resolution procedures to handle any discrepancies.
+
 This infrastructure provides a solid foundation for expanding into local storage and optimized fulfillment of returned items.
 Proposed Optimization
-To reduce delivery times and optimize fulfillment, we propose a optimization strategy that repurposes returned products as local inventory in our Singapore fulfillment center. This approach allows us to fulfill new orders quickly and cost-effectively by utilizing locally available returned items. Overseas sellers will be able to store returned products at our Singapore fulfillment center. This strategy will allow us to:
+
+1. To reduce delivery times and optimize fulfillment, we propose a optimization strategy that repurposes returned products as local inventory in our Singapore fulfillment center. This approach allows us to fulfill new orders quickly and cost-effectively by utilizing locally available returned items. Overseas sellers will be able to store returned products at our Singapore fulfillment center. This strategy will allow us to:
 Localize Inventory for Faster Fulfillment: Returned products in good condition are stored as local stock, allowing us to fulfill new orders directly from Singapore. This reduces reliance on international shipping, resulting in significantly shorter delivery times.
 Reduce Costs on Overseas Shipping: By repurposing returned items as local inventory, we can reduce costs associated with overseas shipping and customs fees, creating an additional financial benefit to offset storage expenses.
 This storage approach is especially beneficial for high-demand and frequently returned products, as it allows us to quickly meet customer demand with locally available stock 
