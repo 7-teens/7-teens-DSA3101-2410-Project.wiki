@@ -1,10 +1,14 @@
 ## Data cleaning processes
 
 ## Feature engineering techniques
-### 1. Outlier Detection and Treatment
 
-**Data Cleaning for products_cleaned dataset:**
-We want to clean the products_cleaned dataset so that we can make use of the products sold on Shopee to generate synthetic data for our sales dataset.
+## Data Simulation
+This section details the process of generating synthetic data to simulate the performance of different marketing channels, campaigns and sales for Shopee. The aim is to attempt to create a realistic dataset that can be used for our analysis, enabling us to have a better understanding of the effectiveness of various marketing strategies and campaigns.
+
+### Step 1: Outlier detection and treatment
+
+**Data Cleaning for products dataset:**
+We want to clean the products dataset so that we can make use of the products sold on Shopee to generate synthetic data for our sales dataset.
 
 ```
 # Define the list of phrases to filter out in the title column
@@ -13,11 +17,11 @@ pattern = '|'.join(filter_phrases)
 
 # Filter the DataFrame to exclude rows with titles containing specified phrases and total_sold == 0
 # Filter the DataFrame to exclude rows with specified phrases in 'title', 'total_sold' equal to 0, and 'price_actual' outside the 1 to 10000 range
-products_cleaned = products_cleaned[
-    ~products_cleaned['title'].str.contains(pattern, case=False, na=False) &
-    (products_cleaned['total_sold'] != 0) &
-    (products_cleaned['price_actual'] >= 1) &
-    (products_cleaned['price_actual'] <= 10000)
+products = products[
+    ~products['title'].str.contains(pattern, case=False, na=False) &
+    (products['total_sold'] != 0) &
+    (products['price_actual'] >= 1) &
+    (products['price_actual'] <= 10000)
 ]
 ```
 
@@ -27,8 +31,8 @@ products_cleaned = products_cleaned[
 
 * We also observe that there are two products with unusually high prices (> 0,000), but the title does not match the filtered phrases. So we manually removed them so that those values will not skew the data.
 
-**Data preparation for customer_SG_only dataset:**
-This is done to connect the customer_SG_only dataset to other datasets like the synthetic_campaign_data dataset. 
+**Data preparation for customers_sg dataset:**
+This is done to connect the customers_sg dataset to other datasets like the synthetic_campaign_data dataset. 
 ```
 # Remove duplicated customer_id entries, keeping the first occurrence
 customers_df = customers_df.drop_duplicates(subset='customer_id', keep='first').copy()
@@ -45,12 +49,9 @@ customers_df.to_csv('customer_data.csv', index=False)
 * Removed duplicate customer_id entries, keeping the first occurrence.
 * Used ‘last_checkout_day’ to generate the ‘target_audience’ column: To see if the customer is a new customer or a returning customer.
 
-## Data Simulation
-This section details the process of generating synthetic data to simulate the performance of different marketing channels, campaigns and sales for Shopee. The aim is to attempt to create a realistic dataset that can be used for our analysis, enabling us to have a better understanding of the effectiveness of various marketing strategies and campaigns.
 
-### Preparing synthetic dataset for marketing channels
-## **Marketing Channel Data frame:**
-### Setup and Initialization
+### Step 2: Preparing synthetic dataset for marketing channels
+### **Marketing Channel Data frame:**
 
 ```
 np.random.seed(42)
@@ -60,7 +61,7 @@ marketing_channels = ['Email', 'Social Media', 'In-App', 'Website', 'SMS', 'KOL'
 
 * The simulation begins by setting a random seed to ensure reproducibility. A total of 100,000 rows is created for the marketing dataset. Six marketing channels are considered: Email, Social Media, In-App, Website, SMS and KOL (Key Opinion Leaders).
 
-### Defining Sales Dates
+**1. Defining Sales Dates**
 ```# Define Shopee sales dates
 mega_sales_dates = pd.to_datetime(['2019-01-01', '2019-02-02', '2019-03-03', '2019-04-04', '2019-05-05',
                                     '2019-06-06', '2019-07-07', '2019-08-08', '2019-09-09', '2019-10-10',
@@ -80,7 +81,7 @@ medium_sales = pd.to_datetime(['2019-06-06', '2019-09-09'])
 * Specific dates are categorised as high-sales events (eg. 11.11 Singles' Day and Christmas) and medium-sales events are identified.
 
 
-### Pre-Sale Marketing Build-Up
+**2. Pre-Sale Marketing Build-Up**
 ```
 # Build up marketing starting 7 days before sales, with increasing priority as the sale day approaches
 days_before_sales = []
@@ -92,21 +93,21 @@ for sale_date in high_sales:
 
 * This loop calculates the 7 days leading up to each high-sales date, creating a list (`days_before_sales`) of dates that will be prioritised for marketing efforts. These dates are derived by subtracting a range of days (from 1 to 7) from each high-sales date. This results in higher marketing exposure on days immediately before sales days.
 
-### Define Mid-Month Days
+**3. Define Mid-Month Days**
 ```mid_month_days = pd.to_datetime(['2019-' + str(month).zfill(2) + '-15' for month in range(1, 13)] +
                                 ['2019-' + str(month).zfill(2) + '-25' for month in range(1, 13)])
 ```
 
 * This block creates a list of the 15th and 25th days of each month in 2019, which may be considered relevant dates for mid-month promotions or marketing activities.
 
-### Generate All Dates in 2019
+**4. Generate All Dates in 2019**
 ```
 dates = pd.date_range(start='2019-01-01', end='2019-12-31', freq='D').to_list()
 ```
 
 * This line generates a complete list of all dates in 2019, using a daily frequency, to establish a full timeline for analysis.
 
-### Define Base Probabilities
+**5. Define Base Probabilities**
 ```# Base probabilities (low for regular dates)
 base_prob = 1 / len(dates)
 probabilities = np.full(len(dates), base_prob)
@@ -114,7 +115,7 @@ probabilities = np.full(len(dates), base_prob)
 
 * The base probability is set for regular days, calculated as the reciprocal of the total number of dates. An array of probabilities is created, where each date starts with an equal likelihood of being selected.
 
-### Adjust probabilities for sale day periods
+**6. Adjust probabilities for sale day periods**
 ```
 # Adjust probabilities for sale days and periods
 for i, date in enumerate(dates):
@@ -145,7 +146,7 @@ for i, date in enumerate(dates):
   * Moderate probabilities are assigned to mid-month days and seasonal sale dates.
   * Regular dates have lower probabilities, attempting to reflect standard marketing efforts.
 
-### Normalise Probabilities & Sampling Marketing Dates
+**7. Normalise Probabilities & Sampling Marketing Dates**
 ```
 probabilities /= probabilities.sum()
 marketing_dates = np.random.choice(dates, size=num_rows_marketing, p=probabilities)
@@ -155,7 +156,7 @@ marketing_dates = np.random.choice(dates, size=num_rows_marketing, p=probabiliti
 * Finally, the code samples a set number of marketing dates (`num_rows_marketing`) from the complete list of dates. The sampling uses the adjusted probabilities, ensuring that marketing activities are more likely to occur on important dates as defined earlier.
 
 
-### Channel Expenditure Simulation
+**8. Channel Expenditure Simulation**
 Based on Shopee Revenue and Usage Statistics, Shopee spent an estimated 500 million USD on marketing in Southeast Asia (Curry D., 2024). This expenditure is then roughly distributed across different SEA countries using an estimated proportion. We then obtained an estimated amount Shopee Singapore spent on marketing.  
 ```
 # Given Shopee spent an estimated US$500 million on marketing spend in SEA
@@ -167,7 +168,7 @@ sg_shopee_spend = total_shopee_spend * sg_share
 * Singapore Market Share: A market share of 4% (sg_share) is defined, representing Shopee Singapore’s portion of the total marketing budget.
 * Singapore Marketing Spend: The code calculates Shopee’s marketing spend specifically for Singapore by multiplying the total spend by the market share, resulting in sg_shopee_spend.
 
-### Channel Proportions and Expenditure
+**9. Channel Proportions and Expenditure**
 ```
 # Simulate Shopee's marketing channel proportions
 channel_proportions = {
@@ -187,7 +188,7 @@ total_expenditures = {channel: sg_shopee_spend * proportion for channel, proport
 
 * Total Expenditures Calculation: This line calculates the total expenditure for each marketing channel by multiplying Shopee’s spend in Singapore by the proportion allocated to each channel. The result is stored in a dictionary called `total_expenditures`.
 
-### Defining Marketing Weights for Different Sales Period
+**10. Defining Marketing Weights for Different Sales Period**
 ```
 # Simulate for pre-sale days - higher for social media and KOL as these channels are likely to have more marketing pre-sale
 pre_sale_channel_weights = {
@@ -213,7 +214,7 @@ Different channel weights are applied for pre-sale and sale days:
 * Pre-sale days are simulated to have higher focus on Social Media and KOL marketing channels.
 * Similar to pre-sale, this defines the channel weights specifically for the actual sale days, with a higher emphasis on In-App marketing.
 
-### Channel Selection for Marketing Dates
+**11. Channel Selection for Marketing Dates**
 ```
 channels = []
 for date in marketing_dates:
@@ -234,13 +235,13 @@ for date in marketing_dates:
 * Regular Days: On other dates, it defaults to the standard channel proportions.
 The selected channels are appended to the channels list for further analysis.
 
-### Creating the Marketing DataFrame
+**12. Creating the Marketing DataFrame**
 ```
 marketing_df = pd.DataFrame({'channel_name': channels})
 ```
 A Pandas DataFrame (marketing_df) is created with a single column containing the selected marketing channels for each date, setting the stage for further calculations.
 
-### Distributing Expenditure with Random Variation
+**13. Distributing Expenditure with Random Variation**
 ```
 # We want to calculate the total expenditure per channel
 channel_counts = marketing_df['channel_name'].value_counts().to_dict()
@@ -260,7 +261,7 @@ marketing_df['channel_expenditure'] = marketing_df['channel_name'].apply(spread_
 * A random variation between -20% and +20% is applied to this expenditure to simulate realistic fluctuations in spending.
 
 
-### Visitor and Conversion Rate Simulation
+**14. Visitor and Conversion Rate Simulation**
 ```
 visitor_multipliers = {
     'Email': np.random.uniform(2, 4),
@@ -293,7 +294,8 @@ conversion_rate_list = np.array([
 * Visitor Calculation: This list comprehension calculates the number of visitors generated for each marketing activity by multiplying the channel expenditure by its corresponding visitor multiplier, rounding the results for a realistic count.
 * Conversion Rates: The code sets up a dictionary with simulated conversion rates for each channel within specific ranges, reflecting how effectively each channel converts visitors into customers. While exact Shopee conversion rate figures for their marketing channels are not publicly available, we refer to average e-commerce conversion rates by marketing channels (Invesp.) to simulate specific scenarios that Shopee may experience.
 
-### Sales Calculation
+**15. Sales Calculation**
+
 Calculating sales generated based on visitors and conversion rates:
 ```
 sales_generated = np.round(visitors * conversion_rate_list, 0)
@@ -302,7 +304,7 @@ conversion_rate_calc = (sales_generated / visitors) * 100
 ```
 * Sales Calculation: The code calculates sales generated by multiplying the number of visitors by their respective conversion rates. The results are rounded to ensure they are whole numbers. If the calculated sales are zero, it sets the sales to one to avoid issues with zero sales. Conversion rate is then calculated again to ensure consistency.
 
-### AOV by Channel
+**16. AOV by Channel**
 ```
 # Average Order Value - overall for Shopee is around $15-$25
 aov_list = [
@@ -317,7 +319,7 @@ aov_list = [
 ```
 AOV Simulation: This block generates an AOV for each channel, using different ranges for each channel type. AOV reflects the average amount spent per transaction and is crucial for calculating total revenue.
 
-### Total Revenue Calculation
+**17. Total Revenue Calculation**
 ```
 # Calculate Total Revenue based on sales and AOV, but ensure that revenue is > expenditure for realism
 total_revenue = []
@@ -337,7 +339,7 @@ for i in range(num_rows_marketing):
 * Revenue Adjustment for Realism: If the calculated revenue is less than or equal to the expenditure, the code ensures that the revenue reflects a more realistic scenario by setting it to a value between 10% and 30% above the expenditure. This adjustment maintains a realistic business model where revenue should generally exceed expenditure.
 * Append Revenue: The final revenue amount is rounded to two decimal places and added to the `total_revenue` list for later analysis.
 
-### Click-Through Rate (CTR) Simulation
+**18. Click-Through Rate (CTR) Simulation**
 ```
 # We want to simulate the CTR for each marketing channel based on average E-commerce CTR scenarios
 click_through_rate = [
@@ -360,7 +362,7 @@ click_through_rate = [
   * Website Ads: 0.5% to 1%
 This simulation is made to reflect average e-commerce CTR scenarios, providing a realistic measure of how effectively each channel engages users. While exact Shopee CTR figures are not publicly available, we refer to average e-commerce CTR in 2022 (Converted.) to simulate specific scenarios that Shopee may experience. 
 
-### Bounce Rates Simulation
+**19. Bounce Rates Simulation**
 ```
 # We want to simulate the Bounce rates for each marketing channel based on average E-commerce bounce rates scenarios
 bounce_rate = [
@@ -383,7 +385,7 @@ bounce_rate = [
   * Website Ads: 55% to 65%
 The bounce rate is an important metric in e-commerce, indicating the percentage of visitors who leave a page without engaging. This simulation is made to reflect average e-commerce bounce rates scenarios. Bounce rates help to provide insights into potential customer retention and engagement challenges for each marketing channel. While exact Shopee bounce rate figures are not publicly available, we refer to average e-commerce bounce rates by marketing channels (Convertcart.) to simulate specific scenarios that Shopee may experience. Email and KOL marketing have lower bounce rates as they are often more targeted, and users are more engaged. Social Media marketing have higher bounce rates as users typically view the content and return to the app. Website marketing has the highest bounce rates due to their perception as clutter and intrusiveness. (Convertcart.)
 
-### Creation of Marketing DataFrame
+**20. Creation of final Marketing DataFrame**
 ```
 # Now we join the above columns to create our synthetic dataframe
 marketing_df = pd.DataFrame({
@@ -419,20 +421,15 @@ marketing_df['day'] = marketing_df['date'].dt.day_name()
 ```
 Day Name Extraction: A new column named day is added to the data frame, which extracts the day of the week from the date column using the dt.day_name() function. This can provide additional insights into the impact of marketing activities based on the day of the week.
 
-```
-marketing_df.to_csv('synthetic_marketing_data.csv', index=False)
-```
-CSV Export: The data frame is exported to a CSV file named synthetic_marketing_data.csv using the to_csv() method. The index=False argument ensures that the row indices are not included in the CSV file, resulting in a cleaner output.
 
-# **Campaign Data Frame**
-### Setup and Initialization
+### **Campaign Data Frame**
 ```
 np.random.seed(42)
 num_rows = 100000
 ```
 The simulation begins by setting a random seed to ensure reproducibility. A total of 100,000 rows is created for the marketing dataset. 
 
-### Generating Campaign Data
+**1. Generating Campaign Data**
 ```
 campaign_ids = [np.random.randint(1000000, 9999999) for _ in range(num_rows)]
 campaign_types = ['Flash Sale', 'Seasonal Sales', 'Bundle promotions', 'Mega Sales', 'Livestream Exclusive', 'Next Day Delivery']
@@ -443,7 +440,7 @@ campaign_costs = np.random.randint(1000, 10000, size=num_rows)
   * Six types of campaigns are predefined: Flash Sale, Seasonal Sales, Bundle Promotions, Mega Sales, Livestream Exclusive and Next Day Delivery.
 * Campaign Costs: Random integers representing campaign costs are generated, ranging from $1,000 to $10,000. Campaign cost is made to attempt to simulate real life campaign costs.
 
-### Session ID and Customer ID Generation
+**2. Session ID and Customer ID Generation**
 ```
 # Unique session ids
 unique_session_ids = np.random.choice(range(1, 999999), size=num_rows, replace=False)
@@ -457,7 +454,7 @@ customer_ids = np.random.choice(customers_df['customer_id'], size=num_rows, repl
 ```
 Customer IDs are sampled from the existing `customers_df` data frame, ensuring that datasets used for our project are connected. This simulates the allocation of campaigns to customers, allowing for repeat customers in the dataset.
 
-### Gender and Age Group Simulation
+**3. Gender and Age Group Simulation**
 ```
 # Generate gender & age columns for the customer
 gender = np.random.choice(['Male', 'Female'], size=num_rows)
@@ -468,9 +465,8 @@ age_group = np.random.choice(years, size=num_rows, p=age_group_probabilities)
 * Gender Distribution: Randomly assigns gender to each campaign entry.
 * Age Group Generation: A list of age groups is defined, and the age_group_probabilities array assigns varying probabilities for each age category, with a higher probability for the 25-34 years age group. The probability of age groups are defined to simulate actual age group distribution of Singapore online shoppers. Based on an article on Singapore's Online Shoppers 2019, more than a third of Singapore's online shoppers are aged between 25 and 34 (34.3%). This is followed by the 33-44 age group. them the 18-24 age group (Lim A., 2019).
 
-### Click-Through Rate (CTR) Simulation
+**4. Marketing Channel probabilities**
 ```
-# CTR
 marketing_channel_probabilities = {
     'In-App': [0.2, 0.80],
     'Social Media': [0.1, 0.9],
@@ -489,7 +485,6 @@ for channel in channels:
     click_prob = marketing_channel_probabilities[channel]
     is_click.append(np.random.choice([1, 0], p=click_prob))
 
-# Convert to a NumPy array
 is_click = np.array(is_click)
 ```
 * CTR Probabilities: A dictionary defines click-through rates for various marketing channels. Each channel has a probability of being clicked (1) or not clicked (0). For instance, ‘In-App’ has a 20% chance of a click and an 80% chance of no click.
@@ -498,7 +493,7 @@ is_click = np.array(is_click)
 
 Incorporating click probabilities into the synthetic dataset helps simulate the complexities of real marketing conditions, where not every interaction leads to a click. This realism enhances the validity of the dataset and the subsequent analyses, providing a more accurate picture of potential marketing performance.
 
-### Defining Key Sales Dates
+**5. Defining Key Sales Dates**
 ```
 mega_sales_dates = pd.to_datetime(['2019-01-01', '2019-02-02', '2019-03-03', '2019-04-04', '2019-05-05',
                                    '2019-06-06', '2019-07-07', '2019-08-08', '2019-09-09', '2019-10-10',
@@ -509,7 +504,7 @@ seasonal_sales_dates = pd.to_datetime(['2019-01-01', '2019-02-05', '2019-04-19',
                                        '2019-12-25', '2019-12-31'])
 ```
 
-### Campaign Start and End Dates Generations
+**6. Campaign Start and End Dates Generations**
 ```
 # Initialize lists for start and end dates
 start_dates = []
@@ -563,7 +558,7 @@ The probabilities assigned to each channel are based on expected user engagement
 
 Promotional Discounts: Two types of promotional discounts (percentage and fixed amount) are randomly assigned for each campaign. The corresponding discount values are generated based on the type of discount, with percentages ranging from 20% to 60% and fixed amounts between $2 and $20.
 
-### Creating the Campaign DataFrame
+**7. Creating the final Campaign DataFrame**
 ```
 campaign_df = pd.DataFrame({
     'campaign_id': campaign_ids,
@@ -595,7 +590,7 @@ campaign_df = pd.DataFrame({
   *  is_click: Indicates whether a click occurred on the campaign (binary value).
   *  customer_id: Customer IDs associated with each campaign entry.
 
-### Merging to get Target Audience Column
+**8. Merging to get Target Audience Column**
 ```
 # Merge to get target_audience column
 campaign_df = campaign_df.merge(customers_df[['customer_id', 'target_audience']], on='customer_id', how='left')
@@ -606,21 +601,15 @@ campaign_df['target_audience'].fillna('new customer', inplace=True)
 * The merge is performed on the customer_id column, and it uses a left join to ensure all campaign entries are retained.
 * ** Handling Missing Values:** After the merge, any missing values in the `target_audience` column are filled with the string 'new customer', indicating that customers without a specified audience type are considered new.
 
-### Exporting the Campaign DataFrame to CSV
-```
-campaign_df.to_csv('synthetic_campaign_data.csv', index=False)
-```
-CSV Export: The final data frame is exported to a CSV file named synthetic_campaign_data.csv. The index=False argument ensures that the row indices are not included in the CSV output, which keeps the file cleaner and easier to read.
 
-# **Shopee Sales Dataset**
-### Setup and Initialisation
+### **Shopee Sales Dataset**
 ```
 np.random.seed(42)
 num_rows = 100000
 ```
 The simulation begins by setting a random seed to ensure reproducibility. A total of 100,000 rows is created for the marketing dataset. 
 
-### Sales Data Initialisation
+**1. Sales Data Initialisation**
 ```
 target_categories = ['Home & Living', 'Health & Beauty', 'Mobile & Accessories']
 category_sales_prob = products_cleaned['main_category'].value_counts(normalize=True)
@@ -633,7 +622,7 @@ product_category_prob = product_category_prob / product_category_prob.sum()
 * Category Sales Probability: The probabilities for product categories are calculated based on the existing product dataset (`products_cleaned`), emphasizing the target categories by doubling their probabilities.
 * Normalized Probabilities: The probabilities are normalized to ensure they sum to one, allowing for proper sampling later.
 
-### Generating Order IDs and Session IDs
+**2. Generating Order IDs and Session IDs**
 ```
 order_id = [np.random.randint(100000, 10000000) for _ in range(num_rows)]
 unique_session_ids = campaign_df['session_id'].unique()
@@ -643,7 +632,7 @@ extended_session_ids = unique_session_ids[:100000]
 * Order IDs: Random integers are generated to represent unique order IDs for each sales transaction.
 * Session IDs: Unique session IDs are extracted from the `campaign_df` data frame, shuffled, and limited to the first 100,000 entries for use in the sales dataset.
 
-### Product and Customer ID Generation
+**3. Product and Customer ID Generation**
 ```
 duplicated_product_ids = np.random.choice(products_cleaned['product_id'], size=num_rows, replace=True, p=product_category_prob)
 duplicated_customer_ids = np.random.choice(campaign_df['customer_id'], size=num_rows, replace=True)
@@ -653,7 +642,7 @@ all_campaign_types = campaign_df['campaign_type'].unique().tolist() + ['Regular 
 * Duplicated Product IDs: Randomly selects product IDs from the existing `products_cleaned `dataset with probabilities based on the earlier calculated product category probabilities.
 * Duplicated Customer IDs: Randomly selects customer IDs from the `campaign_df `data frame, allowing for potential repeat customers in the sales dataset. This selection allows the simulation of multiple sales per customer, reflecting the reality that many customers will participate in multiple campaigns over time.
 
-### Campaign Type Assignment
+**4. Campaign Type Assignment**
 ```
 # Define probabilities for each campaign type, including 'Regular day'
 probabilities = [0.075, 0.075, 0.075, 0.4, 0.15, 0.15, 0.075]  # Ensure this matches the number of campaign types
@@ -670,7 +659,7 @@ probabilities = [0.075, 0.075, 0.075, 0.4, 0.15, 0.15, 0.075]  # Ensure this mat
 
 * Weighted Distribution: By assigning a higher probability to "Mega Sales," the simulation reflects the real-world marketing strategy where major events are emphasised due to their potential to drive significant sales. This distribution is key for accurately modelling the marketing landscape, as it highlights the campaigns that are likely to be prioritised by Shopee during high-traffic huge sales periods.
 
-### Random Selection of Campaign Types
+**5. Randomised Selection of Campaign Types**
 ```
 duplicated_campaign_types = np.random.choice(all_campaign_types, size=num_rows, p=probabilities)# Set is_campaign based on the campaign type
 ```
@@ -679,7 +668,7 @@ duplicated_campaign_types = np.random.choice(all_campaign_types, size=num_rows, 
   * The output duplicated_campaign_types is an array containing the campaign type assigned to each order in the sales dataset.
   * This approach allows the dataset to realistically reflect the distribution of campaign types that Shopee might run, providing a foundation for analyzing the effectiveness of each campaign type later on.
 
-### Generating the Is Campaign Flag
+**6. Generating the is_campaign flag**
 ```
 is_campaign = np.where(duplicated_campaign_types == 'Regular day', 0, 1)
 ```
@@ -694,7 +683,7 @@ This binary flag is crucial for subsequent analyses as it allows for the differe
   * The effectiveness of various campaigns in generating sales.
   * The impact of campaigns on overall revenue and customer engagement.
 
-### Merging Campaign and Product Data
+**7. Merging Campaign and Product Data**
 ```
 campaign_data = pd.DataFrame({
     'campaign_type': duplicated_campaign_types,
@@ -716,7 +705,7 @@ Columns selected from the `products_cleaned` dataset:
 * `title`: The product title.
 * `Stock`: The number of products available for sale.
 
-### Creating the Orders Data Frame
+**8. Creating the final Orders Data Frame**
 ```
 orders = pd.DataFrame({
     'order_id': order_id,
@@ -734,7 +723,7 @@ Orders Data Frame Creation: A new Data Frame named orders is created to store de
 * `is_campaign`: The binary flag indicating whether the order is part of a promotional campaign.
 * `campaign`: The type of campaign associated with the order.
 
-### Merging with (`product_df`) Product Information
+**9. Merging with (`product_df`) Product Information**
 ```
 orders = orders.merge(product_df, on='product_id', how='left')
 ```
@@ -742,7 +731,7 @@ Merging with Product Data: The `orders` data frame is merged with the `product_d
 * Left Join: The how='left' argument ensures that all entries in the orders data frame are retained, while only matching product details from `product_df` are added. This means that even if an order references a product that does not exist in `product_df`, it will still be included in the `orders` data frame, but without product details.
 * Result of Merge: After this operation, the `orders` data frame now includes additional columns from `product_df`, such as `main_category`, `price`, `total_sold`, `title`, and `Stock`, enriching the dataset with product-related information.
 
-### Merging with `campaign_df` 
+**10. Merging with `campaign_df`**
 ```
 orders = orders.merge(campaign_df[['session_id','customer_id', 'campaign_type', 'promotional_discount_type', 'gender']], on='session_id', how='left')
 orders['campaign'] = orders['campaign_type']
@@ -762,7 +751,7 @@ After joining with `campaign_df`, 'campaign' and 'campaign_type' columns contain
 * Updating the Campaign Column: The campaign column in orders is populated with the values from campaign_type for clarity.
 * Dropping the Campaign Type Column: The original campaign_type column is dropped from the orders DataFrame, as it is redundant now that its information has been transferred to the campaign column.
 
-### Defining Price Bins and Labels
+**11. Defining Price Bins and Labels**
 ```
 price_bins = [0, 20, 50, 100, 500, float('inf')]
 price_labels = ['Low', 'Mid-Low', 'Mid', 'Mid-High', 'High']
@@ -788,7 +777,7 @@ Importance of Price Range Categorisation:
 2. Targeted Marketing Strategies:
   * By understanding how products are distributed across price ranges, Shopee can tailor its marketing strategies. For example, if a significant number of sales come from the "Mid" price range, Shopee might focus on promotional campaigns for products in that segment.
 
-### Defining Sales Dates
+**12. Defining Sales Dates**
 Defining High-Priority Mega Sales Dates:
 ```
 high_priority_mega_sales_dates = ['2019-11-11', '2019-09-09', '2019-10-10', '2019-12-12']
@@ -820,7 +809,7 @@ early_december_dates = pd.date_range('2019-12-01', '2019-12-24').to_list()
 ```
 * Black Friday and dates leading up to Christmas may have the potential to drive sales as it is a period where people tend to spend more and purchase gifts for their loved ones. We prioritise these dates in order to make our dataset more realistic.
 
-### Consolidating Dates and their Probabilities
+**14. Consolidating Dates and their Probabilities**
 ```
 mega_sales_dates = pd.to_datetime(high_priority_mega_sales_dates + additional_mega_sales_dates)
 seasonal_sales_dates = pd.to_datetime(high_priority_seasonal_sales_dates + early_december_dates)
@@ -870,7 +859,7 @@ combined_probs = np.array(combined_probs) / sum(combined_probs)
 
 By capturing high-priority mega sales, seasonal sales, and regular days, the dataset is structured to reflect real-world e-commerce dynamics, allowing for meaningful analysis of sales patterns and marketing effectiveness. 
 
-### Assigning Order Times
+**13. Assigning Order Times**
 ```
 order_times = np.random.choice(all_dates, size=num_rows, p=combined_probs)
 # Assign generated order times to the 'order_time' column in the 'orders' DataFrame
@@ -883,7 +872,7 @@ orders['order_time'] = order_times
 Updating the data frame:
 * The generated order times are then assigned to a new column called `order_time` in the `orders` DataFrame. Each order will now have a corresponding date that reflects when it is believed to have been placed, mirroring real-world shopping behavior during sales events.
 
-### Assigning Discounts
+**15. Assigning Discounts**
 ```
 orders['discount'] = 0
 
@@ -958,30 +947,22 @@ The discounts are generated randomly within the specified ranges using `np.rando
   * A similar approach is taken to identify fixed amount discounts. The condition checks whether the `promotional_discount_type` is set to "Fixed Amount" and whether the order is part of a campaign.
   * For each order that qualifies, the maximum discount is calculated as the product's price minus one (to ensure the discount does not exceed the product price), and a random discount value between 1 and this maximum is assigned.
 
-### Exporting orders Data Frame to CSV
-```
-# Save the orders Data Frame to CSV
-orders.to_csv('shopee_sales_df.csv', index=False)
-```
-* This line of code saves the orders Data Frame (which contains the synthetic sales data) to a CSV file, making it easy to export the data for further analysis or sharing with other team members. Saving the data to CSV format is a common practice for handling large datasets, as it provides a simple and widely-compatible format that can be read by various tools (e.g., Excel, databases, data visualization software).
-
 
 ## SQL queries used for data transformation (with explanations)
 
-## SQL Queries for Subgroup A question 3: Evaluating the effectiveness of marketing channels and campaigns.
-### Use SQL for EDA
+### **SQL Queries for Marketing Channels and Campaigns dataset**
+
+### Using SQL for EDA on the Marketing DataFrame
 We want to conduct simple Exploratory Data Analysis to get a grasp of key patterns in our dataset.
 1. We query on the ROI of each marketing channel to determine ROI in terms of cost effectiveness
 2. We query on the total visitors and sales generated from each marketing channel to derive visitor-to-sales ratio to determine the effectiveness of each marketing channel in generating sales
 3. We query on the engagement rates, bounce rates, and CTR to determine engagement of each marketing channel
 
 ```
-## We create an SQL database to use SQL for EDA
+# We create an SQL database and save the DataFrame to an SQL table
 
 conn = sqlite3.connect('marketing_analysis.db')
 cursor = conn.cursor()
-
-## Save the DataFrame to an SQL table
 marketing_df.to_sql('marketing_data', conn, if_exists='replace', index=False)
 ```
 * Database Connection:
@@ -992,7 +973,7 @@ marketing_df.to_sql('marketing_data', conn, if_exists='replace', index=False)
   * `if_exists='replace'` ensures that if the table already exists, it will be replaced with the new data.
   * `index=False` prevents the index from being saved as an extra column in the SQL table.
 
-## First Query: Calculating ROI (Return on Investment) Based on Channel Expenditure and Revenue
+### First Query: Calculating ROI (Return on Investment) Based on Channel Expenditure and Revenue
 
 ```
 SELECT
@@ -1024,7 +1005,7 @@ print("\n")
 
 **Result:** This query provides the ROI for each marketing channel, which helps to assess the efficiency of marketing expenditures.
 
-## Second Query: Analysis of Visitors and Sales
+### Second Query: Analysis of Visitors and Sales
 
 ```
 SELECT
@@ -1058,7 +1039,7 @@ print("\n")
 
 **Result:** This query provides insights into the number of visitors and the conversion rate for each marketing channel, helping assess how effectively different channels turn traffic into sales.
 
-## Third Query: Analysis of Engagement Metrics (Conversion Rate, Bounce Rate, Click-Through Rate)
+### Third Query: Analysis of Engagement Metrics (Conversion Rate, Bounce Rate, Click-Through Rate)
 
 ```
 SELECT
@@ -1100,13 +1081,8 @@ Definitions:
 
 **Result:** This query helps to assess how effective each marketing channel is at converting visitors into customers, keeping them engaged, and encouraging interactions.
 
-### Key Insights from EDA
-1. KOL (290%) and Social Media (230%) have the highest ROI, indicating they are the most effective channels in generating revenue relative to their costs.
-2. Social Media attracts the highest number of visitors but has a lower conversion rate (4%) compared to KOL (6.8%).
-3. SMS has the lowest total visitors and the lowest visitors to sales rate, indicating the inefficiency of SMS as a marketing channel.
-4. KOL has the highest average conversion rate (6.8%) and the 2nd lowest bounce rate (40%), indicating relatively high engagement. Website, Social Media and In-App shows higher bounce rates, which may suggest that the content is not resonating well with recipients.
+**Putting together a `channel summary`**
 
-### Put together a `channel summary`
 1. Calculate total metrics per channel
 ```
 channel_summary = marketing_df.groupby('channel_name').agg({
@@ -1159,34 +1135,7 @@ We compute engagement metrics for each channel:
 * Bounce Rate: The average percentage of visitors who leave without further interaction.
 
 
-## For analysing the impact of various Promotional campaigns on sales
-### Listing out Aims of the different Campaigns: 
-1. Mega Campaigns (Eg. 9.9 Super Shopping Day, 10.10 Brands Festival, 11.11 Big Sale)
-* Increase sales: Create massive awareness and boost sales at a large scale within a short period of time.
-* Attract new customers through
-* Significant discounts and exclusive deals
-* Catchy jingles that usually go viral on social media platforms
-* Clear inventory: Many sellers use mega campaigns to sell off old inventory or slower-moving products at reduced prices.
-
-2. Flash Sales
-* Increase sales and Conversion Rates: Create urgency and increase conversion as Flash sales only occur for a limited time.
-* Increase traffic and engagement (Click-Through Rate): Frequent flash sales can drive users back to the app or website regularly, increasing the overall traffic to the platform.
-
-3. Next Day Delivery
-* Improve Customer Retention Rates: Enhance customer satisfaction by meeting the growing demand for fast and reliable shipping services.
-* Bundle Promotions
-* Increase Average Order Value (AOV): Bundling increases the total amount spent by a customer per order, which could contribute to higher revenue.
-* Improve Customer Retention Rate: Improve customer satisfaction by enhance the customers' perception of a good deal, leading to higher satisfaction and potentially repeat purchases.
-
-4. Livestream Exclusive
-* Increase sales: Limited-time offers or special discounts during live streams often lead to impulse purchases. Additionally, customers are more likely to discover new products through livestreams, especially when KOLs provide live reviews or endorsements.
-* Increase Conversion Rates and Customer Retention Rates : Livestreams allow sellers to showcase product quality and features in real-time, which helps in building consumer trust.
-
-5. Seasonal Sales
-* Increase sales: During special seasons, consumers are more inclined to spend, making these sales a perfect opportunity to boost revenues.
-* Increase AOV: Seasonal sales also encourage consumers to make more purchases in bulk.
-
-### Conducting EDA using SQL
+### Using SQL for EDA on Campaign DataFrame
 
 ```
 # Create an in-memory SQLite database
@@ -1196,7 +1145,7 @@ sales_df.to_sql('sales', conn, index=False, if_exists='replace')
 campaign_df.to_sql('campaigns', conn, index=False, if_exists='replace')
 ```
 
-### Writing DataFrames to SQL Tables:
+Writing DataFrames to SQL Tables:
 * `sales_df.to_sql('sales', conn, index=False, if_exists='replace')`:
   * This command takes the sales_df DataFrame and writes it into a table named `sales` in the SQLite database (conn).
   * `index=False`: This parameter ensures that the DataFrame’s index is not written to the database as a separate column. If index=True, it would include the DataFrame's index as a column in the SQL table.
@@ -1206,7 +1155,7 @@ campaign_df.to_sql('campaigns', conn, index=False, if_exists='replace')
   * Similarly, this command writes the `campaign_df` DataFrame to a table named `campaigns` in the SQLite database.
   * The same parameters are used here (`index=False and if_exists='replace'`), ensuring that the table is overwritten if it already exists.
 
-## First Query: Calculating AOV of each campaign
+### First Query: Calculating AOV of each campaign
 
 1. Campaign Sales CTE
 ```
@@ -1310,7 +1259,7 @@ aov_result_df = pd.read_sql_query(query_aov, conn)
 * Average Discount: Reflects how much of a discount was given on average across all orders in the campaign.
 * Unique Customers: Provides insight into how many distinct customers participated in the campaign.
 
-## Second Query: Evaluate total sales of each campaign by category
+### Second Query: Evaluate total sales of each campaign by category
 1. Individually Filtered Sales Data by Category (indiv_category CTE)
 ```
 WITH indiv_category AS (
@@ -1421,7 +1370,7 @@ Purpose of Query:
 * Unique Customers: The number of distinct customers who made purchases in each campaign and category.
 * AOV (Average Order Value): The average revenue generated per order in each category for each campaign.
 
-## Third Query: Breakdown of AOV by campaign and marketing channel
+### Third Query: Breakdown of AOV by campaign and marketing channel
 1. Filtered Campaign Sales Data (campaign_sales CTE)
 ```
 WITH campaign_sales AS (
