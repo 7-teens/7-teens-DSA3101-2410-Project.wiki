@@ -115,20 +115,25 @@ We currently have several systems and processes in place that efficiently manage
 This infrastructure provides a solid foundation for expanding into local storage and optimized fulfillment of returned items.
 Proposed Optimization
 
-2. To reduce delivery times and optimize fulfillment, we propose a optimization strategy that repurposes returned products as local inventory in our Singapore fulfillment center. This approach allows us to fulfill new orders quickly and cost-effectively by utilizing locally available returned items. Overseas sellers will be able to store returned products at our Singapore fulfillment center. This strategy will allow us to:
-Localize Inventory for Faster Fulfillment: Returned products in good condition are stored as local stock, allowing us to fulfill new orders directly from Singapore. This reduces reliance on international shipping, resulting in significantly shorter delivery times.
-Reduce Costs on Overseas Shipping: By repurposing returned items as local inventory, we can reduce costs associated with overseas shipping and customs fees, creating an additional financial benefit to offset storage expenses.
-This storage approach is especially beneficial for high-demand and frequently returned products, as it allows us to quickly meet customer demand with locally available stock 
+2. To reduce delivery times and optimize fulfillment, we propose a optimization strategy that repurposes returned products as local inventory in our Singapore fulfillment center. This approach allows us to fulfill new orders quickly and cost-effectively by utilizing locally available returned items. Overseas sellers will be able to store returned products at our Singapore fulfillment center. 
+
+This strategy will allow us to:
+* Localize Inventory for Faster Fulfillment: Returned products in good condition are stored as local stock, allowing us to fulfill new orders directly from Singapore. This reduces reliance on international shipping, resulting in significantly shorter delivery times.
+* Reduce Costs on Overseas Shipping: By repurposing returned items as local inventory, we can reduce costs associated with overseas shipping and customs fees, creating an additional financial benefit to offset storage expenses.
+
+This storage approach is especially beneficial for high-demand and frequently returned products, as it allows us to quickly meet customer demand with locally available stock.
+
 To maximize the benefit of local stock, we can also enhance the order fulfillment process with two specific features:
-Local Stock Badge: A “Local Stock” badge will be displayed on listings with returned items that are available for immediate domestic shipment. This badge will:
-Attract Customers Seeking Fast Delivery: Customers looking for quick fulfillment will be encouraged to choose locally stocked items.
-Increase Customer Trust: Local stock implies faster delivery and easier return processes,  which can boost confidence in the purchase.
-Promote Sustainability: By reducing the need for international shipments, this option supports our sustainability goals by lowering the carbon footprint.
-Streamlined Order Fulfillment Process: When a new order is placed, the system will automatically check for available returned items in the Singapore fulfillment center before sourcing from overseas. If a returned item is in stock locally:
-It will be shipped directly to the customer, reducing delivery times and eliminating international shipping fees.
-This automated process minimizes manual checks, ensuring efficient fulfillment 
+* Local Stock Badge: A “Local Stock” badge will be displayed on listings with returned items that are available for immediate domestic shipment. This badge will:
+* * Attract Customers Seeking Fast Delivery: Customers looking for quick fulfillment will be encouraged to choose locally stocked items.
+* * Increase Customer Trust: Local stock implies faster delivery and easier return processes,  which can boost confidence in the purchase.
+* * Promote Sustainability: By reducing the need for international shipments, this option supports our sustainability goals by lowering the carbon footprint.
+* Streamlined Order Fulfillment Process: When a new order is placed, the system will automatically check for available returned items in the Singapore fulfillment center before sourcing from overseas. If a returned item is in stock locally:
+* * It will be shipped directly to the customer, reducing delivery times and eliminating international shipping fees.
+* * This automated process minimizes manual checks, ensuring efficient fulfillment 
 and seamless integration with existing workflows.
-Expected Outcomes
+
+3. Expected Outcomes
 By integrating the storage and fulfillment processes into a single strategy, we can achieve:
 Faster Delivery Times: By fulfilling orders with local stock, we expect to reduce delivery times by an estimated 60-80% for these items, providing a significant improvement in customer experience.
 Reduced Return Rates: Faster delivery times are likely to reduce return rates. Currently, our data suggests that customers are more likely to return items if they experience long wait times. By minimizing these wait times, we can expect a drop in returns.
