@@ -24,12 +24,12 @@ In today’s competitive e-commerce landscape, understanding and responding to c
 
 ## 3. **Monthly Engagement Events for Ongoing Customer Interaction** *(Medium Priority)*
    - **Objective**: Establish a consistent, routine interaction for loyal customers, enhancing retention beyond sales peaks.
-   - **Rationale**: Data indicates a reliance on campaign spikes to drive engagement. Monthly mini-events can create regular touchpoints, making customers more likely to engage continuously rather than only during sales.
+   - **Rationale**: Data indicates a reliance on campaign spikes to drive engagement. Monthly mini-events can create regular touchpoints, making customers more likely to engage continuously rather than only during sales. This strategy can leverage marketing channels that support consistent interactions, such as Social Media, In-App, and SMS.
    - **Action**: Host a series of monthly mini-events that provide exclusive value for returning customers:
-     - **Flash Sales**: Regularly hold flash sales that are exclusive to loyalty members or high-frequency customers, offering them a reason to check in every month.
-     - **Double Points Days**: Once per month, offer a “Double Points” day to boost points accumulation, encouraging purchases on otherwise quiet periods.
-     - **Members-Only Specials**: Provide loyalty members with first access to new product lines or seasonal releases, adding an element of exclusivity to these monthly events.
-   - **Expected Outcome**: Monthly engagement events create consistent interaction, especially among high-engagement customers, improving retention rates and balancing CLV across months. The events reinforce brand loyalty, giving customers reasons to return outside of traditional campaigns.
+     - **Flash Sales**: Regularly hold flash sales that are exclusive to loyalty members or high-frequency customers, offering them a reason to check in every month. Use Social Media and In-App Notifications to drive awareness of these member-exclusive flash sales, increasing visibility among frequent users. Send SMS reminders to high-frequency customers a day before the flash sale, encouraging them to participate. 
+     - **Double Points Days**: Once per month, offer a “Double Points” day to boost points accumulation, encouraging purchases on otherwise quiet periods. These days can be announced to loyalty members through Email and In-App notifications, which are efficient for engaging customers in high-value actions.
+     - **Members-Only Specials**: Provide loyalty members with first access to new product lines or seasonal releases, adding an element of exclusivity to these monthly events. Highlight these members-only specials on Shopee’s app homepage, where loyal customers are likely to see them. 
+   - **Expected Outcome**: By utilizing channels such as Social Media and In-App—which are effective for maintaining engagement without incurring high costs—these engagement events can create consistent interaction, especially among high-engagement customers, improving retention rates and balancing CLV across months. The events reinforce brand loyalty, giving customers reasons to return outside of traditional campaigns.
 
 ## 4. **Targeted Retention Strategies by Demographics and Engagement Levels** *(Medium Priority)*
    - **Objective**: Customize retention efforts to align with each customer segment’s unique preferences and behavior patterns, maximizing engagement potential.
