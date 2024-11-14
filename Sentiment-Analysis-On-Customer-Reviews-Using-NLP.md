@@ -4,6 +4,8 @@ We began by classifying each review as Positive, Mixed, or Negative, based on th
 * Ratings of 4 and 5 are categorized as "Positive."
 * Ratings of 1 and 2 are classified as "Negative."
 * Ratings of 3 are considered "Mixed."
+![Picture1](https://github.com/user-attachments/assets/25692d98-ea72-4b6d-a9d5-81b9400c8762)
+
 
 This initial classification based on rating scores provides a quick overview of customer sentiment, offering insights into the overall mood toward the Alexa product. Visualizations of rating-based sentiment enable us to observe general satisfaction trends and set a baseline for further analysis.
 
