@@ -25,6 +25,8 @@
 [4: Data Preparation](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/4:-Data-Preparation)
 * [Data cleaning processes
 ](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/4:-Data-Preparation#data-cleaning-processes)
+* [Synthetic data generation
+](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/4:-Data-Preparation#synthetic-data-generation)
 * [Feature engineering techniques
 ](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/4:-Data-Preparation#feature-engineering-techniques)
 * [SQL queries used for data transformation (with explanations)
