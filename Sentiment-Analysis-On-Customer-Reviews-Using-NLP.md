@@ -33,11 +33,21 @@ To further enhance the insights, we examined the content of negative reviews to 
 
 ### Using Bigrams and Trigrams
 Bigrams and trigrams reveal common phrases rather than single words
- 
-For instance, one of the most common phrases observed was "sound quality," which suggests that sound quality of Alexa could be a significant area of concern for customers. This insight has direct implications for product development, as it allows product teams to:
-* Target Specific Pain Points: By identifying common complaints or praised features, companies can focus on improving areas such as sound quality that directly impact the customer experience, driving higher satisfaction and loyalty.
-* Prioritize Development Efforts: Feedback from sentiment analysis highlights which aspects of a product are most important to customers. This allows product teams to prioritize high-impact improvements and address the most commonly cited issues first to maximize the impact on customer experience.
-* Drive Competitive Advantage: Sentiment analysis offers a data-driven approach to staying attuned to market needs and responding swiftly. By continuously monitoring customer sentiment, companies can adapt to changes in customer expectations faster than competitors, strengthening their position in the market.
 
-In conclusion, implementing sentiment analysis on customer reviews offers significant business advantages, particularly in understanding and responding to customer needs effectively and at a scale. By automating the analysis of vast amounts of unstructured feedback, businesses gain insights into customer satisfaction, recurring issues, and emerging trends. 
+![Picture5](https://github.com/user-attachments/assets/277cb136-b75b-463b-ab89-d0ced23808c6)
+![Picture6](https://github.com/user-attachments/assets/ef829b40-9c22-4e48-b0d6-30c56238e6f3)
+
+For instance, one of the most common phrases observed was "sound quality," which suggests that sound quality could be a significant area of concern for customers. 
+
+This insight has direct implications for product development, as it highlights aspects of Alexa that may benefit from improvement. Identifying these recurring issues allows product teams to:
+* Target Specific Pain Points: By identifying common complaints or praised features, companies can identify on areas for improvement such as sound quality, volume. Feedback from sentiment analysis highlights which aspects of a product are most important to customers. This also allows product teams to prioritize high-impact improvements and address the most commonly cited issues first to maximize the impact on customer experience.
+* Drive Competitive Advantage: Sentiment analysis offers a data-driven approach to staying attuned to market needs and responding swiftly. By continuously monitoring customer sentiment, companies can adapt to changes in customer expectations faster than competitors, strengthening their position in the market. As we can see,  “Google Home Mini” is commonly mentioned in the reviews, indicating that customers might be comparing Alexa’s features, specifically sound quality and functionality, to a competitor’s product.
+
+### Limitations Acknowledgement
+VADER is specifically designed for social media and product reviews, where text is often shorter and contains informal language. Hence, it is ideal for capturing the nuances in customer reviews
+However, while VADER is effective for informal text, it may struggle with complex sentence structures or certain types of sarcasm. Additionally, VADER relies on a predefined dictionary, which may not capture product-specific vocabulary.
+
+### Conclusions
+Implementing sentiment analysis on customer reviews offers significant business advantages, particularly in understanding and responding to customer needs effectively and at scale. By automating the analysis of vast amounts of unstructured feedback, businesses gain insights into customer satisfaction, recurring issues, and emerging trends and with continuous monitoring of customer sentiment, the company will be able to stay attuned to evolving customer expectations and maintain a competitive edge in the market.
+
 
