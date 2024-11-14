@@ -1,5 +1,7 @@
+### Objective
 This deliverable demonstrates how Natural Language Processing (NLP) can be applied to analyze customer reviews for the Alexa product. Customer reviews are invaluable sources of feedback that can guide product enhancements, improve customer service, and shape effective marketing strategies. By performing sentiment analysis and exploring common themes within this feedback, this analysis aims to understand customer satisfaction levels and uncover recurring issues or suggestions.
 
+### Methodology
 We began by classifying each review as **Positive**, **Mixed**, or **Negative**, based on the customer’s rating score:
 * Ratings of **4 and 5** are categorized as "Positive."
 * Ratings of **1 and 2** are classified as "Negative."
