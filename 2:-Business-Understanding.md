@@ -1,4 +1,4 @@
-## Detailed Description of the Business Problem
+## Detailed description of the business problem
 
 Shopee is a leading e-commerce platform in Singapore, known for its customer-to-customer (C2C) business model. This model allows individuals to act as both sellers and buyers, creating a dynamic marketplace where a wide variety of products are exchanged. Despite its popularity, Shopee faces the ongoing challenge of maximizing revenue in an increasingly competitive e-commerce landscape.
 
@@ -38,3 +38,146 @@ By addressing these areas, Shopee can enhance its operational efficiency, improv
 
 
 ## Success criteria for the project
+
+## Company and industry analysis
+
+### 1. Company Analysis:
+
+**History and background:** Shopee was launched in Singapore in 2015 as a mobile-first, customer-to-customer (C2C) e-commerce platform. It quickly expanded to other Southeast Asian countries and Taiwan. Shopee is a subsidiary of Sea Limited, a global consumer internet company. Over the years, Shopee has grown to become the largest e-commerce platform in Southeast Asia and Taiwan.
+
+**Mission, Vision, and Core Values:**
+
+Mission: To provide a seamless and enjoyable shopping experience for consumers and sellers.
+
+Vision: To be the leading e-commerce platform in the region, offering a wide selection of products, a social community for exploration, and seamless fulfillment services.
+
+Core Values: Simple, Happy, Together. These values emphasize simplicity, joy, and community in Shopee’s operations.
+
+**Strength, Weakness, Opportunities & Threats (SWOT) Analysis:**
+
+Strengths: Strong market presence in Southeast Asia, robust mobile-first strategy, extensive product range, strong brand recognition
+
+Weaknesses: High competition, dependency on internet connectivity, recent financial challenges
+
+Opportunities: Growing e-commerce market, expansion into new regions, leveraging AI and data analytics for personalized shopping experiences
+
+Threats: Intense competition from other e-commerce giants like Lazada and Amazon, regulatory changes, cybersecurity threats
+
+
+**Current strategy alignment with business goals and objectives:** Shopee’s strategy focuses on mobile-first initiatives, hyper-localization, and social commerce to enhance user engagement and drive growth. This aligns with its goals of expanding market share, improving customer experience, and increasing profitability.
+
+**Market Position and Competitive Advantage:** Shopee holds a leading market position in Southeast Asia and Taiwan, known for its user-friendly interface, localized approach, and strong promotional campaigns. Its competitive advantage lies in its mobile-first strategy, extensive product range, and strong brand presence.
+
+### 2. Industry Analysis
+
+**Key Trends and Developments:**
+
+Mobile commerce: Increasing use of smartphones for online shopping 
+
+Social commerce: Integration of social media features into e-commerce platforms
+ 
+Sustainability: Growing demand for eco-friendly products and practices 
+
+Personalization: Use of AI and data analytics to offer personalized shopping experiences 
+
+**Main Competitors:**
+
+Direct Competitors: Lazada, Tokopedia, Bukalapak 
+
+Indirect Competitors: Amazon, Alibaba, eBay
+
+**Industry SWOT Analysis:**
+
+Strengths: Global reach, lower operational costs, personalized shopping experiences 
+
+Weaknesses: Intense competition, dependency on internet connectivity 
+
+Opportunities: Expansion into emerging markets, leveraging new technologies
+
+Threats: Cybersecurity risks, regulatory changes
+
+**Regulatory and Legal Considerations:**
+
+Data Privacy: Compliance with regulations like General Data Protection Regulation (GDPR)
+
+Consumer Protection: Ensuring accurate product information and secure transactions 
+
+Intellectual Property: Protecting trademarks and copyrights 
+
+**Economic factors influencing the industry:**
+
+Market Size and Growth Rate: The global e-commerce market is expected to reach $6.3 trillion in 2024
+
+Demand Drivers: Increasing internet penetration, rising disposable incomes, and consumer preference for online shopping
+
+### 3. Market Analysis
+
+**Target Market:** Shopee targets a broad demographic, including young, tech-savvy consumers and small to medium-sized businesses looking to sell online 
+
+**Demographics, Psychographics, and Buying Behaviors:**
+
+Demographics: Predominantly young adults aged 18-35.
+
+Psychographics: Value convenience, variety, and competitive pricing.
+
+Buying Behaviors: Frequent online shoppers, influenced by promotions and social media
+
+Market Segmentation and Primary Customers: Shopee segments its market based on demographics, purchasing behavior, and product categories. Primary customers include individual consumers and small businesses 
+
+**Current Market Trends:**
+
+Increased Mobile Shopping: More consumers are using mobile devices for shopping 
+
+Social Commerce Growth: Integration of social media features to enhance shopping experiences 
+
+### 4. Competitive Landscape
+**Direct and Indirect Competitors:**
+
+Direct Competitors: Lazada, Tokopedia, Bukalapak
+Indirect Competitors: Amazon, Alibaba, eBay
+
+**Competitors’ Strengths and Weaknesses:**
+
+Lazada: Strong logistics network, extensive product range (Strength); High competition (Weakness) 
+
+Amazon: Global reach, vast product selection (Strength); Less localized approach in Southeast Asia (Weakness) 
+
+**Comparison of Products/Services:** Shopee offers a wide range of products similar to its competitors but differentiates itself through localized marketing and user engagement strategies 
+
+**Competitors’ Strategies and Differentiation:** Competitors focus on logistics, product variety, and pricing strategies. Shopee differentiates itself through its mobile-first approach, localized campaigns, and social commerce features 
+
+### 5. Customer Analysis
+
+**Customers:** Shopee’s customers include individual consumers and small to medium-sized businesses 
+
+**Customers’ Needs, Preferences, and Pain Points:**
+
+Needs: Convenient shopping experience, wide product selection, competitive pricing.
+
+Preferences: Mobile shopping, personalized recommendations, secure transactions.
+
+Pain Points: Delivery times, product quality, customer service.
+
+**Gathering and Using Customer Feedback:** Shopee uses customer reviews, surveys, and social media interactions to gather feedback and improve its services 
+
+**Customer Journey and Experience:** Shopee focuses on providing a seamless and enjoyable shopping experience from browsing to delivery, with features like Shopee Guarantee for secure transactions
+
+### 6. Financial Analysis
+
+**Financial Health:** Shopee has shown significant revenue growth but faces challenges in achieving profitability due to high operational costs
+
+**Key Financial Metrics and Ratios:**
+
+Revenue Growth: Strong year-on-year growth.
+
+Profitability: Currently facing challenges in achieving profitability.
+
+Liquidity and Solvency: Supported by parent company Sea Limited.
+
+Comparison with Industry Benchmarks: Shopee’s financial performance is strong in terms of revenue growth but lags in profitability compared to industry benchmarks 
+
+**Major Financial Risks and Opportunities:**
+
+Risks: High competition, regulatory changes, cybersecurity threats
+
+Opportunities: Expansion into new markets, leveraging AI and data analytics for cost optimization
