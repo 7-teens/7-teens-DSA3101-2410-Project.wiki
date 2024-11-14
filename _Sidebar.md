@@ -116,4 +116,5 @@
 
 [15: Optional Deliverable](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/15.-Optional-Deliverable)
 * [Chatbot](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/15.-Optional-Deliverable#chatbot)
-* [Dashboard](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/15.-Optional-Deliverable#dashboard)
+* [Sentiment Analysis on Customer Reviews Using NLP
+](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/15.-Optional-Deliverable#dashboard)
