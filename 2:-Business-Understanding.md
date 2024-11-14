@@ -19,7 +19,6 @@ The primary business problem for Shopee is maximizing revenue while staying rele
 4. **Implementing Dynamic Pricing:** Competitive pricing is a key factor in attracting and retaining customers. Shopee must analyze price elasticity and develop dynamic pricing models that adjust prices based on demand, competition, and other market factors to maximize revenue.
 
 5. **Streamlining Supply Chain Operations:** A well-functioning supply chain is critical for timely order fulfillment and customer satisfaction. Shopee needs to identify and address bottlenecks in its supply chain, optimize supplier performance, and enhance order fulfillment processes to reduce delivery times and costs.
-
 An e-commerce supply chain encompasses a series of logistics processes essential for operating an online store. The process of all the stages, from start to finish (i.e left to right), can be visualised as follows:
 ![image](https://github.com/user-attachments/assets/315e4e94-7b84-41f5-8623-4cf3037e4a06)
 
