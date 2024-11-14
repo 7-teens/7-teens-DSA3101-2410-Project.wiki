@@ -40,7 +40,12 @@ By addressing these areas, Shopee can enhance its operational efficiency, improv
    - **Needs**: High-level understanding of retention and CLV trends to assess business performance and prioritize investments that maximize customer profitability.
    - **Success Criteria**: Strategic recommendations on high-value segments, along with quantified benefits of proposed retention strategies, demonstrating clear impact on long-term profitability.
 
+### 5. **Sellers/Customer Service Teams**  
+   - **Needs**: Efficient inventory management, up-to-date order tracking and delivery status information, accurate product details, and quick response times are essential for optimizing operations and enhancing customer satisfaction.
+   - **Success Criteria**: Strategic recommendations on high-value segments, along with quantified benefits of proposed retention strategies, demonstrating clear impact on long-term profitability.
 
+### 6. **Customers**  
+   - **Needs**: High product availability, fast delivery, reliable support, and easy return options are key to providing a seamless and satisfying customer experience.
 ## Success criteria for the project
 
 ## Company and industry analysis
