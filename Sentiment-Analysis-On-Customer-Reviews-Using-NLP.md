@@ -9,7 +9,7 @@ This initial classification based on rating scores provides a quick overview of 
 
 ![Picture1](https://github.com/user-attachments/assets/25692d98-ea72-4b6d-a9d5-81b9400c8762)
 
-**Sentiment Analysis Metrics **
+### Sentiment Analysis Metrics 
 To gain a more refined understanding, we implemented a True Sentiment Analysis using VADER (Valence Aware Dictionary and sEntiment Reasoner), a pre-trained NLP tool specifically designed for sentiment analysis. The VADER model calculates a "true sentiment score" for each review text, capturing nuances such as sarcasm or mixed emotions that may not align with the rating score alone.
 This True Sentiment Score ranges from negative to positive, providing a more objective measurement of sentiment. Here’s how the true sentiment analysis was conducted:
 * Sentiment Calculation: Each review text was processed by VADER to generate a sentiment score.
