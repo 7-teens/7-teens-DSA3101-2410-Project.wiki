@@ -115,7 +115,7 @@ We currently have several systems and processes in place that efficiently manage
 This infrastructure provides a solid foundation for expanding into local storage and optimized fulfillment of returned items.
 Proposed Optimization
 
-1. To reduce delivery times and optimize fulfillment, we propose a optimization strategy that repurposes returned products as local inventory in our Singapore fulfillment center. This approach allows us to fulfill new orders quickly and cost-effectively by utilizing locally available returned items. Overseas sellers will be able to store returned products at our Singapore fulfillment center. This strategy will allow us to:
+2. To reduce delivery times and optimize fulfillment, we propose a optimization strategy that repurposes returned products as local inventory in our Singapore fulfillment center. This approach allows us to fulfill new orders quickly and cost-effectively by utilizing locally available returned items. Overseas sellers will be able to store returned products at our Singapore fulfillment center. This strategy will allow us to:
 Localize Inventory for Faster Fulfillment: Returned products in good condition are stored as local stock, allowing us to fulfill new orders directly from Singapore. This reduces reliance on international shipping, resulting in significantly shorter delivery times.
 Reduce Costs on Overseas Shipping: By repurposing returned items as local inventory, we can reduce costs associated with overseas shipping and customs fees, creating an additional financial benefit to offset storage expenses.
 This storage approach is especially beneficial for high-demand and frequently returned products, as it allows us to quickly meet customer demand with locally available stock 
