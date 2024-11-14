@@ -9,6 +9,8 @@
 ](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/2:-Business-Understanding#key-stakeholders-and-their-needs)
 * [Success criteria for the project
 ](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/2:-Business-Understanding#success-criteria-for-the-project)
+* [Company and industry analysis
+](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/2:-Business-Understanding#company-and-industry-analysis)
 
 [3: Data Understanding](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/3:-Data-Understanding)
 * [Data sources and collection methods
