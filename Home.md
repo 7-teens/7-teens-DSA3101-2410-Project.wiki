@@ -22,13 +22,13 @@ By addressing these business questions, we aim to provide actionable insights th
 1. Shielda Kamilia Hidajat (): Question 1
 2. Angelie Shania Reva (A0262336H): Question 2 
 3. Tan Rui En Raine (A0257087U): Question 3
-4. Deryn Lee Yen Ping (A0258890M ): Question 3
+4. Deryn Lee Yen Ping (A0258890M): Question 3
 
 ## Subgroup B
-1.
-2.
-3.
-4.
+1. Muhammad Ibnu Fauzan (): Question 1
+2. Kum Weng How (): Question 2 
+3. Lip Pink Ray (): Question 3
+4. Saw Yi Fan Clifton (A0254988E): Question 3
 
 # Quick-links to key sections
 Will be included in git-hub. Here, you can use the document tabs on the left to navigate to each key section.
