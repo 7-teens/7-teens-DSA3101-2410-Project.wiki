@@ -231,14 +231,14 @@ http://localhost:8888
 
 #### Key Components and Setup
 1. **Sales Event Dates**:
-   - `sale_dates`: A dictionary defining various promotional and seasonal sales dates, structured to impact the forecast:
+   - `sale_dates`: Default set to 'None'. A dictionary defining various promotional and seasonal sales dates, structured to impact the forecast:
      - `high_priority_mega_sales_dates`: Key sales events anticipated to drive high demand.
      - `additional_mega_sales_dates`: Additional promotions that may moderately increase demand.
      - `other_seasonal_sales_dates`: Various seasonal events and holidays that could affect sales patterns.
 
 2. **Forecasting Parameters**:
    - **Forecast Duration**: 
-     - `number_of_months_to_forecast`: Set to `1` here, specifying a one-month forecast period, but this can be adjusted as needed.
+     - `number_of_months_to_forecast`: Default set to `1` here, specifying a one-month forecast period, but this can be adjusted as needed.
    - **Inventory and Cost Variables** (placeholders):
      - `current_stock`: Starting stock level.
      - `current_produce_cost`: Cost to produce each unit.
@@ -266,7 +266,8 @@ current_holding_cost = avg_holding_cost
 lead_time = avg_lead_time
 product_price = avg_checkout_price
 
-future_forecast = forecast_next_n_months(sub_cat_df, sale_dates, number_of_months_to_forecast, current_stock, current_produce_cost, current_holding_cost, lead_time, product_price)
+future_forecast = forecast_next_n_months(sub_cat_df, lead_time, sale_dates, number_of_months_to_forecast)
+plot_inventory_strategy(future_forecast, current_stock, current_produce_cost, current_holding_cost, lead_time, product_price)
 ```
 ---
 
