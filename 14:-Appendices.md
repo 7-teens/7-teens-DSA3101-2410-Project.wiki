@@ -208,35 +208,11 @@ Each of these formulas and calculations supports the project’s goal to assess 
 
 ---
 
-## **13. Delivery Optimization**
-
-### **Base Delivery Time Calculation**
-- **Definition**: Predict expected delivery time based on historical delivery data and shipping locations.
-- **Formula**:
-  - Base Delivery Time = Average Delivery Time + Additional Delay Factors.
-- **Components**:
-  - **Average Delivery Time**: Historical mean of delivery times.
-  - **Additional Delay Factors**: Influences like weather, holidays, or distance.
-- **Example Calculation**:
-  - For a historical average delivery time of 3 days with an additional delay of 1 day:
-    - Base Delivery Time = 3 + 1 = 4 days.
-
-### **Dynamic Delivery Adjustments**
-- **Definition**: Adjust delivery promises dynamically based on real-time conditions.
-- **Steps**:
-  - Identify peak periods (e.g., holidays) and account for extended delivery times.
-  - Monitor fulfillment rates and adjust buffer times to maintain service levels.
-- **Purpose**:
-  - Ensure timely delivery while optimizing route efficiency and minimizing delays.
-
----
-
 ## **Summary**
 
 Each of these analytical methods is designed to optimize specific business functions:
 1. **Inventory Management**: Balances holding costs and stockouts with accurate demand forecasting and safety stock calculations.
 2. **Dynamic Pricing**: Maximizes revenue by adjusting prices based on demand elasticity (PED) and forecasted sales.
-3. **Delivery Optimization**: Enhances customer satisfaction by dynamically adapting delivery promises to real-time conditions.
 These methods collectively enable data-driven decision-making for better inventory control, pricing strategies, and service-level management.
 
 
@@ -278,4 +254,34 @@ These methods collectively enable data-driven decision-making for better invento
 | **Targeted Retention Strategies** | Retention tactics customized to specific customer segments, such as age or engagement level, to address unique needs and enhance engagement.                               |
 | **Tiered Loyalty Program**   | A structured customer loyalty program that offers increasing benefits as customers reach higher levels or “tiers” based on their spending or engagement.                        |
 | **VIP Support**              | Enhanced customer service provided to top-tier or high-value customers, often including faster response times, priority handling, and exclusive support options.                |
-
+| **Safety Stock**                   | Inventory buffer calculated to cover unexpected demand surges or delays in restocking, ensuring consistent product availability.       |
+| **Prophet Model**                  | A forecasting tool used to predict future trends in time series data with components for seasonality, trend, and holiday effects.      |
+| **Root Mean Squared Error (RMSE)** | A measure of the differences between predicted and actual values, expressed in the same units as the data being measured.              |
+| **Forecast Interval**              | The range (`yhat_lower` to `yhat_upper`) provided by Prophet indicating the confidence bounds for the predicted values.                |
+| **Optimal Inventory Level**        | The ideal amount of inventory calculated as the sum of forecasted demand and safety stock.                                            |
+| **Demand Forecasting**             | The process of predicting future customer demand for products based on historical sales data and seasonal trends.                     |
+| **Dynamic Pricing**                | A strategy where product prices are adjusted in real-time based on factors such as demand, elasticity, and forecasted sales.          |
+| **Price Elasticity of Demand (PED)**| A measure of how sensitive customer demand is to changes in price, used to optimize pricing strategies.                              |
+| **Prophet Safety Stock**           | Safety stock calculated using Prophet’s forecast uncertainty bounds (`yhat_upper` - `yhat`) multiplied by lead time.                 |
+| **Cumulative Revenue**             | The total revenue accumulated over a specific period, calculated as the sum of daily sales multiplied by the selling price.          |
+| **Current Discount Percentage**    | The average discount applied to products, based on historical pricing and promotional strategies.                                     |
+| **Optimal Discount Rate**          | The discount rate determined to maximize revenue, calculated using PED predictions and dynamic pricing models.                       |
+| **Forecasted Revenue**             | The expected revenue calculated by applying the predicted optimal price to the forecasted demand.                                     |
+| **Actual Revenue**                 | The realized revenue calculated from historical daily sales and average checkout prices.                                              |
+| **Dynamic Inventory Strategy**     | Inventory management approach that adjusts reorder points and stock levels based on real-time demand forecasts.                      |
+| **Prophet Forecast Components**    | The elements used in Prophet forecasting, including trend, seasonality, and holiday effects, to predict future demand.                |
+| **Regressor in Prophet**           | Additional variables (e.g., holidays, promotions) used to improve forecast accuracy by modeling their effect on demand.              |
+| **Lead Time**                      | The time between placing a restock order and receiving inventory, critical for calculating safety stock.                             |
+| **Adjusted Price**                 | A price determined using PED to balance demand and revenue, aiming to maximize profitability.                                         |
+| **Feature Engineering**            | The process of creating new input variables for machine learning models, such as `day_of_week` and `month`, to enhance model accuracy.|
+| **Bayesian Model**                 | A probabilistic approach to modeling and forecasting, often used as an alternative to machine learning for dynamic pricing.           |
+| **Random Forest Regressor**        | A machine learning algorithm used to predict PED and optimize dynamic pricing strategies.                                              |
+| **Inventory Holding Cost**         | The cost of storing unsold inventory, typically calculated as a percentage of the product’s value over time.                         |
+| **Forecast Uncertainty Bounds**    | Confidence intervals around predicted values in Prophet, indicating potential variability in future demand.                          |
+| **Prophet's Yhat**                 | The predicted value of demand for a given date, as calculated by the Prophet model.                                                  |
+| **Campaign Effects on Demand**     | Changes in product demand due to promotional campaigns or discounts, modeled using regressors in Prophet forecasts.                  |
+| **PED-Based Pricing Strategy**     | A pricing model that adjusts prices dynamically based on predicted PED to optimize sales and revenue.                                 |
+| **Reorder Lock**                   | A mechanism to prevent placing multiple restock orders before previously ordered stock has arrived.                                   |
+| **Forecast Accuracy**              | The closeness of predicted demand values to actual values, typically measured using RMSE or coverage metrics.                        |
+| **Simulation for PED Training**    | Using historical data to train machine learning models to predict PED for future dynamic pricing decisions.                         |
+| **Dynamic Reorder Point**          | The stock level at which a reorder is triggered, adjusted dynamically based on forecasted demand and safety stock.                   |
