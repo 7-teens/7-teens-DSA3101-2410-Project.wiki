@@ -52,8 +52,8 @@ To further enhance the insights, we examined the content of negative reviews to 
 ### Using Bigrams and Trigrams
 Bigrams and trigrams reveal common phrases rather than single words
 
-![Picture5](https://github.com/user-attachments/assets/277cb136-b75b-463b-ab89-d0ced23808c6)
-![Picture6](https://github.com/user-attachments/assets/ef829b40-9c22-4e48-b0d6-30c56238e6f3)
+![image](https://github.com/user-attachments/assets/e1819225-85cb-44b5-a302-ce46697a1e60)
+![image](https://github.com/user-attachments/assets/f056fdcc-f466-4411-a65a-b948c0847185)
 
 For instance, one of the most common phrases observed was "sound quality," which suggests that sound quality could be a significant area of concern for customers. 
 
