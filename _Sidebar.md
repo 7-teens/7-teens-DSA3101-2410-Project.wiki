@@ -12,9 +12,9 @@
 * [Company and Industry Analysis](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/2:-Business-Understanding#company-and-industry-analysis)
 
 [3: Data Understanding](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/3:-Data-Understanding)
-* [Data sources and collection methods
+* [Data Sources and Collection Methods)
 ](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/3:-Data-Understanding#data-sources-and-collection-methods)
-* [Data Dictionary](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/3:-Data-Understanding#data-dictionary
+* [Data Dictionary](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/3:-Data-Understanding#data-dictionary)
 * [Entity Relationship Diagram (ERD)](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/3:-Data-Understanding#entity-relationship-diagram-erd)
 
 [4: Data Preparation](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/4:-Data-Preparation)
@@ -23,7 +23,7 @@
 ](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/4:-Data-Preparation#feature-engineering-techniques)
 * [Data simulation
 ](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/4:-Data-Preparation#data-simulation)
-* [SQL queries used for data transformation (with explanations)
+* [SQL Queries Used for Data Transformation (with explanations)
 ](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/4:-Data-Preparation#sql-queries-used-for-data-transformation-with-explanations)
 
 [5: Modeling](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/5:-Modeling)
