@@ -1,5 +1,6 @@
 # Data sources and collection methods
 Raw datasets were downloaded through Kaggle from the following links:
+
 [Shopee Sales Data Apr - May 2023](https://www.kaggle.com/datasets/yoongsin/shopee-sample-data)
 
 [Shopee Code League 2020](https://www.kaggle.com/datasets/davydev/shopee-code-league-20)
