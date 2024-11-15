@@ -9,13 +9,16 @@ This notebook focuses on the essential steps for preparing the dataset for analy
 3. **Synthetic Data Generation**
 
 # Processing libraries
+
 ```
 import numpy as np
 import pandas as pd
 from matplotlib import pyplot as plt
 np.random.seed(42)
 ```
+
 ## 1. Data Loading
+
 ```
 1. **customer and customer_age dataframe**: Obtained from Shopee Code League
 2. **products**: Obtained from scraped Shopee platform Data
@@ -39,7 +42,6 @@ products = pd.read_csv("products.csv")
 2. **Filter for Country Code 6 (Singapore)**: Focus analysis on a specific region.
 3. **Drop Unnecessary Columns**: Remove irrelevant or redundant fields to streamline the dataset.
 4. **Rename Columns**: Use clear, descriptive names for better readability and consistency.
-
 
 ```
 customer = pd.merge(customer, customer_age, how='left', on='user_id')
@@ -137,8 +139,8 @@ def assign_ships_from(row):
 
 # Apply function to 'Ships_From' column based on 'main_category'
 products['Ships_From'] = products.apply(assign_ships_from, axis=1)
-
 ```
+
 This code processes and cleans a dataset of products, focusing on extracting key attributes, normalizing values, and deriving additional insights.
 
 1. **Extracting 'Stock' and 'Ships From'**:
@@ -213,7 +215,6 @@ products['item_rating'].fillna(-1, inplace=True)
 # Fill total_sold and favorite with 0 if NA
 products['total_sold'].fillna(0, inplace=True)
 products['favorite'].fillna(0, inplace=True)
-
 ```
 
 ## 3. Synthetic Data Generation
@@ -325,8 +326,8 @@ SG_customer['checkout_count_last_1_year'] = SG_customer['checkout_count_last_1_y
 SG_customer.head(5)
 sum(SG_customer.checkout_count_last_1_year)
 ```
-### Making Synthetic Data for Orders
 
+### Making Synthetic Data for Orders
 Synthetic order data generation considers three key aspects:
 
 1. **Order Time (Morning/Noon/Night)**:  
@@ -612,8 +613,8 @@ SG_customer = SG_customer.apply(process_checkout, axis=1)
 SG_customer
 sum(SG_customer.checkout_count_last_1_year)
 ```
-### Code Explanation
 
+### Code Explanation
 This code simulates a detailed order generation process for customers over a year, considering shopping behaviors, special sales events, and customer preferences.
 
 #### **1. Define Customer Preferences**
@@ -684,7 +685,6 @@ products.loc[products['price_ori'] < 1, ['price_ori', 'price_actual']] = product
 order_dataset.to_csv('orders.csv', index=False)
 SG_customer.to_csv('SG_customers.csv', index=False)
 products.to_csv('products_cleaned.csv', index=False)
-
 ```
 
 ## Data Validation
