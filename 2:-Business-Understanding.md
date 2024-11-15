@@ -40,7 +40,7 @@ The primary business problem for Shopee is maximizing revenue while staying rele
 
 By addressing these areas, Shopee can enhance its operational efficiency, improve customer satisfaction, and ultimately maximize its revenue. Staying relevant in the competitive e-commerce market requires continuous innovation and data-driven decision-making to adapt to changing consumer demands and market conditions, which is what our project aims to help Shopee Singapore achieve. 
 
-# Key stakeholders and their needs
+# Key Stakeholders and Their Needs
 
 ## 1. **Marketing and Retention Teams**  
    - **Needs**: Insights into customer behavior and segment-specific retention trends to tailor engagement campaigns that target at-risk customer groups.
@@ -64,16 +64,17 @@ By addressing these areas, Shopee can enhance its operational efficiency, improv
 ## 6. **Customers**  
    - **Needs**: High product availability, fast delivery, reliable support, and easy return options are key to providing a seamless and satisfying customer experience.
 
-# Success criteria for the project
+# Success Criteria for The Project
+
 ## Subgroup A
 We are able to accurately pinpoint the key factors influencing customer purchasing behavior, retention, and lifetime value using our datasets, and subsequently enhance these areas by delivering targeted and actionable recommendations. These recommendations focus on optimizing marketing strategies, improving customer experiences, and addressing specific pain points, ultimately driving measurable improvements in customer satisfaction, retention rates, and overall business performance.
 
 ## Subgroup B
 We are able to correctly identify the more impactful issues that occur throughout the supply chain using our datasets, and thereafter reduce the impacts of these bottlenecks by providing effective recommendations that target these specific issues. 
 
-# Company and industry analysis
+# Company and Industry Analysis
 
-### 1. Company Analysis:
+## Company Analysis
 
 ** Shopee’s History and Background: **
 Shopee Singapore is the flagship operation of Shopee, a leading e-commerce platform in Southeast Asia and Taiwan. The company was launched in 2015 by Forrest Li, under the umbrella of Sea Group (formerly Garena), a global internet company headquartered in Singapore.
@@ -105,7 +106,7 @@ Key factors that contributed to Shopee’s success during this period included:
 **Today (2024):**
 Shopee is currently considered the top e-commerce platform in Singapore. Several factors have contributed to its leading position, including its strong mobile-first approach, localized strategies, aggressive marketing campaigns, and the ability to cater to both buyers and sellers across different product categories.
 
-**## Shopee’s Mission, Vision and Core Values:**
+**Shopee’s Mission, Vision and Core Values:**
 Shopee's mission is centered on "Making the benefits of e-commerce accessible to all." This reflects the company's dedication to creating an inclusive digital shopping platform where sellers and buyers from diverse backgrounds can easily engage in transactions. By leveraging technology, Shopee aims to bring convenience, affordability, and accessibility to consumers and businesses alike, especially in Southeast Asia and other emerging markets. This mission is deeply tied to the digital economy and the empowerment of small and medium enterprises (SMEs) by offering them a global reach.
 Shopee’s values are aligned with this mission and define the company’s culture and operational approach. These values are:
 
