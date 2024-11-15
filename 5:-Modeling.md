@@ -1,4 +1,4 @@
-## **Modeling Techniques Considered**
+# **Modeling Techniques Considered**
 To accurately predict demand and manage inventory levels, several modeling techniques were explored:
 
 1. **Classical Time Series Models**:
@@ -18,7 +18,7 @@ To accurately predict demand and manage inventory levels, several modeling techn
 
 ---
 
-## **Model Selection Criteria**
+# **Model Selection Criteria**
 The chosen model needed to meet the following criteria:
 - **Interpretability**: Clear insights into trends, seasonality, and external factor contributions.
 - **Scalability**: Quick adaptability to varying datasets and time periods.
@@ -30,7 +30,7 @@ The chosen model needed to meet the following criteria:
 
 ---
 
-## **Detailed Description of the Chosen Model**
+# **Detailed Description of the Chosen Model**
 
 ### **Model Overview**
 Prophet is an additive time-series forecasting model developed by Facebook. It decomposes time-series data into three main components:
@@ -71,7 +71,7 @@ Prophet is an additive time-series forecasting model developed by Facebook. It d
    - Dynamic inventory strategies based on the forecast.
 
 ---
-## **Model Performance Metrics and Interpretation**
+# **Model Performance Metrics and Interpretation**
 
 ### **Metrics**
 1. **Root Mean Squared Error (RMSE)**:
