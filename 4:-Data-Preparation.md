@@ -1,7 +1,7 @@
 This notebook focuses on the essential steps for preparing the dataset for analysis. It includes data loading, cleaning, transformation, and feature engineering processes to ensure the dataset is ready for modeling and analysis. Key tasks covered:
 
 1. **Data Collection & Integration**
-2. **Data Inspection and Cleaning* 
+2. **Data Inspection and Cleaning**
 3. **Synthetic Data Generation**
 
 ---
