@@ -141,7 +141,7 @@ Despite its rapid growth and success, Shopee stresses the importance of remainin
 
 * Counterfeit and Low-Quality Products: Continued issues with counterfeit goods or low-quality products on the platform could erode consumer trust over time, especially as buyers become more discerning about the authenticity and quality of their purchases.
 
-**## How Shopee’s current strategy align with its goals and objectives:**
+## **How Shopee’s current strategy align with its goals and objectives:**
 * **Goal 1: Making E-Commerce Accessible to All**
 Shopee’s mission is to make the benefits of e-commerce accessible to everyone, particularly in emerging markets. To achieve this, the company focuses on inclusivity by supporting small businesses, offering localized services, and making online shopping simple and convenient for users at all levels of technological literacy.
 
