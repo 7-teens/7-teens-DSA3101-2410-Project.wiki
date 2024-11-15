@@ -207,8 +207,6 @@ docker build -t <image-name> .
 ```
 Replace ```<image-name>``` with a descriptive name for the Docker image (e.g., ```project-image```).
 
-# Monitoring and maintenance considerations
-
 ### Step 3: Run the Docker Container
 Run the Docker container with this command:
 ```
@@ -223,3 +221,58 @@ Once the container is running, open a web browser and go to:
 ```
 http://localhost:8888
 ```
+
+# Monitoring and maintenance considerations
+
+# Prophet model deployment
+`forecast_next_n_months` was designed to extend the capabilities of the standard Prophet model for specific inventory forecasting needs. While the parameters here are placeholders, they can be adjusted to suit various forecasting scenarios, allowing flexibility in the demand modeling process.
+
+---
+
+#### Key Components and Setup
+1. **Sales Event Dates**:
+   - `sale_dates`: A dictionary defining various promotional and seasonal sales dates, structured to impact the forecast:
+     - `high_priority_mega_sales_dates`: Key sales events anticipated to drive high demand.
+     - `additional_mega_sales_dates`: Additional promotions that may moderately increase demand.
+     - `other_seasonal_sales_dates`: Various seasonal events and holidays that could affect sales patterns.
+
+2. **Forecasting Parameters**:
+   - **Forecast Duration**: 
+     - `number_of_months_to_forecast`: Set to `1` here, specifying a one-month forecast period, but this can be adjusted as needed.
+   - **Inventory and Cost Variables** (placeholders):
+     - `current_stock`: Starting stock level.
+     - `current_produce_cost`: Cost to produce each unit.
+     - `current_holding_cost`: Holding cost per unit.
+     - `lead_time`: Average time required to replenish stock.
+     - `product_price`: Selling price of the product.
+
+3. **Forecast Scenarios**:
+   - **Test Forecast** (`test_period`): 
+     - `test_forecast`: Generates a forecast for the month following the `test_period` (`2019-07-31`) to assess the model's accuracy on historical data.
+   - **Future Forecast**:
+     - `future_forecast`: Projects demand for the next month using the entire dataset (`sub_cat_df`), enabling proactive inventory management.
+
+
+from Prophet_Forecast import forecast_next_n_months
+
+sale_dates = {'high_priority_mega_sales_dates':['2019-11-11', '2019-09-09', '2019-10-10', '2019-12-12'],
+              'additional_mega_sales_dates':['2019-03-03', '2019-04-04', '2019-05-05', '2019-06-06', '2019-07-07', '2019-08-08'],
+              'other_seasonal_sales_dates':['2019-02-05', '2019-05-01', '2019-06-05', '2019-08-09', '2019-08-11', '2019-10-27', '2019-12-02', '2019-12-25', '2019-11-29', '2019-12-31']}
+
+number_of_months_to_forecast = 1
+current_stock = 11
+current_produce_cost = avg_produce_cost
+current_holding_cost = avg_holding_cost
+lead_time = avg_lead_time
+product_price = avg_checkout_price
+
+future_forecast = forecast_next_n_months(sub_cat_df, sale_dates, number_of_months_to_forecast, current_stock, current_produce_cost, current_holding_cost, lead_time, product_price)
+
+---
+
+#### Insights
+The `forecast_next_n_months` function, customized from Prophet, enhances forecasting accuracy by incorporating business-specific variables like promotional events and lead time. This flexibility allows the function to adapt to varying inventory requirements and business cycles. By generating demand forecasts that align closely with actual sales patterns, the function helps businesses better manage stock levels, optimize costs, and respond to demand fluctuations more effectively.
+
+#### Note
+While the parameters here are placeholders, they demonstrate the function's adaptability. Users can adjust these inputs to reflect their specific inventory and cost structure, making `forecast_next_n_months` a versatile tool for tailored forecasting across different scenarios.
+
