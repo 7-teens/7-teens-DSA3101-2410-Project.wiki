@@ -14,7 +14,7 @@ In today’s competitive e-commerce landscape, understanding and responding to c
    - **Expected Outcome**: A structured, post-campaign retention approach can bridge the gap between campaigns, helping to stabilize CLV across months. This sequence of engagement not only keeps newly acquired customers active but also creates a steady cadence of interaction that smooths out non-promotional periods.
 
 
-## 2. **Data-Driven Personalization for Increased Relevance** *(High Priority)*
+## 2. **Data-Driven Personalization for Increased Relevance** 
    - **Objective**: Maximize CLV by aligning engagement efforts with each customer’s specific purchase history and preferences.
    - **Rationale**: Personalization based on data insights allows for timely, relevant engagement that enhances customer satisfaction and loyalty.
    - **Action**:
@@ -23,7 +23,7 @@ In today’s competitive e-commerce landscape, understanding and responding to c
      - **Anniversary Offers**: Use customer join dates and major purchase anniversaries to send personalized offers, enhancing emotional connection and making customers feel valued.
    - **Expected Outcome**: Data-driven personalization deepens customer engagement by making each interaction meaningful and aligned with the customer’s needs. Tailored experiences foster loyalty, boosting both retention and CLV.
 
-## 3. **Subscription or Membership Program for Long-Term Engagement** *(Medium Priority)*
+## 3. **Subscription or Membership Program for Long-Term Engagement** 
    - **Objective**: Establish consistent revenue and customer loyalty through a subscription-based model with regular exclusive perks.
    - **Rationale**: Membership programs foster loyalty by providing consistent benefits, creating an additional revenue stream and encouraging long-term commitment.
    - **Action**: Design a membership program that offers exclusive, ongoing benefits in exchange for a monthly or annual fee:
@@ -32,7 +32,7 @@ In today’s competitive e-commerce landscape, understanding and responding to c
      - **VIP Support**: Include enhanced customer service options, such as faster shipping and dedicated support for members, reinforcing the value of membership.
    - **Expected Outcome**: A subscription program encourages repeat engagement and provides regular revenue. The exclusivity of membership benefits makes customers feel appreciated, leading to increased retention and stable CLV growth.
 
-## 4. **Predictive Analytics for Churn Prevention** *(Foundational)*
+## 4. **Predictive Analytics for Churn Prevention** 
    - **Objective**: To prevent customer loss by identifying early signs of churn and re-engaging customers proactively.
    - **Rationale**: Predictive analytics allow businesses to respond preemptively to churn indicators, reducing disengagement before customers fully lapse.
    - **Action**:
