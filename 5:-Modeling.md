@@ -94,19 +94,6 @@ Prophet is an additive time-series forecasting model developed by Facebook. It d
 
 ### **Interpretation**
 1. **Trend and Seasonality Insights**:
-   - The model effectively captured long-term trends and seasonal demand patterns, enabling businesses to align procurement and staffing accordingly.
-
-2. **Dynamic Inventory Management**:
-   - By leveraging forecast upper bounds (`yhat_upper`) for safety stock calculations, the suggested strategy dynamically adjusted reorder points and inventory levels to prevent overstocking or stock-outs.
-
-3. **Regressor Impact**:
-   - Incorporated external factors (e.g., promotions, campaigns) directly into the forecast, providing actionable insights into how these events influenced demand and allowing proactive inventory adjustments.
-
-4. **Cost and Revenue Optimization**:
-   - The model-supported inventory strategy demonstrated superior performance in cost savings and revenue retention compared to static methods, ensuring both operational efficiency and customer satisfaction.
-
-### **Interpretation**
-1. **Trend and Seasonality Insights**:
    - The model effectively captured long-term trends and recurring seasonal patterns in demand, enabling businesses to plan procurement, marketing, and staffing with better accuracy.
 
 2. **Dynamic Inventory Management**:
