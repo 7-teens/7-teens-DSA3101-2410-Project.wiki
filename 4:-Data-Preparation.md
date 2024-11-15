@@ -8,10 +8,10 @@ This notebook focuses on the essential steps for preparing the dataset for analy
 3. **Data Cleaning** 
 3. **Synthetic Data Generation**
 # Processing libraries
-`import numpy as np`
-`import pandas as pd`
-`from matplotlib import pyplot as plt`
-`np.random.seed(42)`
+`import numpy as np
+import pandas as pd
+from matplotlib import pyplot as plt
+np.random.seed(42)`
 ## 1. Data Loading
 1. **customer and customer_age dataframe**: Obtained from Shopee Code League
 2. **products**: Obtained from scraped Shopee platform Data
