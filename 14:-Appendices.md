@@ -154,6 +154,92 @@ Each of these formulas and calculations supports the project’s goal to assess 
 
 ---
 
+## **11. Inventory Management Using Prophet**
+
+### **Demand Forecasting**
+- **Definition**: Predict daily demand using historical sales data to optimize inventory levels.
+- **Tool Used**: Facebook Prophet.
+- **Key Components**:
+  - `yhat`: Predicted daily demand.
+  - `yhat_upper` and `yhat_lower`: Forecast uncertainty bounds.
+- **Purpose**: Ensure sufficient inventory while minimizing overstocking.
+- **Formula**:
+  - Safety Stock = (`yhat_upper` - `yhat`) * Lead Time.
+  - Optimal Inventory Level = `yhat` + Safety Stock.
+- **Example Calculation**:
+  - For a predicted demand (`yhat`) of 100 units with an upper bound of 120 units and a lead time of 5 days:
+    - Safety Stock = (120 - 100) * 5 = 100 units.
+    - Optimal Inventory Level = 100 + 100 = 200 units.
+- **Interpretation**:
+  - Safety stock ensures coverage for variability in demand.
+  - Optimal inventory level balances holding costs and service level requirements.
+
+---
+
+## **12. Price Elasticity of Demand (PED) and Dynamic Pricing**
+
+### **Price Elasticity of Demand (PED)**
+- **Definition**: Measures how demand responds to changes in price.
+- **Formula**:
+  - PED = (% Change in Quantity Demanded) / (% Change in Price).
+- **Example Calculation**:
+  - If a price increase from $20 to $22 causes a decrease in demand from 100 units to 90 units:
+    - % Change in Price = ((22 - 20) / 20) * 100 = 10%.
+    - % Change in Demand = ((90 - 100) / 100) * 100 = -10%.
+    - PED = -10% / 10% = -1.0.
+- **Interpretation**:
+  - PED < -1: Demand is price elastic.
+  - PED > -1: Demand is price inelastic.
+  - A PED of -1.0 indicates unitary elasticity.
+
+### **Dynamic Pricing Optimization**
+- **Definition**: Adjust prices dynamically to maximize revenue based on PED and forecasted demand.
+- **Formula**:
+  - Optimal Price = Current Price * (1 + PED / 100).
+- **Example Calculation**:
+  - For a product with a current price of $20 and a PED of -1.5:
+    - Optimal Price = $20 * (1 + (-1.5 / 100)) = $19.70.
+- **Interpretation**:
+  - The adjusted price balances revenue and demand elasticity, aiming for maximum profitability.
+- **Integration with Prophet**:
+  - Use forecasted demand (`yhat`) and PED predictions to dynamically adjust prices for each day.
+- **Performance Metrics**:
+  - Compare actual revenue from current pricing to optimal revenue calculated using dynamic pricing.
+
+---
+
+## **13. Delivery Optimization**
+
+### **Base Delivery Time Calculation**
+- **Definition**: Predict expected delivery time based on historical delivery data and shipping locations.
+- **Formula**:
+  - Base Delivery Time = Average Delivery Time + Additional Delay Factors.
+- **Components**:
+  - **Average Delivery Time**: Historical mean of delivery times.
+  - **Additional Delay Factors**: Influences like weather, holidays, or distance.
+- **Example Calculation**:
+  - For a historical average delivery time of 3 days with an additional delay of 1 day:
+    - Base Delivery Time = 3 + 1 = 4 days.
+
+### **Dynamic Delivery Adjustments**
+- **Definition**: Adjust delivery promises dynamically based on real-time conditions.
+- **Steps**:
+  - Identify peak periods (e.g., holidays) and account for extended delivery times.
+  - Monitor fulfillment rates and adjust buffer times to maintain service levels.
+- **Purpose**:
+  - Ensure timely delivery while optimizing route efficiency and minimizing delays.
+
+---
+
+## **Summary**
+
+Each of these analytical methods is designed to optimize specific business functions:
+1. **Inventory Management**: Balances holding costs and stockouts with accurate demand forecasting and safety stock calculations.
+2. **Dynamic Pricing**: Maximizes revenue by adjusting prices based on demand elasticity (PED) and forecasted sales.
+3. **Delivery Optimization**: Enhances customer satisfaction by dynamically adapting delivery promises to real-time conditions.
+These methods collectively enable data-driven decision-making for better inventory control, pricing strategies, and service-level management.
+
+
 # Appendix B: Technical Glossary
 
 | Term                         | Definition                                                                                                                                                                        |
