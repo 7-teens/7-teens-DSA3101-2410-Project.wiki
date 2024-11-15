@@ -1,4 +1,4 @@
-[Watch the ShopEase Demo Video](#): A comprehensive walkthrough of ShopEase's features, real-time assistance capabilities, and setup instructions.
+[Watch the ShopEase Demo Video](https://youtu.be/cyu-A8GxGtc?feature=shared): A comprehensive walkthrough of ShopEase's features, real-time assistance capabilities, and setup instructions.
 
 # Table of Contents
 
