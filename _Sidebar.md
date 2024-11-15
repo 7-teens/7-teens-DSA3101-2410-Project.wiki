@@ -31,8 +31,7 @@
 ](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/5:-Modeling#model-selection-criteria)
 * [Detailed Description of the Chosen Model
 ](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/5:-Modeling#detailed-description-of-the-chosen-model)
-* [Model Performance Metrics and Interpretation
-](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/5:-Modeling#model-performance-metrics-and-interpretationhttps://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/5:-Modeling#model-performance-metrics-and-interpretation)
+* [Model Performance Metrics and Interpretation](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/5:-Modeling#model-performance-metrics-and-interpretation)
 
 [6: Evaluation](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/6:-Evaluation)
 * [Evaluation of model performance against business objectives
