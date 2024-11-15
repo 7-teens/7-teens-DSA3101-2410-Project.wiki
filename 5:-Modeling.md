@@ -106,16 +106,24 @@ Prophet is an additive time-series forecasting model developed by Facebook. It d
    - The model-supported inventory strategy demonstrated superior performance in cost savings and revenue retention compared to static methods, ensuring both operational efficiency and customer satisfaction.
 
 ### **Interpretation**
-1. **Trend**:
-   - Identified long-term growth or decline patterns, aiding in capacity planning.
+1. **Trend and Seasonality Insights**:
+   - The model effectively captured long-term trends and recurring seasonal patterns in demand, enabling businesses to plan procurement, marketing, and staffing with better accuracy.
 
-2. **Seasonality**:
-   - Highlighted weekly and yearly demand fluctuations, enabling better staffing and stocking decisions.
+2. **Dynamic Inventory Management**:
+   - By using forecast upper bounds (`yhat_upper`) to calculate safety stock, the model suggested a dynamic inventory strategy that adjusted reorder points and stock levels in real time.
+   - This approach ensured a balance between minimizing holding costs and preventing stock-outs, addressing critical pain points in inventory management.
 
-3. **Regressor Insights**:
-   - Quantified the impact of external events (e.g., promotions) on demand, improving campaign strategies.
+3. **Regressor Impact**:
+   - External factors like promotions and campaigns were incorporated as regressors, providing granular insights into how these events influenced demand.
+   - This feature enabled preemptive adjustments in inventory and pricing strategies, aligning operations with demand-driving factors.
 
-4. **Dynamic Safety Stock**:
-   - Provided robust inventory strategies, ensuring optimal stock levels even during demand surges.
+4. **Cost and Revenue Optimization**:
+   - The suggested inventory strategy not only reduced operational costs but also optimized revenue retention by maintaining adequate stock levels during peak periods.
+   - Compared to traditional static inventory approaches, the Prophet-driven strategy consistently outperformed by dynamically responding to forecasted demand variations.
 
-This model not only met forecasting accuracy needs but also enhanced decision-making with its interpretability and flexibility.
+---
+
+### **Conclusion**
+The combination of accurate RMSE metrics, high coverage, and the proven effectiveness of the suggested inventory strategy underscores the reliability and utility of the Prophet model. This approach ensures that businesses are equipped to make data-driven decisions for inventory, pricing, and operational efficiency, resulting in significant cost savings and enhanced customer satisfaction.
+
+
