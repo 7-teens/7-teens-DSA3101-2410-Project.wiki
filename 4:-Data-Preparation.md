@@ -612,6 +612,49 @@ SG_customer = SG_customer.apply(process_checkout, axis=1)
 SG_customer
 sum(SG_customer.checkout_count_last_1_year)
 ```
+### Code Explanation
+
+This code simulates a detailed order generation process for customers over a year, considering shopping behaviors, special sales events, and customer preferences.
+
+#### **1. Define Customer Preferences**
+- Calculate the number of customers based on their preference for discounts (`high`, `moderate`, `low`, `a`, `b`) using predefined ratios.
+- Assign discount weight arrays to each group, representing their likelihood to shop during special events, weekends, or regular days.
+- Shuffle weights to randomize the customer distribution.
+
+#### **2. Special Sales Dates**
+- Define key sales dates such as **mega sales**, **seasonal events**, and **high-priority sales**.
+- Functions `is_more_special_date` and `is_less_special_date` identify whether a date corresponds to these events.
+
+#### **3. Generate Weighted Probabilities**
+- **Date Weights**: Use the `day_weight` function to assign weights based on special dates, weekends, or regular days.
+- **Time Weights**: Define time slots with different probabilities for shopping during morning, afternoon, or evening.
+
+#### **4. Generate Orders**
+- Generate orders for customers based on their `checkout_count` data over:
+  - Last 10 days
+  - Last 30 days
+  - Last 60 days
+  - Last 6 months
+  - The entire year (excluding the last 6 months)
+- Assign order times by sampling from weighted date and time distributions.
+- Associate each order with a product ID and customer ID.
+
+#### **5. Assign Campaign Information**
+- A `get_campaign_name` function maps each order to a campaign based on the order date (e.g., **Mega Sales** or **Seasonal Sales**).
+
+#### **6. Add `last_checkout_day` to Customers**
+- For each customer, determine the most recent order date from the order dataset.
+- Calculate the number of days since their last checkout or set a default value if no orders exist.
+
+#### **7. Output and Summary**
+- The final `order_dataset` contains:
+  - `order_id`, `order_time`, `product_id`, `customer_id`, `campaign_name`
+- The `SG_customer` dataset includes:
+  - Updated `last_checkout_day` and total checkout counts.
+
+This simulation captures customer purchasing behaviors while aligning with realistic sales trends and preferences.
+
+
 ### Making Synthetic Data for Prices Less Than 10 Cents
 
 To address suspiciously low prices for some products, we follow this approach:
