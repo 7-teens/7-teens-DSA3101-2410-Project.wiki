@@ -74,9 +74,9 @@ We are able to correctly identify the more impactful issues that occur throughou
 
 # Company and Industry Analysis
 
-## Company Analysis
+## 1. Company Analysis
 
-** Shopee’s History and Background: **
+**Shopee’s History and Background:**
 Shopee Singapore is the flagship operation of Shopee, a leading e-commerce platform in Southeast Asia and Taiwan. The company was launched in 2015 by Forrest Li, under the umbrella of Sea Group (formerly Garena), a global internet company headquartered in Singapore.
 
 **Founding and Launch (2015):**
@@ -252,7 +252,7 @@ Shopee has firmly established itself as a leading player in the e-commerce lands
 Shopee’s innovative strategies, localized approach, and customer-centric focus have positioned it as a dominant force in e-commerce across Southeast Asia and beyond. Its ability to adapt to diverse markets, foster engagement, and provide seamless experiences for both buyers and sellers ensures sustained growth and leadership in the competitive e-commerce landscape.
 
 
-### 2. Industry Analysis
+## 2. Industry Analysis
 
 **Key Trends and Developments:**
 
@@ -294,7 +294,7 @@ Shopee’s innovative strategies, localized approach, and customer-centric focus
 
 * Demand drivers: Increasing internet penetration, rising disposable incomes, and consumer preference for online shopping
 
-### 3. Market Analysis
+## 3. Market Analysis
 
 **Target market:** 
 
@@ -318,7 +318,7 @@ Shopee’s innovative strategies, localized approach, and customer-centric focus
 
 * Social commerce growth: Integration of social media features to enhance shopping experiences 
 
-### 4. Competitive Landscape
+## 4. Competitive Landscape
 **Direct and Indirect Competitors:**
 
 * Direct Competitors: Lazada, Tokopedia, Bukalapak
@@ -338,7 +338,7 @@ Shopee’s innovative strategies, localized approach, and customer-centric focus
 
 * Competitors focus on logistics, product variety, and pricing strategies. Shopee differentiates itself through its mobile-first approach, localized campaigns, and social commerce features 
 
-### 5. Customer Analysis
+## 5. Customer Analysis
 
 **Customers:** 
 * Shopee’s customers include individual consumers and small to medium-sized businesses 
@@ -359,7 +359,7 @@ Shopee’s innovative strategies, localized approach, and customer-centric focus
 
 * Shopee focuses on providing a seamless and enjoyable shopping experience from browsing to delivery, with features like Shopee Guarantee for secure transactions
 
-### 6. Financial Analysis
+## 6. Financial Analysis
 
 **Financial Health:** 
 
