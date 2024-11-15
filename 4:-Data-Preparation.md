@@ -677,10 +677,7 @@ SG_customer.to_csv('SG_customers.csv', index=False)
 products.to_csv('products_cleaned.csv', index=False)
 ```
 
-## Data Validation
-To be Implemented
-
-## Feature engineering techniques
+# Feature engineering techniques
 
 ## Data simulation
 This section details the process of generating synthetic data to simulate the performance of different marketing channels, campaigns and sales for Shopee. The aim is to attempt to create a realistic dataset that can be used for our analysis, enabling us to have a better understanding of the effectiveness of various marketing strategies and campaigns.
