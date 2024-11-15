@@ -139,6 +139,38 @@ def assign_ships_from(row):
 products['Ships_From'] = products.apply(assign_ships_from, axis=1)
 
 ```
+This code processes and cleans a dataset of products, focusing on extracting key attributes, normalizing values, and deriving additional insights.
+
+1. **Extracting 'Stock' and 'Ships From'**:
+   - Use regular expressions to extract the `Stock` quantity and the `Ships From` location from the `specification` column.
+   - Missing `Stock` values are filled with `0` and converted to integers.
+
+2. **Currency Conversion (MYR to SGD)**:
+   - Convert `price_ori` and `price_actual` from Malaysian Ringgit (MYR) to Singapore Dollars (SGD) using the exchange rate (3.21118).
+
+3. **Rating and Sold Count Conversion**:
+   - Convert `total_rating` and `total_sold` values, handling formats like `'8.1k'` (representing 8100) and other numeric strings.
+
+4. **Favorite Count Conversion**:
+   - Extract and clean favorite counts from strings like `'Favorite (123)'` using a helper function and the same conversion logic as ratings.
+
+5. **Dropping Irrelevant Columns**:
+   - Remove unnecessary columns (e.g., `delivery`, `specification`, `idHash`) to simplify the dataset.
+
+6. **Adding Product IDs**:
+   - Create a unique `product_id` for each product by indexing the DataFrame.
+
+7. **Mapping Shipping Locations**:
+   - Standardize `Ships_From` values by mapping specific locations to their respective countries, defaulting to "Malaysia" for unmapped locations.
+
+8. **Splitting Categories**:
+   - Split the `item_category_detail` column into `main_category`, `mid_category`, and `sub_category` based on a `|` delimiter.
+
+9. **Assigning 'Ships_From' Based on Category**:
+   - Apply a function to determine the `Ships_From` location probabilistically, depending on the product's `main_category`:
+     - For `Electronics`, 80% of products are assumed to ship from Singapore.
+     - For other categories, 40% are assumed to ship from Singapore.
+
 ### Removing Irrelevant Columns
 1. **Automotive (e.g., Cars)**:  
    - Exclude categories like cars and other automotive items that cannot be sold on Shopee Singapore.  
