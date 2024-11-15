@@ -252,7 +252,7 @@ http://localhost:8888
    - **Future Forecast**:
      - `future_forecast`: Projects demand for the next month using the entire dataset (`sub_cat_df`), enabling proactive inventory management.
 
-
+```
 from Prophet_Forecast import forecast_next_n_months
 
 sale_dates = {'high_priority_mega_sales_dates':['2019-11-11', '2019-09-09', '2019-10-10', '2019-12-12'],
@@ -267,7 +267,7 @@ lead_time = avg_lead_time
 product_price = avg_checkout_price
 
 future_forecast = forecast_next_n_months(sub_cat_df, sale_dates, number_of_months_to_forecast, current_stock, current_produce_cost, current_holding_cost, lead_time, product_price)
-
+```
 ---
 
 #### Insights
