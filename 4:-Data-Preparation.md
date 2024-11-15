@@ -547,7 +547,7 @@ SG_customer
 from datetime import date
 ```
 # Ensure order_time is in datetime format
-``
+```
 order_dataset['order_time'] = pd.to_datetime(order_dataset['order_time'], errors='coerce')
 ```
 # Function to apply the logic based on 'last_checkout_day'
@@ -561,6 +561,7 @@ def process_checkout(row):
     return row
 ```
 # Apply the function to the DataFrame
+
 ```
 SG_customer = SG_customer.apply(process_checkout, axis=1)
 SG_customer
@@ -572,7 +573,7 @@ Although Pricing is similar for most products (since the supplier is the same), 
 products[products.price_ori < 1].head()
 ```
 **WARNING** Need more research, for now its only by observation, will be multiplied by scalar factor 4:
-```
+
 # Apply different multipliers based on the conditions
 ```
 products.loc[products['price_ori'] < 0.01, ['price_ori', 'price_actual']] = products.loc[products['price_ori'] < 0.01, ['price_ori', 'price_actual']].apply(lambda x: x * np.random.randint(10, 15), axis=1)
