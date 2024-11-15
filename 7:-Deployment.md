@@ -231,7 +231,7 @@ http://localhost:8888
 
 #### Key Components and Setup
 1. **Sales Event Dates**:
-   - `sale_dates`: Default set to 'None'. A dictionary defining various promotional and seasonal sales dates, structured to impact the forecast:
+   - `sale_dates`: Default set to 'None'. A dictionary defining various promotional and seasonal sales dates, structured to impact the forecast. An example includes the following:
      - `high_priority_mega_sales_dates`: Key sales events anticipated to drive high demand.
      - `additional_mega_sales_dates`: Additional promotions that may moderately increase demand.
      - `other_seasonal_sales_dates`: Various seasonal events and holidays that could affect sales patterns.
@@ -247,11 +247,11 @@ http://localhost:8888
      - `product_price`: Selling price of the product.
 
 3. **Forecast Scenarios**:
-   - **Test Forecast** (`test_period`): 
-     - `test_forecast`: Generates a forecast for the month following the `test_period` (`2019-07-31`) to assess the model's accuracy on historical data.
    - **Future Forecast**:
      - `future_forecast`: Projects demand for the next month using the entire dataset (`sub_cat_df`), enabling proactive inventory management.
-
+   - **Optimal Inventory Strategy**:
+     - `plot_inventory_strategy`: Projects optimal inventory strategy for the next month using the forecasted dataset (`future_forecast`), enabling proactive inventory management.
+    
 ```
 from Prophet_Forecast import forecast_next_n_months
 
@@ -261,10 +261,10 @@ sale_dates = {'high_priority_mega_sales_dates':['2019-11-11', '2019-09-09', '201
 
 number_of_months_to_forecast = 1
 current_stock = 11
-current_produce_cost = avg_produce_cost
-current_holding_cost = avg_holding_cost
-lead_time = avg_lead_time
-product_price = avg_checkout_price
+current_produce_cost = 2
+current_holding_cost = 0.5
+lead_time = 5
+product_price = 20
 
 future_forecast = forecast_next_n_months(sub_cat_df, lead_time, sale_dates, number_of_months_to_forecast)
 plot_inventory_strategy(future_forecast, current_stock, current_produce_cost, current_holding_cost, lead_time, product_price)
