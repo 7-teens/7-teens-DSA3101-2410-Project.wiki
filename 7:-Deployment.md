@@ -221,4 +221,5 @@ Explanation:
 ### Step 4: Access the Application
 Once the container is running, open a web browser and go to:
 ```
+http://localhost:8888
 ```
