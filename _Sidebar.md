@@ -85,10 +85,8 @@
 * [List of Citations for External Sources Used and Links to Relevant Documentation or Research Papers](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/13:-References#list-of-citations-for-external-sources-used-and-links-to-relevant-documentation-or-research-papers)
 
 [14: Appendices](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/14:-Appendices)
-* [Additional information (not included in the main sections)
-](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/14:-Appendices#additional-information-not-included-in-the-main-sections)
-* [Technical explanations or proofs (if necessary)
-](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/14:-Appendices#technical-explanations-or-proofs-if-necessary)
+* [Appendix A: Analytical Methods and Calculations](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/14:-Appendices#appendix-a-analytical-methods-and-calculations)
+* [Appendix B: Technical Glossary](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/14:-Appendices#appendix-b-technical-glossary)
 
 [15: Optional Deliverable](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/15.-Optional-Deliverable)
 * [Chatbot](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/15.-Optional-Deliverable#chatbot)
