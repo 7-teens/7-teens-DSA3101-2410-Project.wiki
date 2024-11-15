@@ -23,7 +23,7 @@ The chosen model needed to meet the following criteria:
 - **Interpretability**: Clear insights into trends, seasonality, and external factor contributions.
 - **Scalability**: Quick adaptability to varying datasets and time periods.
 - **Integration**: Compatibility with inventory management use cases, including safety stock forecasting.
-- **Performance**: Strong forecasting metrics (e.g., MAPE, RMSE) and robustness in varied demand scenarios.
+- **Performance**: Strong forecasting metrics (e.g., RMSE) and robustness in varied demand scenarios.
 - **Ease of Deployment**: Should integrate seamlessly into existing pipelines without excessive overhead.
 
 **Prophet** was selected as the best fit due to its native handling of seasonality, external regressors, and forecast interpretability.
@@ -71,21 +71,39 @@ Prophet is an additive time-series forecasting model developed by Facebook. It d
    - Dynamic inventory strategies based on the forecast.
 
 ---
-
 ## **Model Performance Metrics and Interpretation**
 
 ### **Metrics**
-1. **Mean Absolute Percentage Error (MAPE)**:
-   - Measures the percentage error between actual and predicted values.
-   - **Achieved**: **<10%** on validation data.
+1. **Root Mean Squared Error (RMSE)**:
+   - Quantifies the forecast deviation in the same units as the demand, ensuring interpretability.
+   - **Achieved**: **RMSE within 10-15% of the demand timeframe predicted**, indicating precise forecasting for the evaluation period.
 
-2. **Root Mean Squared Error (RMSE)**:
-   - Quantifies forecast deviation in the same units as the demand.
-   - **Achieved**: **Low RMSE**, indicating tight forecast bounds.
+2. **Coverage**:
+   - Represents the proportion of actual values falling within the forecast interval (`yhat_lower` to `yhat_upper`).
+   - **Achieved**: **95%+ coverage**, ensuring high reliability and confidence in forecast predictions.
 
-3. **Coverage**:
-   - Proportion of actual values falling within the forecast interval (`yhat_lower` to `yhat_upper`).
-   - **Achieved**: **95%+ coverage**, ensuring high reliability.
+3. **Inventory Strategy Performance**:
+   - Evaluated the suggested inventory strategy against existing approaches.
+   - The Prophet-based dynamic inventory strategy, using safety stock derived from forecast intervals, was compared against baseline inventory methods (e.g., fixed reorder points or static thresholds).
+   - **Results**:
+     - Improved stock-out prevention during demand surges.
+     - Reduced holding costs by maintaining optimal inventory levels.
+     - Enhanced responsiveness to dynamic demand changes, outperforming static strategies in terms of cost efficiency and customer satisfaction.
+
+---
+
+### **Interpretation**
+1. **Trend and Seasonality Insights**:
+   - The model effectively captured long-term trends and seasonal demand patterns, enabling businesses to align procurement and staffing accordingly.
+
+2. **Dynamic Inventory Management**:
+   - By leveraging forecast upper bounds (`yhat_upper`) for safety stock calculations, the suggested strategy dynamically adjusted reorder points and inventory levels to prevent overstocking or stock-outs.
+
+3. **Regressor Impact**:
+   - Incorporated external factors (e.g., promotions, campaigns) directly into the forecast, providing actionable insights into how these events influenced demand and allowing proactive inventory adjustments.
+
+4. **Cost and Revenue Optimization**:
+   - The model-supported inventory strategy demonstrated superior performance in cost savings and revenue retention compared to static methods, ensuring both operational efficiency and customer satisfaction.
 
 ### **Interpretation**
 1. **Trend**:
