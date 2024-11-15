@@ -26,17 +26,20 @@ products = pd.read_csv("products.csv")
 ```
 
 ## 2. Data Inspection
-Key Task Covered:
-- Analyze data types and structures
-- Identify missing or incomplete data
-- Detect outliers and anomalies
-- Assess data distribution and patterns
+### Key Tasks Covered
+1. **Analyze data types and structures**: Verify data types, formats, and structure consistency.
+2. **Identify missing or incomplete data**: Locate, quantify, and assess patterns of missing data.
+3. **Detect outliers and anomalies**: Identify and investigate unusual or extreme values.
+4. **Assess data distribution and patterns**: Understand trends, distributions, and relationships in the data.
+
+---
 
 ### Data Inspection for Customer Table
-- Left join 2 customer tables
-- Filtering country to 7 - Singapore
-- Dropping unnecessary columns
-- Renaming columns
+1. **Left Join Two Customer Tables**: Merge tables to enrich data while keeping all records from the first table.
+2. **Filter for Country Code 6 (Singapore)**: Focus analysis on a specific region.
+3. **Drop Unnecessary Columns**: Remove irrelevant or redundant fields to streamline the dataset.
+4. **Rename Columns**: Use clear, descriptive names for better readability and consistency.
+
 
 ```
 customer = pd.merge(customer, customer_age, how='left', on='user_id')
@@ -58,11 +61,21 @@ SG_customer = SG_customer.reset_index()
 ### Data Cleaning For Products
 ```
 
-For Products dataset, we have something scraped from Shopee Malaysia. We notice that Shopee Singapore and Malaysia have similar pricing and delivery location (since Shopee Singapore mostly imports products from other country). Here what we do:
-1. Change Type for necessary columns from string to Int, Change currency from MYR to SGD based on today's exchange rate
-2. Extracting Information in Specification (delivery location, etc)
-3. Apply function to extract main category, middle category, and sub category
-4. Dropping unecessary Columns
+### Data Inspection for Products Dataset
+We are working with data scraped from Shopee Malaysia. Given the similarities in pricing and delivery between Shopee Malaysia and Singapore, we take the following steps:
+
+1. **Change Data Types and Currency**:  
+   - Convert necessary columns from string to integer.  
+   - Change currency from MYR to SGD using today's exchange rate.  
+
+2. **Extract Information in Specifications**:  
+   - Extract details such as delivery location and other relevant attributes from the specifications column.  
+
+3. **Categorization**:  
+   - Apply a function to extract main category, middle category, and subcategory for better organization.  
+
+4. **Drop Unnecessary Columns**:  
+   - Remove irrelevant or redundant columns to simplify the dataset.  
 
 ```
 # Use regular expressions to extract 'Stock' and 'Ships From' values
@@ -125,11 +138,17 @@ def assign_ships_from(row):
 # Apply function to 'Ships_From' column based on 'main_category'
 products['Ships_From'] = products.apply(assign_ships_from, axis=1)
 
-# Removing Irrelevant Columns
 ```
-1. Automotive -> cars etc, as you cannot sell it in shopee singapore
-2. muslim fashion
-3. free gifts which cause outliers in prices
+### Removing Irrelevant Columns
+1. **Automotive (e.g., Cars)**:  
+   - Exclude categories like cars and other automotive items that cannot be sold on Shopee Singapore.  
+
+2. **Muslim Fashion**:  
+   - Remove this category if it's not relevant to the target market or analysis.  
+
+3. **Free Gifts**:  
+   - Eliminate free gifts that create outliers in price data.  
+
 ```
 products = products[~((products.mid_category == 'Automotive') & (products.price_actual > 1000))]
 products = products[~(products.main_category == 'Muslim Fashion')]
@@ -146,7 +165,7 @@ products.head(5)
 products.main_category.value_counts()
 products.isna().sum()
 
--1 -> No rating
+# -1 -> No rating
 
 # Fill price_ori with price_actual if price_ori is NA and vice versa
 products.loc[products['price_ori'].isna() & products['price_actual'].notna(), 'price_ori'] = products['price_actual']
@@ -163,25 +182,34 @@ products['item_rating'].fillna(-1, inplace=True)
 products['total_sold'].fillna(0, inplace=True)
 products['favorite'].fillna(0, inplace=True)
 
-````
+```
 
 ## 3. Synthetic Data Generation
+Due to limited data availability (checkout count without order details), synthetic data is generated as follows:
 
-We have shortage on data, since we only have checkout count but not order generated, we plan to make synthetic data for the orders. Our plan for making synthetic data is:
-1. Make Synthetic Data for Age, then
-2. Make Synthetic Data for checkout count in last 6 months and 1 year, then
-3. Make Synthetic Data for orders, then
-4. Match last checkout date between customer dataset and orders dataset, then
-5. Match last login date with last checkout date.
-6. Make Synthetic Data for prices less than 25 cents.
-    
-### Making Synthetic Data for Age
-We assume age of customer are independent of one another and normally distributed accross all sample customer. Based on Statista report on cross border online shopper in Singapore, we obtain age groups follows distribution as follow:
-- 18-24 : 13%
-- 25-34 : 20%
-- 35-44 : 22%
-- 45-54 : 22%
-- 55-64   : 23%
+1. **Synthetic Data for Age**:  
+   - Simulate customer ages assuming independence and normal distribution across all customers.  
+   - Age groups are derived from a Statista report on cross-border online shoppers in Singapore:  
+     - 18–24: 13%  
+     - 25–34: 20%  
+     - 35–44: 22%  
+     - 45–54: 22%  
+     - 55–64: 23%  
+
+2. **Synthetic Data for Checkout Count**:  
+   - Generate synthetic checkout data for the last 6 months and 1 year.  
+
+3. **Synthetic Data for Orders**:  
+   - Create order data based on synthetic checkout data and other relevant patterns.  
+
+4. **Matching Last Checkout Date**:  
+   - Align the last checkout date between the customer dataset and the orders dataset.  
+
+5. **Matching Last Login Date**:  
+   - Ensure the last login date corresponds to or precedes the last checkout date.  
+
+6. **Synthetic Data for Prices**:  
+   - Generate data for items priced below 25 cents to address pricing gaps.  
 
 ```
 np.random.seed(42)
@@ -202,8 +230,18 @@ SG_customer.loc[missing_age_mask, 'age'] = random_ages
 SG_customer['gender'] = np.random.choice(['Male', 'Female'], size=len(SG_customer))
 ```
 
-### Making Synthetic Data for Checkout Count in last 6 Months and 1 Year
-The idea behind this is to apply linear regression for each customer, as we have checkout count for last 10 days, last 30 days, and last 60 days.
+### Making Synthetic Data for Checkout Count in Last 6 Months and 1 Year
+
+To estimate checkout counts for the last 6 months and 1 year, we employ the following approach:
+
+1. **Linear Regression Model**:  
+   - Utilize checkout count data for the last 10, 30, and 60 days as input features.  
+   - Fit a linear regression model for each customer to predict their checkout count over extended periods.  
+
+2. **Extrapolation**:  
+   - Use the regression model to project checkout counts for 6-month and 1-year intervals.  
+
+This approach leverages existing short-term data trends to generate realistic long-term synthetic data for checkout counts.  
 
 ```
 from sklearn.linear_model import LinearRegression
@@ -255,19 +293,21 @@ SG_customer['checkout_count_last_1_year'] = SG_customer['checkout_count_last_1_y
 SG_customer.head(5)
 sum(SG_customer.checkout_count_last_1_year)
 ```
-
 ### Making Synthetic Data for Orders
-For orders there are 3 main parts that need to be considered:
-1. Order Time (morning/noon/night)
-2. Order Date (weekdays/weekends/payday)
-3. Product Categories
 
-For Order Time, we will assume that it is independent for each customer, we will just apply random distribution with probabilities specified.
+Synthetic order data generation considers three key aspects:
 
-For Order Date, it is highly dependent on Checkout Count.
-Order Date -> Assume all other than weekends have same probability, some public holiday should have more probability + shopee promotional on 9.9, 10.10, 11.11, 12.12, Black Friday etc. 
+1. **Order Time (Morning/Noon/Night)**:  
+   - Assume order time is independent for each customer.  
+   - Apply a random distribution with specified probabilities for morning, noon, and night order times.  
 
-For Product Categories: random
+2. **Order Date (Weekdays/Weekends/Paydays)**:  
+   - Correlate order dates with checkout count to reflect realistic purchasing behavior.  
+   - Assign equal probability to weekdays except for weekends.  
+   - Increase probability for specific dates like public holidays and promotional events (e.g., 9.9, 10.10, 11.11, 12.12, Black Friday).  
+
+3. **Product Categories**:  
+   - Assign product categories randomly to each order, reflecting the diversity of customer preferences.  
 
 ```
 from datetime import datetime, timedelta
@@ -540,15 +580,25 @@ SG_customer = SG_customer.apply(process_checkout, axis=1)
 SG_customer
 sum(SG_customer.checkout_count_last_1_year)
 ```
+### Making Synthetic Data for Prices Less Than 10 Cents
 
-### Making Synthetic Data for prices less than 10 cents
-Although Pricing is similar for most products (since the supplier is the same), some products which has less price less than 10 cents seems a bit suspicious. We will first identify distribution of such products and apply function to match the actual price in Singapore Marketplace
+To address suspiciously low prices for some products, we follow this approach:
+
+1. **Identify Distribution**:  
+   - Analyze the distribution of products priced below 10 cents to understand their characteristics and frequency.  
+
+2. **Adjust Pricing**:  
+   - Apply a function to align these prices with actual pricing trends observed in the Singapore marketplace.  
+   - Ensure adjustments are consistent with marketplace norms and supplier pricing.  
 
 ```
 products[products.price_ori < 1].head()
 ```
 
-**WARNING** Need more research, for now its only by observation, will be multiplied by scalar factor 4:
+### **WARNING**: Need More Research
+
+- Current approach is based on observation only, requiring further research to ensure accuracy.  
+- For now, prices below 10 cents will be adjusted by multiplying them by a scalar factor of 4.  
 
 ```
 # Apply different multipliers based on the conditions
