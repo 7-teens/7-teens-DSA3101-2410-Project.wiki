@@ -1,9 +1,26 @@
-# Data sources and collection methods
-Raw datasets were downloaded through Kaggle from the following links:
+# Data Sources and Collection Methods
 
-[Shopee Sales Data Apr - May 2023](https://www.kaggle.com/datasets/yoongsin/shopee-sample-data)
+To conduct a comprehensive analysis on customer behavior, sales patterns, and pricing strategies, raw datasets were acquired from reputable sources on Kaggle. The datasets provide a rich variety of features that capture key aspects of the Shopee platform’s operations, customer interactions, and sales transactions.
 
-[Shopee Code League 2020](https://www.kaggle.com/datasets/davydev/shopee-code-league-20)
+1. **[Shopee Sales Data Apr - May 2023](https://www.kaggle.com/datasets/yoongsin/shopee-sample-data)**  
+   This dataset includes sales records from April to May 2023 on the Shopee platform, capturing a recent snapshot of customer transactions and product performance. It offers valuable insights into:
+   - **Sales transactions**: Details of each purchase, including order date and product information.
+   - **Product attributes**: Data such as product category, price, and discounts, which are essential for analyzing customer purchasing patterns, demand fluctuations, and pricing effectiveness.
+   - **Customer engagement**: Information on user interactions with the platform, including purchase frequency and product ratings, which help assess customer satisfaction and loyalty.
+
+   By analyzing this dataset, we can gain insights into short-term trends in customer behavior and identify patterns in sales performance, demand, and product popularity. This dataset also serves as a benchmark to compare monthly fluctuations in sales and demand across different product categories.
+
+2. **[Shopee Code League 2020](https://www.kaggle.com/datasets/davydev/shopee-code-league-20)**  
+   This dataset was sourced from the Shopee Code League, a data competition hosted by Shopee in 2020. It includes historical data that enables long-term analysis and trend identification. The dataset comprises:
+   - **Customer demographics and purchase behavior**: Data on customer profiles and past purchasing activity, essential for customer segmentation and lifetime value (CLV) calculations.
+   - **Product-level data**: Detailed information on various product categories, subcategories, and pricing, which is crucial for demand forecasting, pricing optimization, and competition analysis.
+   - **Sales and promotions**: Information on discounts and promotional campaigns, allowing for evaluation of the effectiveness of different marketing channels and promotional activities on sales uplift.
+
+   The combination of both datasets allows for a more holistic understanding of Shopee’s customer base, sales trends, and the effectiveness of different marketing and pricing strategies. While the 2023 dataset provides recent transactional data, the 2020 dataset offers historical insights that enable comparisons over time, revealing changes in customer preferences, pricing trends, and marketing strategy outcomes.
+
+By leveraging these datasets, we can perform advanced analyses on customer purchasing behavior, forecast demand, and develop dynamic pricing models. Additionally, these data sources support customer segmentation and churn analysis, which are essential for building targeted retention and marketing strategies.
+
+---
 
 # Data Dictionary             
 
