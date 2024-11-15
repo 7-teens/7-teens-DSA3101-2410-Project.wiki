@@ -47,7 +47,3 @@
 └── requirements.txt
 
 ```
-
-## Dependency management
-
-## Code style guide adherence
