@@ -129,7 +129,8 @@ To maximize the benefit of local stock, we can also enhance the order fulfillmen
    - **Attract Customers Seeking Fast Delivery**: Customers looking for quick fulfillment will be encouraged to choose locally stocked items.
    - **Increase Customer Trust**: Local stock implies faster delivery and easier return processes,  which can boost confidence in the purchase.
    - **Promote Sustainability**: By reducing the need for international shipments, this option supports our sustainability goals by lowering the carbon footprint.
-* **Streamlined Order Fulfillment Process**: When a new order is placed, the system will automatically check for available returned items in the Singapore fulfillment center before sourcing from overseas. If a returned item is in stock locally:
+* **Streamlined Order Fulfillment Process**: When a new order is placed, the system will automatically check for available returned items in the Singapore fulfillment center before sourcing from overseas. 
+If a returned item is in stock locally:
    - It will be shipped directly to the customer, reducing delivery times and eliminating international shipping fees.
    - This automated process minimizes manual checks, ensuring efficient fulfillment 
 and seamless integration with existing workflows.
