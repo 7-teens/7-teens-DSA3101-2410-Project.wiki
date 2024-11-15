@@ -2171,6 +2171,5 @@ Customer Metrics: The number of new vs. returning customers engaged in each camp
 
 We will later use this SQL query as a tool to visualize AOV trends across the various marketing channels and campaigns. 
 
-## Final dataset structure
 
 
