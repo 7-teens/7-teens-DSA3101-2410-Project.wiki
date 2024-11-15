@@ -1186,7 +1186,7 @@ campaign_df['target_audience'].fillna('new customer', inplace=True)
 
 * **Merging Data:** The campaign data frame is merged with an existing data frame `customers_df` to include a `target_audience `column. This column specifies whether the customer is a new or returning customer.
 * The merge is performed on the customer_id column, and it uses a left join to ensure all campaign entries are retained.
-* ** Handling Missing Values:** After the merge, any missing values in the `target_audience` column are filled with the string 'new customer', indicating that customers without a specified audience type are considered new.
+* **Handling Missing Values:** After the merge, any missing values in the `target_audience` column are filled with the string 'new customer', indicating that customers without a specified audience type are considered new.
 
 
 ### **Shopee Sales Dataset**
