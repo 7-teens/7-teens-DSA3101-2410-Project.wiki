@@ -82,7 +82,7 @@ By addressing these areas, Shopee can enhance its operational efficiency, improv
 1. **Behavioural Insights**: Successfully identify key factors influencing customer purchasing behaviour, retention, and lifetime value by leveraging advanced data analysis and segmentation techniques.
 2. **Targeted Recommendations**: Deliver precise, data-driven recommendations to optimize marketing strategies, such as personalized campaigns or promotional activities tailored to customer segments.
 3. **Pain Point Resolution**: Identify and address specific customer pain points, translating into actionable solutions that enhance overall user experience.
-4. **Scalable Strategies**: Propose scalable engagement strategies that support long-term customer loyalty, ensuring sustainable business growth.
+4. **Churn Reduction and Retention Optimization**: Analyse churn patterns to identify at-risk customers and uncover underlying causes, enabling the design of targeted strategies to optimize retention and maximize customer lifetime value.
 
 ### **Subgroup B: Supply Chain and Pricing Optimization**
 1. **Bottleneck Identification**: Accurately identify critical bottlenecks in the supply chain using comprehensive data analysis, focusing on areas with the highest potential to impact efficiency and customer satisfaction.
