@@ -146,7 +146,3 @@ Raw datasets were downloaded through Kaggle from the following links:
 
 ---
 
-## Initial data exploration findings
-
-## Data quality assessment
-
