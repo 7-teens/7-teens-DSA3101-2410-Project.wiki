@@ -5,9 +5,7 @@ Raw datasets were downloaded through Kaggle from the following links:
 
 [Shopee Code League 2020](https://www.kaggle.com/datasets/davydev/shopee-code-league-20)
 
-# Data Dictionary and Entity Relationship Diagram (ERD)		             
-
-## Data Dictionary 
+# Data Dictionary             
 
 **customer_data.csv**
 
@@ -140,7 +138,7 @@ Raw datasets were downloaded through Kaggle from the following links:
 
 ---
 
-## Entity Relationship Diagram (ERD)
+# Entity Relationship Diagram (ERD)		             
 
 <img width="1386" alt="ERD" src="https://github.com/user-attachments/assets/59df2212-53fb-457c-80e1-9dc65402739a">
 
