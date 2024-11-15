@@ -1,21 +1,13 @@
-## Data cleaning processes
 This notebook focuses on the essential steps for preparing the dataset for analysis. It includes data loading, cleaning, transformation, and feature engineering processes to ensure the dataset is ready for modeling and analysis. Key tasks covered:
 
 1. **Data Collection & Integration**
 2. **Data Inspection**: 
 3. **Data Cleaning** 
-3. **Synthetic Data Generation**
+4. **Synthetic Data Generation**
 
-# Processing libraries
+---
 
-```
-import numpy as np
-import pandas as pd
-from matplotlib import pyplot as plt
-np.random.seed(42)
-```
-
-## 1. Data Loading
+# 1. Data Collection & Integration
 
 ```
 1. **customer and customer_age dataframe**: Obtained from Shopee Code League
@@ -26,7 +18,8 @@ customer_age = pd.read_csv("users.csv") # age domain etc
 products = pd.read_csv("products.csv")
 ```
 
-## 2. Data Inspection
+# 2. Data Inspection
+
 ### Key Tasks Covered
 1. **Analyze data types and structures**: Verify data types, formats, and structure consistency.
 2. **Identify missing or incomplete data**: Locate, quantify, and assess patterns of missing data.
