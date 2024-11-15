@@ -40,29 +40,41 @@ The primary business problem for Shopee is maximizing revenue while staying rele
 
 By addressing these areas, Shopee can enhance its operational efficiency, improve customer satisfaction, and ultimately maximize its revenue. Staying relevant in the competitive e-commerce market requires continuous innovation and data-driven decision-making to adapt to changing consumer demands and market conditions, which is what our project aims to help Shopee Singapore achieve. 
 
-# Key Stakeholders and Their Needs
+---
 
-## 1. **Marketing and Retention Teams**  
-   - **Needs**: Insights into customer behavior and segment-specific retention trends to tailor engagement campaigns that target at-risk customer groups.
-   - **Success Criteria**: Identification of high-risk segments, optimized campaigns to reduce churn, and targeted recommendations for increasing CLV through strategic engagement efforts.
-   
-## 2. **Data and Analytics Teams**  
-   - **Needs**: Comprehensive data on customer lifetime value and churn metrics for analysis, enabling accurate tracking of retention initiatives' effectiveness.
-   - **Success Criteria**: Implementation of reliable churn and CLV calculations segmented by customer demographics, engagement, and campaign type, allowing precise monitoring and evaluation.
+## Key Stakeholders and Their Needs
 
-## 3. **Product and Customer Experience Teams**  
-   - **Needs**: Understanding of key drivers behind customer loyalty to improve the overall user experience and ensure alignment with customer needs.
-   - **Success Criteria**: Insights into customer preferences and behaviors, translating to actionable recommendations that enhance the value provided by products and services.
+### 1. **Marketing and Retention Teams**  
+   - **Needs**: In-depth insights into customer purchasing behavior, retention patterns, and segment-specific trends to design tailored engagement strategies for various customer groups, particularly those at risk of churning. This includes the ability to analyze historical sales data, identify patterns, and determine key factors influencing purchasing decisions. The team requires customer segmentation models to better target campaigns and evaluate the effectiveness of retention strategies. Additionally, they need performance metrics on marketing channels to determine the ROI of each channel and understand the impact of promotional activities on sales and customer retention.
 
-## 4. **Executive Leadership**  
-   - **Needs**: High-level understanding of retention and CLV trends to assess business performance and prioritize investments that maximize customer profitability.
-   - **Success Criteria**: Strategic recommendations on high-value segments, along with quantified benefits of proposed retention strategies, demonstrating clear impact on long-term profitability.
+### 2. **Data and Analytics Teams**  
+   - **Needs**: Access to a comprehensive and clean dataset that includes metrics on customer lifetime value (CLV), churn rates, purchasing behavior, and pricing sensitivity. The team needs tools for customer segmentation, retention analysis, and predictive analytics to forecast churn and segment customers based on behavior and value. Insights on price elasticity, demand forecasting, and inventory optimization are also essential for making data-driven decisions about pricing strategies and demand management. This team requires integration of data from multiple sources to provide a holistic view of market trends and customer preferences to support strategy development across departments.
 
-## 5. **Sellers/Customer Service Teams**  
-   - **Needs**: Efficient inventory management, up-to-date order tracking and delivery status information, accurate product details, and quick response times are essential for optimizing operations and enhancing customer satisfaction.
+### 3. **Product and Customer Experience Teams**  
+   - **Needs**: Clear understanding of the drivers behind customer loyalty, satisfaction, and overall user experience. The team needs data on customer purchasing patterns, loyalty indicators, and factors affecting customer satisfaction, such as delivery times, product availability, and ease of use of pricing features. They require customer insights that allow for improved personalization and interface enhancements to align with customer expectations. Understanding which product features and services enhance the customer journey is crucial to building loyalty and reducing friction points throughout the user experience.
 
-## 6. **Customers**  
-   - **Needs**: High product availability, fast delivery, reliable support, and easy return options are key to providing a seamless and satisfying customer experience.
+### 4. **Executive Leadership**  
+   - **Needs**: High-level and actionable insights into overall business performance, with specific focus on customer retention, lifetime value (CLV), profitability, and market trends. Leadership needs visibility into how pricing, inventory, and retention strategies influence long-term customer profitability. Additionally, they require a summary of critical KPIs, such as marketing ROI, customer demand trends, and inventory efficiency, to guide investment decisions, allocate resources effectively, and ensure alignment with business objectives. This includes both a macro perspective on the competitive landscape and micro-level details on customer retention and profitability.
+
+### 5. **Sales and Seller Relationship Team**  
+   - **Needs**: Real-time tools and data to support sellers in managing inventory levels, optimizing prices, and understanding customer demand. The team needs efficient inventory tracking, order status updates, and insights into delivery timelines to enhance operational efficiency. They require detailed pricing and demand data to guide sellers in adopting dynamic pricing strategies that align with market conditions. This team also needs to provide sellers with customer feedback on product demand and pricing to help them optimize their offerings and maximize revenue.
+
+### 6. **Algorithm Development Team**  
+   - **Needs**: Access to high-quality data on price elasticity, competition, customer purchasing patterns, and demand fluctuations. The team requires data and tools to develop and refine machine learning algorithms for dynamic pricing that adjusts in real-time based on demand, competition, and inventory levels. They need predictive analytics to anticipate changes in market demand and to design adaptive models that account for seasonal trends, promotional campaigns, and competitor pricing. Additionally, they require a testing environment to continuously evaluate and improve algorithm performance.
+
+### 7. **Platform Operations Team**  
+   - **Needs**: Robust infrastructure to ensure seamless execution of dynamic pricing and inventory management strategies across the platform. The team needs tools for monitoring and managing real-time adjustments to pricing and inventory without impacting platform stability or the customer experience. They require system alerts and diagnostics to quickly identify and resolve any issues arising from price or inventory changes, as well as data on system performance to maintain operational integrity.
+
+### 8. **Customers**  
+   - **Needs**: A seamless shopping experience that includes readily available products, competitive pricing, and reliable service. Customers expect products to be in stock, accurate and transparent pricing, and fast, efficient delivery options. They value personalized offers, timely promotions, and easy-to-navigate return policies, all of which contribute to a satisfying experience. Clear and accurate product information, along with responsive customer support, is essential to maintain trust and loyalty.
+
+### 9. **Inventory Management Team**  
+   - **Needs**: Tools for demand forecasting and inventory optimization to efficiently manage stock levels and minimize costs. This team needs access to historical sales data, demand trends, and seasonality information to predict future inventory requirements accurately. They also need real-time visibility into current stock levels and demand signals to dynamically adjust inventory, reduce stockouts, and prevent overstock situations, optimizing costs and ensuring product availability.
+
+### 10. **Supply Chain and Logistics Team**  
+   - **Needs**: Insights into supplier performance, inventory turnover, and delivery timelines to enhance supply chain efficiency and reduce bottlenecks. This team requires data on delivery lead times, supplier reliability, and real-time inventory updates to streamline order fulfillment and improve delivery times. Understanding demand patterns and coordinating with inventory forecasts help ensure that products are available to meet customer demand while minimizing delays and supply chain disruptions.
+
+---
 
 # Success Criteria for The Project
 
