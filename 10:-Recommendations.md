@@ -147,9 +147,9 @@ By integrating the storage and fulfillment processes into a single strategy, we 
 We recognize that implementing these strategies presents potential risks. Below are the identified risks and our proposed mitigation plans:
 * **Storage Costs**: Holding items in the local fulfillment center may incur storage costs. 
    - **Mitigation**: Limit the storage period to one month and focus on high-demand items to minimize costs and maximize inventory turnover.
-* Quality Concerns: Customers may be hesitant to purchase returned items. 
+* **Quality Concerns**: Customers may be hesitant to purchase returned items. 
    - **Mitigation**: Clearly label items with a quality guarantee and “like-new” condition tags, following our standard condition assessment.
-* Demand Uncertainty: There may be insufficient demand for certain returned items stored locally, leading to unnecessary storage costs. 
+* **Demand Uncertainty**: There may be insufficient demand for certain returned items stored locally, leading to unnecessary storage costs. 
    - **Mitigation**: Prioritize storage for items with high turnover rates or predictable demand to ensure they are quickly sold.
 
 ### Automated Chatbot to Reduce Seller Response Time
