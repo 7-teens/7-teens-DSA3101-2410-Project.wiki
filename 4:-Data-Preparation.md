@@ -7,6 +7,7 @@ This notebook focuses on the essential steps for preparing the dataset for analy
 2. **Data Inspection**: 
 3. **Data Cleaning** 
 3. **Synthetic Data Generation**
+
 # Processing libraries
 ```
 import numpy as np
@@ -15,59 +16,60 @@ from matplotlib import pyplot as plt
 np.random.seed(42)
 ```
 ## 1. Data Loading
+```
 1. **customer and customer_age dataframe**: Obtained from Shopee Code League
 2. **products**: Obtained from scraped Shopee platform Data
-```
+
 customer = pd.read_csv("train.csv") # main user data file
 customer_age = pd.read_csv("users.csv") # age domain etc
 products = pd.read_csv("products.csv")
-customer.columns
-customer
 ```
+
 ## 2. Data Inspection
 Key Task Covered:
 - Analyze data types and structures
 - Identify missing or incomplete data
 - Detect outliers and anomalies
 - Assess data distribution and patterns
+
 ### Data Inspection for Customer Table
 - Left join 2 customer tables
 - Filtering country to 7 - Singapore
 - Dropping unnecessary columns
 - Renaming columns
+
 ```
 customer = pd.merge(customer, customer_age, how='left', on='user_id')
 SG_customer = customer[customer.country_code == 6].reset_index()
 SG_customer = SG_customer.drop(columns = ['index', 'country_code', 'grass_date'])
 SG_customer = SG_customer.rename(columns={'user_id': 'customer_id'})
-```
+
 # Assuming customer['last_checkout_day'] contains non-integer values
-```
 SG_customer['last_checkout_day'] = pd.to_numeric(SG_customer['last_checkout_day'], errors='coerce').astype('Int64')
 SG_customer
 SG_customer[SG_customer['last_checkout_day'] < 60]
 SG_customer.head(5)
-```
+
 #### Checking For Duplicates
-```
 SG_customer.customer_id.value_counts()[SG_customer.customer_id.value_counts() >= 2]
 SG_customer = SG_customer.drop_duplicates(subset='customer_id', keep='first')
 SG_customer = SG_customer.reset_index()
-```
+
 ### Data Cleaning For Products
+```
 
 For Products dataset, we have something scraped from Shopee Malaysia. We notice that Shopee Singapore and Malaysia have similar pricing and delivery location (since Shopee Singapore mostly imports products from other country). Here what we do:
 1. Change Type for necessary columns from string to Int, Change currency from MYR to SGD based on today's exchange rate
 2. Extracting Information in Specification (delivery location, etc)
 3. Apply function to extract main category, middle category, and sub category
 4. Dropping unecessary Columns
-# Use regular expressions to extract 'Stock' and 'Ships From' values
+
 ```
+# Use regular expressions to extract 'Stock' and 'Ships From' values
 products['Stock'] = products['specification'].str.extract(r'Stock\s(\d+)').fillna(0).astype(int)
 products['Ships_From'] = products['specification'].str.extract(r'Ships From\s(.+)$')
-```
+
 # MYR to SGD
-```
 products['price_ori'] = products['price_ori']/3.21118 
 products['price_actual'] = products['price_actual']/3.21118 
 def convert_rating(value):
@@ -80,9 +82,8 @@ def convert_rating(value):
             return int(value)
     except:
         return np.nan
-```
+
 # Apply the conversion function to the 'total_rating' column
-```
 products['total_rating'] = products['total_rating'].apply(convert_rating)
 products['total_sold'] = products['total_sold'].apply(convert_rating)
 def convert_favorite(value):
@@ -109,25 +110,23 @@ location_to_country_non_malaysia = {
     "KOTA JAKARTA PUSAT - TANAH ABANG, DKI JAKARTA, ID": "Indonesia",
     "KOTA JAKARTA BARAT - KEBON JERUK, DKI JAKARTA, ID": "Indonesia"
 }
-```
+
 # Apply mapping to 'Ship_From' column
-```
 products['Ships_From'] = products['Ships_From'].apply(lambda x: location_to_country_non_malaysia.get(x, "Malaysia"))
 products[['main_category', 'mid_category', 'sub_category']] = products['item_category_detail'].str.split('|').apply(lambda x: [x[1].strip(), x[-2].strip(), x[-1].strip()]).apply(pd.Series)
-```
+
 # Function to determine Ships_From based on main_category
-```
 def assign_ships_from(row):
     if row['main_category'] == 'Electronics':
         return 'Singapore' if np.random.rand() < 0.8 else row['Ships_From']
     else:
         return 'Singapore' if np.random.rand() < 0.4 else row['Ships_From']
-```
+
 # Apply function to 'Ships_From' column based on 'main_category'
-```
 products['Ships_From'] = products.apply(assign_ships_from, axis=1)
-```
+
 # Removing Irrelevant Columns
+```
 1. Automotive -> cars etc, as you cannot sell it in shopee singapore
 2. muslim fashion
 3. free gifts which cause outliers in prices
@@ -146,27 +145,26 @@ products[(products.price_actual > 1000) & (products.title.str.contains('gift', c
 products.head(5)
 products.main_category.value_counts()
 products.isna().sum()
-```
+
 -1 -> No rating
+
 # Fill price_ori with price_actual if price_ori is NA and vice versa
-```
 products.loc[products['price_ori'].isna() & products['price_actual'].notna(), 'price_ori'] = products['price_actual']
 products.loc[products['price_actual'].isna() & products['price_ori'].notna(), 'price_actual'] = products['price_ori']
-```
+
 # Drop rows where both price_ori and price_actual are NA
-```
 products.dropna(subset=['price_ori', 'price_actual'], how='all', inplace=True)
-```
+
 # Fill total_rating with 0 if NA, and item_rating with -1 if NA
-```
 products['total_rating'].fillna(0, inplace=True)
 products['item_rating'].fillna(-1, inplace=True)
-```
+
 # Fill total_sold and favorite with 0 if NA
-```
 products['total_sold'].fillna(0, inplace=True)
 products['favorite'].fillna(0, inplace=True)
-```
+
+````
+
 ## 3. Synthetic Data Generation
 
 We have shortage on data, since we only have checkout count but not order generated, we plan to make synthetic data for the orders. Our plan for making synthetic data is:
@@ -176,6 +174,7 @@ We have shortage on data, since we only have checkout count but not order genera
 4. Match last checkout date between customer dataset and orders dataset, then
 5. Match last login date with last checkout date.
 6. Make Synthetic Data for prices less than 25 cents.
+    
 ### Making Synthetic Data for Age
 We assume age of customer are independent of one another and normally distributed accross all sample customer. Based on Statista report on cross border online shopper in Singapore, we obtain age groups follows distribution as follow:
 - 18-24 : 13%
@@ -183,38 +182,37 @@ We assume age of customer are independent of one another and normally distribute
 - 35-44 : 22%
 - 45-54 : 22%
 - 55-64   : 23%
+
 ```
 np.random.seed(42)
-```
+
 # Define the age ranges as tuples
-```
 age_ranges = [(18, 24), (25, 34), (35, 44), (45, 54), (55, 64)]
 age_probabilities = [0.13, 0.20, 0.22, 0.22, 0.23]
-```
+
 # Identify missing age values
-```
 missing_age_mask = SG_customer['age'].isna()
-```
+
 # Randomly select indices based on probabilities, then use these indices to select the range
-```
 chosen_indices = np.random.choice(len(age_ranges), size=missing_age_mask.sum(), p=age_probabilities)
 random_ages = [np.random.randint(age_ranges[i][0], age_ranges[i][1] + 1) for i in chosen_indices]
-```
+
 # Fill missing age values with the generated random ages
-```
 SG_customer.loc[missing_age_mask, 'age'] = random_ages
 SG_customer['gender'] = np.random.choice(['Male', 'Female'], size=len(SG_customer))
 ```
+
 ### Making Synthetic Data for Checkout Count in last 6 Months and 1 Year
 The idea behind this is to apply linear regression for each customer, as we have checkout count for last 10 days, last 30 days, and last 60 days.
+
+```
 from sklearn.linear_model import LinearRegression
+
 # Prepare the data in the required format
 # Create the feature array (time points: 10, 30, 60 days)
-```
 time_points = np.array([10, 30, 60]).reshape(-1, 1)
-```
+
 # For each customer, we will fit a linear regression model
-```
 def predict_checkout_counts(row):
     # The target array (checkout counts corresponding to time points)
     checkout_counts = np.array([
@@ -239,26 +237,25 @@ def predict_checkout_counts(row):
     checkout_1_year = max(checkout_1_year, 0)
 
     return pd.Series([checkout_6_months, checkout_1_year])
-```
+
 # Apply the function to each row in the DataFrame
-```
 SG_customer[['checkout_count_last_6_months', 'checkout_count_last_1_year']] = SG_customer.apply(predict_checkout_counts, axis=1)
-```
+
 # Ensure that checkout_count_last_1_year is always greater than checkout_count_last_6_months
-```
 SG_customer['checkout_count_last_1_year'] = SG_customer.apply(
     lambda row: max(row['checkout_count_last_1_year'], row['checkout_count_last_6_months'] + np.random.uniform(0, 5)),
     axis=1
 )
+
 print(SG_customer[['checkout_count_last_10_days', 'checkout_count_last_30_days', 'checkout_count_last_60_days', 'checkout_count_last_6_months', 'checkout_count_last_1_year']].head())
-```
+
 # Apply rounding to ensure values are integers
-```
 SG_customer['checkout_count_last_6_months'] = SG_customer['checkout_count_last_6_months'].round().astype(int)
 SG_customer['checkout_count_last_1_year'] = SG_customer['checkout_count_last_1_year'].round().astype(int)
 SG_customer.head(5)
 sum(SG_customer.checkout_count_last_1_year)
 ```
+
 ### Making Synthetic Data for Orders
 For orders there are 3 main parts that need to be considered:
 1. Order Time (morning/noon/night)
@@ -271,40 +268,35 @@ For Order Date, it is highly dependent on Checkout Count.
 Order Date -> Assume all other than weekends have same probability, some public holiday should have more probability + shopee promotional on 9.9, 10.10, 11.11, 12.12, Black Friday etc. 
 
 For Product Categories: random
+
 ```
 from datetime import datetime, timedelta
-SG_customer
-```
+
 # Assume 29000 unique customers
-```
 num_customers = len(SG_customer) + 100
-```
+
 # Define proportions for each preference group
-```
 high_preference_ratio = 0.3  # 50% of customers prefer discounts highly
 moderate_preference_ratio = 0.15  # 30% are moderately responsive
 low_preference_ratio = 0.2    # 20% are indifferent
 a_preference_ratio = 0.2 
 b_preference_ratio = 0.15 
-```
+
 # Calculate group sizes
-```
 high_preference_size = int(num_customers * high_preference_ratio)
 moderate_preference_size = int(num_customers * moderate_preference_ratio)
 low_preference_size = int(num_customers * low_preference_ratio)
 a_preference_size = int(num_customers * a_preference_ratio)
 b_preference_size = num_customers - high_preference_size - moderate_preference_size - low_preference_size - a_preference_size
-```
+
 # Define weight arrays for each preference group
-```
 high_preference_weights = [8, 2, 1, 5]   # Strong discount preference
 moderate_preference_weights = [4, 2, 1, 3]  # Moderate discount preference
 low_preference_weights = [2, 2, 1, 2]    # Indifferent to discount
 a_preference_weights = [2, 2, 1, 5]  # a
 b_preference_weights = [6, 2, 1, 6]  # b
-```
+
 # Assign weights to each customer
-```
 weights = (
     [high_preference_weights] * high_preference_size +
     [moderate_preference_weights] * moderate_preference_size +
@@ -315,16 +307,14 @@ weights = (
 
 # Shuffle to randomize the distribution among customers
 np.random.shuffle(weights)
-```
+
 # Create a DataFrame to store each customer's weights
-```
 customer_weights = pd.DataFrame({
     'SG_customer': [f'SG_customer_{i}' for i in range(1, num_customers + 1)],
     'weights': weights
 })
-```
+
 # Define all special dates
-```
 high_priority_mega_sales_dates = ['2019-11-11', '2019-09-09', '2019-10-10', '2019-12-12']
 additional_mega_sales_dates = [
     '2019-03-03', '2019-04-04', '2019-05-05',
@@ -344,23 +334,20 @@ other_seasonal_sales_dates = [
 ]
 
 high_priority_seasonal_sales_dates = ['2019-11-29']
-```
+
 # Combine all dates into one list
-```
 high_priority_mega_sales_dates = [datetime.strptime(date, '%Y-%m-%d') for date in high_priority_mega_sales_dates]
 additional_mega_sales_dates = [datetime.strptime(date, '%Y-%m-%d') for date in additional_mega_sales_dates]
 high_priority_seasonal_sales_dates = [datetime.strptime(date, '%Y-%m-%d') for date in high_priority_seasonal_sales_dates]
-```
+
 # Function to determine if a date is a special date
-```
 def is_more_special_date(date):
     return date in high_priority_mega_sales_dates or date in high_priority_seasonal_sales_dates 
 
 def is_less_special_date(date):
     return date in additional_mega_sales_dates or date in other_seasonal_sales_dates
-```
+
 # Updated day_weight function to select weights based on date and index
-```
 def day_weight(date, index):
     weights = customer_weights.iloc[index]['weights']
     if is_more_special_date(date):
@@ -371,9 +358,8 @@ def day_weight(date, index):
         return weights[1]  # Weekend weight
     else:
         return weights[2]  # Normal day weight
-```
+
 # Function to assign weights to time periods
-```
 def time_weight(hour):
     if 7 <= hour <= 9 or 18 <= hour <= 23:  # High-probability times: 8-11AM, 6-11PM
         return 2.5
@@ -381,17 +367,15 @@ def time_weight(hour):
         return 2.0
     else:
         return 0.5
-```
+
 # Generate probability distribution for dates in 2019
-```
 def generate_date_distribution(start_date, end_date, index):
     dates = pd.date_range(start_date, end_date)
     weights = np.array([day_weight(date, index) for date in dates])
     probabilities = weights / weights.sum()  # Normalize weights to sum to 1
     return dates, probabilities
-```
+
 # Generate probability distribution for time ranges in a day
-```
 def generate_time_distribution():
     # Define time ranges and assign weights
     time_ranges = [
@@ -404,9 +388,8 @@ def generate_time_distribution():
     weights = np.array([time_weight((start + end) // 2) for start, end in time_ranges])
     probabilities = weights / weights.sum()  # Normalize weights to sum to 1
     return time_ranges, probabilities
-```
+
 # Function to generate order times based on the weighted probability distributions
-```
 def generate_order_times(num_orders, start_date, end_date, idx):
     dates, date_probabilities = generate_date_distribution(start_date, end_date, idx)
     time_ranges, time_probabilities = generate_time_distribution()
@@ -442,16 +425,15 @@ def generate_order_times(num_orders, start_date, end_date, idx):
         orders.append([order_datetime, is_campaign, additional_discount])
 
     return orders
+
 from datetime import datetime, timedelta
 from dateutil.relativedelta import relativedelta
-```
+
 ## Function to generate random order times within a specific time range
-```
 def generate_order_times(num_orders, start_date, end_date):
     return [start_date + (end_date - start_date) * np.random.random() for _ in range(num_orders)]
-```
+
 # Function to generate orders for each customer
-```
 def generate_orders_for_customer(customer_row, product_ids, idx):
     orders = []
 
@@ -508,24 +490,20 @@ def generate_orders_for_customer(customer_row, product_ids, idx):
     })
 
     return orders_df
-```
+
 # Initialize the order dataset
-```
 order_dataset = pd.DataFrame(columns=['order_id', 'order_time', 'product_id', 'customer_id'])
-```
+
 # Get product IDs from the product dataset
-```
 product_ids = products['product_id'].values
-```
+
 # Generate orders for each customer
-```
 for idx, customer_row in SG_customer.iterrows():
     customer_orders = generate_orders_for_customer(customer_row, product_ids, idx)
     order_dataset = pd.concat([order_dataset, customer_orders], ignore_index=True)
 print(idx)
-```
+
 # Function to assign campaign names based on the order date
-```
 def get_campaign_name(order_time):
     order_date = order_time.date()
     if order_date in [d.date() for d in other_seasonal_sales_dates]:
@@ -538,20 +516,17 @@ def get_campaign_name(order_time):
         return "High Priority Seasonal Sales Date"
     else:
         return np.nan  # If no match, return None
-```
+
 # Apply the function to create the 'campaign_name' column
-```
 order_dataset['campaign_name'] = order_dataset['order_time'].apply(get_campaign_name)
 order_dataset
 SG_customer
 from datetime import date
-```
+
 # Ensure order_time is in datetime format
-```
 order_dataset['order_time'] = pd.to_datetime(order_dataset['order_time'], errors='coerce')
-```
+
 # Function to apply the logic based on 'last_checkout_day'
-```
 def process_checkout(row):
     min_order_time = order_dataset[order_dataset.customer_id == row.customer_id]['order_time'].max()
     if pd.notnull(min_order_time):
@@ -559,23 +534,23 @@ def process_checkout(row):
     else:
         row['last_checkout_day'] = 'Never Checkout'  # or any default value if needed
     return row
-```
-# Apply the function to the DataFrame
 
-```
+# Apply the function to the DataFrame
 SG_customer = SG_customer.apply(process_checkout, axis=1)
 SG_customer
 sum(SG_customer.checkout_count_last_1_year)
 ```
+
 ### Making Synthetic Data for prices less than 10 cents
 Although Pricing is similar for most products (since the supplier is the same), some products which has less price less than 10 cents seems a bit suspicious. We will first identify distribution of such products and apply function to match the actual price in Singapore Marketplace
+
 ```
 products[products.price_ori < 1].head()
 ```
+
 **WARNING** Need more research, for now its only by observation, will be multiplied by scalar factor 4:
 
 # Apply different multipliers based on the conditions
-```
 products.loc[products['price_ori'] < 0.01, ['price_ori', 'price_actual']] = products.loc[products['price_ori'] < 0.01, ['price_ori', 'price_actual']].apply(lambda x: x * np.random.randint(10, 15), axis=1)
 products.loc[products['price_ori'] < 0.1, ['price_ori', 'price_actual']] = products.loc[products['price_ori'] < 0.1, ['price_ori', 'price_actual']].apply(lambda x: x * np.random.randint(8,11), axis=1)
 products.loc[products['price_ori'] < 0.5, ['price_ori', 'price_actual']] = products.loc[products['price_ori'] < 0.5, ['price_ori', 'price_actual']].apply(lambda x: x * np.random.randint(1, 4), axis=1)
@@ -583,7 +558,8 @@ products.loc[products['price_ori'] < 1, ['price_ori', 'price_actual']] = product
 order_dataset.to_csv('orders.csv', index=False)
 SG_customer.to_csv('SG_customers.csv', index=False)
 products.to_csv('products_cleaned.csv', index=False)
-```
+
+````
 
 ## Data Validation
 To be Implemented
