@@ -1,3 +1,5 @@
+# Data Cleaning Processes
+
 This notebook focuses on the essential steps for preparing the dataset for analysis. It includes data loading, cleaning, transformation, and feature engineering processes to ensure the dataset is ready for modeling and analysis. Key tasks covered:
 
 1. **Data Collection & Integration**
@@ -6,7 +8,7 @@ This notebook focuses on the essential steps for preparing the dataset for analy
 
 ---
 
-# 1. Data Collection & Integration
+## 1. Data Collection & Integration
 
 1. **customer and customer_age dataframe**: Obtained from Shopee Code League
 2. **products**: Obtained from scraped Shopee platform Data
@@ -17,7 +19,7 @@ customer_age = pd.read_csv("users.csv") # age domain etc
 products = pd.read_csv("products.csv")
 ```
 
-# 2. Data Inspection and Cleaning
+## 2. Data Inspection and Cleaning
 
 ### Key Tasks Covered
 1. **Analyze data types and structures**: Verify data types, formats, and structure consistency.
@@ -207,7 +209,7 @@ products['total_sold'].fillna(0, inplace=True)
 products['favorite'].fillna(0, inplace=True)
 ```
 
-# 3. Synthetic Data Generation
+## 3. Synthetic Data Generation
 Due to limited data availability (checkout count without order details), synthetic data is generated as follows:
 
 1. **Synthetic Data for Age**:  
@@ -677,7 +679,7 @@ SG_customer.to_csv('SG_customers.csv', index=False)
 products.to_csv('products_cleaned.csv', index=False)
 ```
 
-# Feature engineering techniques
+# Feature Engineering Techniques
 
 ## Data simulation
 This section details the process of generating synthetic data to simulate the performance of different marketing channels, campaigns and sales for Shopee. The aim is to attempt to create a realistic dataset that can be used for our analysis, enabling us to have a better understanding of the effectiveness of various marketing strategies and campaigns.
