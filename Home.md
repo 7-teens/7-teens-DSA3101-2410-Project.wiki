@@ -31,6 +31,6 @@ By addressing these business questions, we aim to provide actionable insights th
 4. Saw Yi Fan Clifton (A0254988E): Question 3
 
 # Quick-links to key sections
-Will be included in git-hub. Here, you can use the document tabs on the left to navigate to each key section.
+Will be included in git-hub. Here, you can use the document tabs on the right to navigate to each key section.
 
 
