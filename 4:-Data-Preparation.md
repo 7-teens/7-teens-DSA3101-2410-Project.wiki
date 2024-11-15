@@ -550,6 +550,7 @@ products[products.price_ori < 1].head()
 
 **WARNING** Need more research, for now its only by observation, will be multiplied by scalar factor 4:
 
+```
 # Apply different multipliers based on the conditions
 products.loc[products['price_ori'] < 0.01, ['price_ori', 'price_actual']] = products.loc[products['price_ori'] < 0.01, ['price_ori', 'price_actual']].apply(lambda x: x * np.random.randint(10, 15), axis=1)
 products.loc[products['price_ori'] < 0.1, ['price_ori', 'price_actual']] = products.loc[products['price_ori'] < 0.1, ['price_ori', 'price_actual']].apply(lambda x: x * np.random.randint(8,11), axis=1)
@@ -559,7 +560,7 @@ order_dataset.to_csv('orders.csv', index=False)
 SG_customer.to_csv('SG_customers.csv', index=False)
 products.to_csv('products_cleaned.csv', index=False)
 
-````
+```
 
 ## Data Validation
 To be Implemented
