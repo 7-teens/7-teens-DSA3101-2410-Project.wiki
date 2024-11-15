@@ -65,6 +65,8 @@ By addressing these areas, Shopee can enhance its operational efficiency, improv
    - **Needs**: High product availability, fast delivery, reliable support, and easy return options are key to providing a seamless and satisfying customer experience.
 ## Success criteria for the project
 ### Subgroup A
+We are able to accurately pinpoint the key factors influencing customer purchasing behavior, retention, and lifetime value using our datasets, and subsequently enhance these areas by delivering targeted and actionable recommendations. These recommendations focus on optimizing marketing strategies, improving customer experiences, and addressing specific pain points, ultimately driving measurable improvements in customer satisfaction, retention rates, and overall business performance.
+
 ### Subgroup B
 We are able to correctly identify the more impactful issues that occur throughout the supply chain using our datasets, and thereafter reduce the impacts of these bottlenecks by providing effective recommendations that target these specific issues. 
 
