@@ -99,10 +99,7 @@
 ](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/12:-Lessons-Learned#reflections-on-the-teams-approach-and-process)
 
 [13: References](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/13:-References)
-* [List of citations for any external sources used
-](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/13:-References#list-of-citations-for-any-external-sources-used)
-* [Links to relevant documentation or research papers
-](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/13:-References#links-to-relevant-documentation-or-research-papers)
+* [List of Citations for External Sources Used and Links to Relevant Documentation or Research Papers](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/13:-References#list-of-citations-for-external-sources-used-and-links-to-relevant-documentation-or-research-papers)
 
 [14: Appendices](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/14:-Appendices)
 * [Additional information (not included in the main sections)
