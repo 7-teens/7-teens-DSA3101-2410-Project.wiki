@@ -2,11 +2,11 @@ Welcome to the 7-teens-DSA3101-2410-Project wiki!
 
 # Project Overview and Objectives
 
-**Project Overview:**
+## **Project Overview:**
 
 E-commerce platforms like Shopee Singapore face numerous challenges in optimizing operations, understanding customer behavior, and maximizing profitability. This project aims to harness advanced data analysis techniques to gain deep insights into various facets of the e-commerce business. By focusing on sales trends, customer segmentation, inventory management, and pricing strategies, we will develop a robust analytical framework. This framework will empower e-commerce businesses to make informed, data-driven decisions that enhance performance, boost customer satisfaction, and drive revenue growth.
 
-**Project Objective:**
+## **Project Objective:**
 
 The primary objective of this project is to create a comprehensive data analysis framework that enables Shopee Singapore to optimize its operations and strategic decision-making processes. Our team of eight data scientists seek to address key business questions, including:
 
