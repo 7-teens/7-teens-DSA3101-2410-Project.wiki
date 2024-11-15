@@ -1,12 +1,12 @@
-## Detailed description of the business problem
+# Detailed Description of The Business Problem
 
 Shopee is a leading e-commerce platform in Singapore, known for its customer-to-customer (C2C) business model. This model allows individuals to act as both sellers and buyers, creating a dynamic marketplace where a wide variety of products are exchanged. Despite its popularity, Shopee faces the ongoing challenge of maximizing revenue in an increasingly competitive e-commerce landscape.
 
-### **Business Model:** 
+## **Business Model:** 
 
 Shopee operates on a customer-to-customer platform, where users can list items for sale and purchase products from other users. This model fosters a diverse and extensive product range, catering to various consumer needs and preferences. However, it also requires Shopee to continuously innovate and optimize its operations to maintain a competitive edge.
 
-### **Business Problem:** 
+## **Business Problem:** 
 
 The primary business problem for Shopee is maximizing revenue while staying relevant in a highly competitive market. E-commerce platforms are constantly evolving, with new entrants and existing competitors striving to capture market share. To address this challenge, Shopee must focus on several key areas:
 
@@ -40,40 +40,42 @@ The primary business problem for Shopee is maximizing revenue while staying rele
 
 By addressing these areas, Shopee can enhance its operational efficiency, improve customer satisfaction, and ultimately maximize its revenue. Staying relevant in the competitive e-commerce market requires continuous innovation and data-driven decision-making to adapt to changing consumer demands and market conditions, which is what our project aims to help Shopee Singapore achieve. 
 
-## Key stakeholders and their needs
+# Key stakeholders and their needs
 
-### 1. **Marketing and Retention Teams**  
+## 1. **Marketing and Retention Teams**  
    - **Needs**: Insights into customer behavior and segment-specific retention trends to tailor engagement campaigns that target at-risk customer groups.
    - **Success Criteria**: Identification of high-risk segments, optimized campaigns to reduce churn, and targeted recommendations for increasing CLV through strategic engagement efforts.
    
-### 2. **Data and Analytics Teams**  
+## 2. **Data and Analytics Teams**  
    - **Needs**: Comprehensive data on customer lifetime value and churn metrics for analysis, enabling accurate tracking of retention initiatives' effectiveness.
    - **Success Criteria**: Implementation of reliable churn and CLV calculations segmented by customer demographics, engagement, and campaign type, allowing precise monitoring and evaluation.
 
-### 3. **Product and Customer Experience Teams**  
+## 3. **Product and Customer Experience Teams**  
    - **Needs**: Understanding of key drivers behind customer loyalty to improve the overall user experience and ensure alignment with customer needs.
    - **Success Criteria**: Insights into customer preferences and behaviors, translating to actionable recommendations that enhance the value provided by products and services.
 
-### 4. **Executive Leadership**  
+## 4. **Executive Leadership**  
    - **Needs**: High-level understanding of retention and CLV trends to assess business performance and prioritize investments that maximize customer profitability.
    - **Success Criteria**: Strategic recommendations on high-value segments, along with quantified benefits of proposed retention strategies, demonstrating clear impact on long-term profitability.
 
-### 5. **Sellers/Customer Service Teams**  
+## 5. **Sellers/Customer Service Teams**  
    - **Needs**: Efficient inventory management, up-to-date order tracking and delivery status information, accurate product details, and quick response times are essential for optimizing operations and enhancing customer satisfaction.
 
-### 6. **Customers**  
+## 6. **Customers**  
    - **Needs**: High product availability, fast delivery, reliable support, and easy return options are key to providing a seamless and satisfying customer experience.
-## Success criteria for the project
-### Subgroup A
+
+# Success criteria for the project
+## Subgroup A
 We are able to accurately pinpoint the key factors influencing customer purchasing behavior, retention, and lifetime value using our datasets, and subsequently enhance these areas by delivering targeted and actionable recommendations. These recommendations focus on optimizing marketing strategies, improving customer experiences, and addressing specific pain points, ultimately driving measurable improvements in customer satisfaction, retention rates, and overall business performance.
 
-### Subgroup B
+## Subgroup B
 We are able to correctly identify the more impactful issues that occur throughout the supply chain using our datasets, and thereafter reduce the impacts of these bottlenecks by providing effective recommendations that target these specific issues. 
 
-## Company and industry analysis
+# Company and industry analysis
 
 ### 1. Company Analysis:
-## **Shopee’s History and Background:**
+
+** Shopee’s History and Background: **
 Shopee Singapore is the flagship operation of Shopee, a leading e-commerce platform in Southeast Asia and Taiwan. The company was launched in 2015 by Forrest Li, under the umbrella of Sea Group (formerly Garena), a global internet company headquartered in Singapore.
 
 **Founding and Launch (2015):**
