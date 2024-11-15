@@ -10,7 +10,6 @@
 ├── Cleaned_Datasets
 │   ├── customers_sg.csv
 │   ├── orders.csv
-│   ├── orders1.csv
 │   ├── products.csv
 │   ├── shopee_sales_df.csv
 │   ├── synthetic_campaign_data.csv
@@ -28,7 +27,7 @@
 │   ├── amazon.csv
 │   └── products.csv
 ├── Subgroup A
-│   ├── Question_1.ipynb
+│   ├── Question_1_Key_Factor_Influencing_Purchasing_Behavior.ipynb
 │   ├── Question_2_Analysis_of_Customer_Retention_and_Lifetime_Value.ipynb
 │   └── Question_3_Analysis_of_Marketing_Channels_and_Campaigns.ipynb
 ├── Subgroup B
@@ -36,10 +35,12 @@
 │   ├── __pycache__
 │   ├── Prophet_Forecast.py
 │   ├── Question_1_Inventory_Optimisation.ipynb
-│   └── Question_2_Price_Elasticity_and_Dynamic_Pricing.ipynb
+│   ├── Question_2_Price_Elasticity_and_Dynamic_Pricing.ipynb
+│   └── Question_3_Supply_Chain_Optimisation.ipynb
 ├── .dockerignore
 ├── .gitattributes
 ├── .gitignore
+├── docker-compose.yml
 ├── Dockerfile
 ├── newfile.txt
 ├── README.md
