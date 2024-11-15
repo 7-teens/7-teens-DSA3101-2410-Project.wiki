@@ -254,6 +254,7 @@ http://localhost:8888
     
 ```
 from Prophet_Forecast import forecast_next_n_months
+from Prophet_Forecast import plot_inventory_strategy
 
 sale_dates = {'high_priority_mega_sales_dates':['2019-11-11', '2019-09-09', '2019-10-10', '2019-12-12'],
               'additional_mega_sales_dates':['2019-03-03', '2019-04-04', '2019-05-05', '2019-06-06', '2019-07-07', '2019-08-08'],
