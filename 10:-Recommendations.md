@@ -204,7 +204,7 @@ The analysis of customer behavior reveals that longer seller response times are 
 * **Reduced Operational Costs**: Fewer escalated queries mean less strain on seller resources, allowing for more efficient use of personnel.
 * **Enhanced Data Collection**: The chatbot can track common customer inquiries, providing insights into customer needs and potential product or service improvements.
 
-### 3. Expected Outcome 
+### 3. Expected Outcomes 
 
 By implementing this automated chatbot solution, we anticipate the following outcomes:
 
