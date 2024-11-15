@@ -13,25 +13,8 @@ In today’s competitive e-commerce landscape, understanding and responding to c
      - **Monthly Loyalty Incentives**: Provide a small reward, such as bonus points or free shipping, for any subsequent purchase within 30 days. This gesture rewards customers who continue to engage, creating a routine that can sustain between major campaigns.
    - **Expected Outcome**: A structured, post-campaign retention approach can bridge the gap between campaigns, helping to stabilize CLV across months. This sequence of engagement not only keeps newly acquired customers active but also creates a steady cadence of interaction that smooths out non-promotional periods.
 
-## 2. **Monthly Engagement Events for Ongoing Customer Interaction** *(Medium Priority)*
-   - **Objective**: Establish a consistent, routine interaction for loyal customers, enhancing retention beyond sales peaks.
-   - **Rationale**: Data indicates a reliance on campaign spikes to drive engagement. Monthly mini-events can create regular touchpoints, making customers more likely to engage continuously rather than only during sales. This strategy can leverage marketing channels that support consistent interactions, such as Social Media, In-App, and SMS.
-   - **Action**: Host a series of monthly mini-events that provide exclusive value for returning customers:
-     - **Flash Sales**: Regularly hold flash sales that are exclusive to loyalty members or high-frequency customers, offering them a reason to check in every month. Use Social Media and In-App Notifications to drive awareness of these member-exclusive flash sales, increasing visibility among frequent users. Send SMS reminders to high-frequency customers a day before the flash sale, encouraging them to participate. 
-     - **Double Points Days**: Once per month, offer a “Double Points” day to boost points accumulation, encouraging purchases on otherwise quiet periods. These days can be announced to loyalty members through Email and In-App notifications, which are efficient for engaging customers in high-value actions.
-     - **Members-Only Specials**: Provide loyalty members with first access to new product lines or seasonal releases, adding an element of exclusivity to these monthly events. Highlight these members-only specials on Shopee’s app homepage, where loyal customers are likely to see them. 
-   - **Expected Outcome**: By utilizing channels such as Social Media and In-App—which are effective for maintaining engagement without incurring high costs—these engagement events can create consistent interaction, especially among high-engagement customers, improving retention rates and balancing CLV across months. The events reinforce brand loyalty, giving customers reasons to return outside of traditional campaigns.
 
-## 3. **Targeted Retention Strategies by Demographics and Engagement Levels** *(Medium Priority)*
-   - **Objective**: Customize retention efforts to align with each customer segment’s unique preferences and behavior patterns, maximizing engagement potential.
-   - **Rationale**: Analysis reveals variability in retention rates across demographics and engagement levels. Tailoring engagement strategies to these differences ensures that each segment receives relevant incentives to remain active.
-   - **Action**:
-     - **Age-Based Customization**: Use insights to segment campaigns by age group, such as social media-focused campaigns for younger customers and email offers for older demographics. This ensures relevance and aligns marketing with preferred communication channels.
-     - **Gender-Specific Promotions**: Analyze gender-specific product preferences to create campaigns that resonate with each group, such as exclusive offers on popular products for each gender.
-     - **Engagement Level-Specific Offers**: Provide “VIP” perks for high-engagement customers, reinforcing loyalty, while offering introductory incentives for low-engagement customers, such as personalized discounts for returning.
-   - **Expected Outcome**: Customized strategies based on age, gender, and engagement level enhance relevance, increasing the likelihood of positive engagement. This approach helps retain diverse customer groups, boosting both retention rates and CLV by providing tailored interactions that meet specific customer needs.
-
-## 4. **Data-Driven Personalization for Increased Relevance** *(High Priority)*
+## 2. **Data-Driven Personalization for Increased Relevance** *(High Priority)*
    - **Objective**: Maximize CLV by aligning engagement efforts with each customer’s specific purchase history and preferences.
    - **Rationale**: Personalization based on data insights allows for timely, relevant engagement that enhances customer satisfaction and loyalty.
    - **Action**:
@@ -40,7 +23,7 @@ In today’s competitive e-commerce landscape, understanding and responding to c
      - **Anniversary Offers**: Use customer join dates and major purchase anniversaries to send personalized offers, enhancing emotional connection and making customers feel valued.
    - **Expected Outcome**: Data-driven personalization deepens customer engagement by making each interaction meaningful and aligned with the customer’s needs. Tailored experiences foster loyalty, boosting both retention and CLV.
 
-## 5. **Subscription or Membership Program for Long-Term Engagement** *(Medium Priority)*
+## 3. **Subscription or Membership Program for Long-Term Engagement** *(Medium Priority)*
    - **Objective**: Establish consistent revenue and customer loyalty through a subscription-based model with regular exclusive perks.
    - **Rationale**: Membership programs foster loyalty by providing consistent benefits, creating an additional revenue stream and encouraging long-term commitment.
    - **Action**: Design a membership program that offers exclusive, ongoing benefits in exchange for a monthly or annual fee:
@@ -49,7 +32,7 @@ In today’s competitive e-commerce landscape, understanding and responding to c
      - **VIP Support**: Include enhanced customer service options, such as faster shipping and dedicated support for members, reinforcing the value of membership.
    - **Expected Outcome**: A subscription program encourages repeat engagement and provides regular revenue. The exclusivity of membership benefits makes customers feel appreciated, leading to increased retention and stable CLV growth.
 
-## 6. **Predictive Analytics for Churn Prevention** *(Foundational)*
+## 4. **Predictive Analytics for Churn Prevention** *(Foundational)*
    - **Objective**: To prevent customer loss by identifying early signs of churn and re-engaging customers proactively.
    - **Rationale**: Predictive analytics allow businesses to respond preemptively to churn indicators, reducing disengagement before customers fully lapse.
    - **Action**:
@@ -58,7 +41,7 @@ In today’s competitive e-commerce landscape, understanding and responding to c
      - **Loyalty Bonuses for At-Risk Customers**: Provide additional points, free shipping, or small rewards for customers who have not engaged in a certain period, offering a timely incentive to re-engage.
    - **Expected Outcome**: Predictive analytics allow for early intervention, helping to retain at-risk customers and lower churn rates. A proactive engagement approach bolsters retention, contributing to a steady increase in CLV across all customer segments.
 
-## 7. **Maximize ROI with KOL and Social Media Investments**
+## 5. **Maximize ROI with KOL and Social Media Investments**
    - **Objective**: Increase Shopee’s brand engagement and conversion rates by focusing on high-ROI marketing channels.
    - **Rationale**: KOL and Social Media have demonstrated superior ROI and CTR, making them the most effective for broader brand reach and engagement.
    - **Action**:
@@ -67,7 +50,7 @@ In today’s competitive e-commerce landscape, understanding and responding to c
    - **Expected Outcome**: Higher budget allocation to these channels should amplify brand visibility and conversions, directly impacting sales performance and customer acquisition.
 
 
-## 8. **Enhance AOV through Targeted Promotions on Livestream Exclusives and Mega Sales**
+## 6. **Enhance AOV through Targeted Promotions on Livestream Exclusives and Mega Sales**
    - **Objective**: Boost Average Order Value (AOV) by optimizing promotional strategies for high-value campaigns.
    - **Rationale**: Livestream Exclusives and Mega Sales contribute to exceptionally high AOV, suggesting strong customer interest in these offerings.
    - **Action**:
@@ -76,7 +59,7 @@ In today’s competitive e-commerce landscape, understanding and responding to c
      - **Targeted SMS and Email Campaigns for Pre-Event Hype**: Leverage SMS and email to build anticipation for Livestream Exclusives and Mega Sales. Send reminders leading up to these events, emphasizing limited-time offers or exclusive deals. Personalize communications based on customer preferences, recommending relevant high-value products or bundles to increase AOV.
    - **Expected Outcome**: This strategy should drive larger transactions and maximize revenue per purchase, especially during campaign peaks for Shopee's top performing campaigns, further enhancing Shopee’s revenue.
 
-## 9. **Optimize Low-ROI Channels for Strategic, High-AOV Transactions**
+## 7. **Optimize Low-ROI Channels for Strategic, High-AOV Transactions**
    - **Objective**: Use SMS, Website, and Email for high-value, targeted promotions instead of routine marketing.
    - **Rationale**: While these channels have a lower ROI, they contribute to high AOV for specific campaigns like Bundle Promotions and Livestream Exclusives.
    - **Action**:
