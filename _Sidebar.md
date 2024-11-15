@@ -9,30 +9,22 @@
 ](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/2:-Business-Understanding#key-stakeholders-and-their-needs)
 * [Success criteria for the project
 ](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/2:-Business-Understanding#success-criteria-for-the-project)
-* [Company and industry analysis
-](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/2:-Business-Understanding#company-and-industry-analysis)
+* [Company and Industry Analysis](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/2:-Business-Understanding#company-and-industry-analysis)
 
 [3: Data Understanding](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/3:-Data-Understanding)
 * [Data sources and collection methods
 ](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/3:-Data-Understanding#data-sources-and-collection-methods)
-* [Data dictionary and Entity Relationship Diagram (ERD)
-](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/3:-Data-Understanding#data-dictionary-and-entity-relationship-diagram-erd)
-* [Initial data exploration findings
-](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/3:-Data-Understanding#initial-data-exploration-findings)
-* [Data quality assessment
-](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/3:-Data-Understanding#data-quality-assessment)
+* [Data Dictionary](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/3:-Data-Understanding#data-dictionary
+* [Entity Relationship Diagram (ERD)](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/3:-Data-Understanding#entity-relationship-diagram-erd)
 
 [4: Data Preparation](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/4:-Data-Preparation)
-* [Data cleaning processes
-](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/4:-Data-Preparation#data-cleaning-processes)
-* [Feature engineering techniques
+* [Data Cleaning Processes](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/4:-Data-Preparation#data-cleaning-processes)
+* [Feature Engineering Techniques
 ](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/4:-Data-Preparation#feature-engineering-techniques)
 * [Data simulation
 ](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/4:-Data-Preparation#data-simulation)
 * [SQL queries used for data transformation (with explanations)
 ](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/4:-Data-Preparation#sql-queries-used-for-data-transformation-with-explanations)
-* [Final dataset structure
-](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/4:-Data-Preparation#final-dataset-structure)
 
 [5: Modeling](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/5:-Modeling)
 * [Modeling techniques considered
@@ -63,12 +55,6 @@
 [8: Technical Implementation](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/8:-Technical-Implementation)
 * [Repository structure
 ](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/8:-Technical-Implementation#repository-structure)
-* [Setup instructions
-](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/8:-Technical-Implementation#setup-instructions)
-* [Dependency management
-](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/8:-Technical-Implementation#dependency-management)
-* [Code style guide adherence
-](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/8:-Technical-Implementation#code-style-guide-adherence)
 
 [9.1: Analytical Findings (Subgroup A)](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/9.1:-Analytical-Findings-(Subgroup-A))
 * [A Analysis of Key Factors Influencing Customer Purchasing Behavior](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/9.1:-Analytical-Findings-(Subgroup-A)#a-analysis-of-key-factors-influencing-customer-purchasing-behavior)
