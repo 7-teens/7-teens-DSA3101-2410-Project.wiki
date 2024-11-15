@@ -272,8 +272,7 @@ plot_inventory_strategy(future_forecast, current_stock, current_produce_cost, cu
 ---
 
 #### Insights
-The `forecast_next_n_months` function, customized from Prophet, enhances forecasting accuracy by incorporating business-specific variables like promotional events and lead time. This flexibility allows the function to adapt to varying inventory requirements and business cycles. By generating demand forecasts that align closely with actual sales patterns, the function helps businesses better manage stock levels, optimize costs, and respond to demand fluctuations more effectively.
+The `forecast_next_n_months` function, customized from Prophet, enhances forecasting accuracy by incorporating business-specific variables like promotional events and lead time. This flexibility allows the function to adapt to varying inventory requirements and business cycles. By generating demand forecasts that align closely with actual sales patterns, the `plot_inventory_strategy` function helps businesses better manage stock levels, optimize costs, and respond to demand fluctuations more effectively.
 
 #### Note
 While the parameters here are placeholders, they demonstrate the function's adaptability. Users can adjust these inputs to reflect their specific inventory and cost structure, making `forecast_next_n_months` a versatile tool for tailored forecasting across different scenarios.
-
