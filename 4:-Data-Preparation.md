@@ -8,10 +8,10 @@ This notebook focuses on the essential steps for preparing the dataset for analy
 
 # 1. Data Collection & Integration
 
-```
 1. **customer and customer_age dataframe**: Obtained from Shopee Code League
 2. **products**: Obtained from scraped Shopee platform Data
 
+```
 customer = pd.read_csv("train.csv") # main user data file
 customer_age = pd.read_csv("users.csv") # age domain etc
 products = pd.read_csv("products.csv")
