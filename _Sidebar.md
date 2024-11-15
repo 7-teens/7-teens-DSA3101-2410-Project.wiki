@@ -81,12 +81,8 @@
 * [C How can we improve the efficiency of our supply chain?](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/9.2:-Analytical-Findings-(Subgroup-B)#c-how-can-we-improve-the-efficiency-of-our-supply-chain)
 
 [10: Recommendations](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/10:-Recommendations)
-* [Prioritized list of recommendations
-](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/10:-Recommendations#prioritized-list-of-recommendations)
-* [Implementation roadmap
-](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/10:-Recommendations#implementation-roadmap)
-* [Expected impact of each recommendation
-](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/10:-Recommendations#expected-impact-of-each-recommendation)
+* [Subgroup A: Recommendations for Enhancing Customer Behavior Insights and Sales Strategies](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/10:-Recommendations#subgroup-a-recommendations-for-enhancing-customer-behavior-insights-and-sales-strategies)
+* [Subgroup B: Strategies for Effective Inventory Management and Optimal Pricing](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/10:-Recommendations#subgroup-b-strategies-for-effective-inventory-management-and-optimal-pricing)
 
 [11: Future Work](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/11:-Future-Work)
 * [Areas for further research
