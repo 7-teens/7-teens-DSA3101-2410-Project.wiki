@@ -16,9 +16,9 @@ The primary business problem for Shopee is maximizing revenue while staying rele
 
 3. **Improving Inventory Management:** Efficient inventory management ensures product availability while minimizing costs. Shopee needs to develop accurate demand forecasting models and inventory optimization algorithms to balance stock levels and reduce the risk of overstocking or stockouts.
 
-4. **Implementing Dynamic Pricing:** Competitive pricing is a key factor in attracting and retaining customers. Shopee must analyze price elasticity and develop dynamic pricing models that adjust prices based on demand, competition, and other market factors to maximize revenue.
+4. **Implementing Dynamic Pricing:** Competitive pricing is a key factor in attracting and retaining customers. Shopee must analyse price elasticity and develop dynamic pricing models that adjust prices based on demand, competition, and other market factors to maximize revenue.
 
-5. **Streamlining Supply Chain Operations:** A well-functioning supply chain is critical for timely order fulfillment and customer satisfaction. Shopee needs to identify and address bottlenecks in its supply chain, optimize supplier performance, and enhance order fulfillment processes to reduce delivery times and costs.
+5. **Streamlining Supply Chain Operations:** A well-functioning supply chain is critical for timely order fulfilment and customer satisfaction. Shopee needs to identify and address bottlenecks in its supply chain, optimize supplier performance, and enhance order fulfilment processes to reduce delivery times and costs.
 
 > An e-commerce supply chain encompasses a series of logistics processes essential for operating an online store. The process of all the stages, from start to finish (i.e left to right), can be visualised as follows:
 
@@ -45,10 +45,10 @@ By addressing these areas, Shopee can enhance its operational efficiency, improv
 ## Key Stakeholders and Their Needs
 
 ### 1. **Marketing and Retention Teams**  
-   - **Needs**: In-depth insights into customer purchasing behavior, retention patterns, and segment-specific trends to design tailored engagement strategies for various customer groups, particularly those at risk of churning. This includes the ability to analyze historical sales data, identify patterns, and determine key factors influencing purchasing decisions. The team requires customer segmentation models to better target campaigns and evaluate the effectiveness of retention strategies. Additionally, they need performance metrics on marketing channels to determine the ROI of each channel and understand the impact of promotional activities on sales and customer retention.
+   - **Needs**: In-depth insights into customer purchasing behaviour, retention patterns, and segment-specific trends to design tailored engagement strategies for various customer groups, particularly those at risk of churning. This includes the ability to analyse historical sales data, identify patterns, and determine key factors influencing purchasing decisions. The team requires customer segmentation models to better target campaigns and evaluate the effectiveness of retention strategies. Additionally, they need performance metrics on marketing channels to determine the ROI of each channel and understand the impact of promotional activities on sales and customer retention.
 
 ### 2. **Data and Analytics Teams**  
-   - **Needs**: Access to a comprehensive and clean dataset that includes metrics on customer lifetime value (CLV), churn rates, purchasing behavior, and pricing sensitivity. The team needs tools for customer segmentation, retention analysis, and predictive analytics to forecast churn and segment customers based on behavior and value. Insights on price elasticity, demand forecasting, and inventory optimization are also essential for making data-driven decisions about pricing strategies and demand management. This team requires integration of data from multiple sources to provide a holistic view of market trends and customer preferences to support strategy development across departments.
+   - **Needs**: Access to a comprehensive and clean dataset that includes metrics on customer lifetime value (CLV), churn rates, purchasing behaviour, and pricing sensitivity. The team needs tools for customer segmentation, retention analysis, and predictive analytics to forecast churn and segment customers based on behaviour and value. Insights on price elasticity, demand forecasting, and inventory optimization are also essential for making data-driven decisions about pricing strategies and demand management. This team requires integration of data from multiple sources to provide a holistic view of market trends and customer preferences to support strategy development across departments.
 
 ### 3. **Product and Customer Experience Teams**  
    - **Needs**: Clear understanding of the drivers behind customer loyalty, satisfaction, and overall user experience. The team needs data on customer purchasing patterns, loyalty indicators, and factors affecting customer satisfaction, such as delivery times, product availability, and ease of use of pricing features. They require customer insights that allow for improved personalization and interface enhancements to align with customer expectations. Understanding which product features and services enhance the customer journey is crucial to building loyalty and reducing friction points throughout the user experience.
@@ -78,11 +78,18 @@ By addressing these areas, Shopee can enhance its operational efficiency, improv
 
 # Success Criteria for The Project
 
-## Subgroup A
-We are able to accurately pinpoint the key factors influencing customer purchasing behavior, retention, and lifetime value using our datasets, and subsequently enhance these areas by delivering targeted and actionable recommendations. These recommendations focus on optimizing marketing strategies, improving customer experiences, and addressing specific pain points, ultimately driving measurable improvements in customer satisfaction, retention rates, and overall business performance.
+### **Subgroup A: Customer Behaviour and Retention Optimization**
+1. **Behavioural Insights**: Successfully identify key factors influencing customer purchasing behaviour, retention, and lifetime value by leveraging advanced data analysis and segmentation techniques.
+2. **Targeted Recommendations**: Deliver precise, data-driven recommendations to optimize marketing strategies, such as personalized campaigns or promotional activities tailored to customer segments.
+3. **Pain Point Resolution**: Identify and address specific customer pain points, translating into actionable solutions that enhance overall user experience.
+4. **Scalable Strategies**: Propose scalable engagement strategies that support long-term customer loyalty, ensuring sustainable business growth.
 
-## Subgroup B
-We are able to correctly identify the more impactful issues that occur throughout the supply chain using our datasets, and thereafter reduce the impacts of these bottlenecks by providing effective recommendations that target these specific issues. 
+### **Subgroup B: Supply Chain and Pricing Optimization**
+1. **Bottleneck Identification**: Accurately identify critical bottlenecks in the supply chain using comprehensive data analysis, focusing on areas with the highest potential to impact efficiency and customer satisfaction.
+2. **Cost Reduction**: Propose actionable strategies to minimize supply chain inefficiencies, such as optimizing inventory levels, reducing returns and reverse logistics costs, and streamlining order fulfilment processes.
+3. **Dynamic Pricing Efficiency**: Develop and implement dynamic pricing models that adjust to real-time demand and competition, maximizing revenue while ensuring customer satisfaction.
+4. **Operational Improvements**: Demonstrate measurable reductions in delivery times, inventory stockouts, and operational costs through the adoption of targeted interventions.
+
 
 # Company and Industry Analysis
 
@@ -92,7 +99,7 @@ We are able to correctly identify the more impactful issues that occur throughou
 Shopee Singapore is the flagship operation of Shopee, a leading e-commerce platform in Southeast Asia and Taiwan. The company was launched in 2015 by Forrest Li, under the umbrella of Sea Group (formerly Garena), a global internet company headquartered in Singapore.
 
 **Founding and Launch (2015):**
-* Shopee was founded in response to the rapid growth of e-commerce in Southeast Asia and the increasing shift toward mobile-first platforms. At the time of its launch, the region had a growing middle class, increasing smartphone penetration, and a population eager for digital solutions. Shopee was positioned as a mobile-first, social commerce platform, designed to be user-friendly and accessible on both smartphones and desktops, reflecting a shift in consumer behavior where more people were shopping through mobile devices.
+* Shopee was founded in response to the rapid growth of e-commerce in Southeast Asia and the increasing shift toward mobile-first platforms. At the time of its launch, the region had a growing middle class, increasing smartphone penetration, and a population eager for digital solutions. Shopee was positioned as a mobile-first, social commerce platform, designed to be user-friendly and accessible on both smartphones and desktops, reflecting a shift in consumer behaviour where more people were shopping through mobile devices.
 
 * Shopee Singapore started as a C2C (consumer-to-consumer) marketplace, allowing individuals and small businesses to sell goods directly to consumers. This model was similar to other platforms like eBay and Lazada at the time, but with a strong emphasis on mobile shopping and social interaction. The app featured user-friendly functions like in-app chat, buyer-seller reviews, and easy product listings, which differentiated Shopee from other e-commerce players in the region.
 
@@ -104,7 +111,7 @@ Shopee Singapore is the flagship operation of Shopee, a leading e-commerce platf
 * During this period,, Shopee also began offering Shopee Mall, a dedicated section for verified and official brands, which helped attract larger retailers and enhance its reputation as a trustworthy platform.
 
 **Growth and Differentiation (2018–2020)**
-* Shopee's growth in Singapore, as well as in other Southeast Asian markets, was fueled by its deep understanding of local consumer behavior and its mobile-first strategy.
+* Shopee's growth in Singapore, as well as in other Southeast Asian markets, was fuelled by its deep understanding of local consumer behaviour and its mobile-first strategy.
 
 Key factors that contributed to Shopee’s success during this period included:
 * Localized Marketing: Shopee became known for its highly engaging and localized marketing campaigns. This included collaborations with local celebrities and influencers, as well as creative online and offline promotions. Shopee's memorable marketing campaign, featuring global star Cristiano Ronaldo as an ambassador, significantly boosted its brand awareness.
@@ -132,7 +139,7 @@ Shopee operates in a highly dynamic and fast-evolving industry, particularly in 
 "We Run" reflects Shopee's emphasis on speed and execution. In a highly competitive e-commerce space, being able to implement ideas and deliver results quickly is crucial. This value underscores the company's focus on efficiency, where teams are encouraged to act with a sense of urgency, ensuring projects are completed rapidly without compromising on quality. It’s about fostering a culture of taking ownership and driving progress with purpose and momentum.
 
 4. We Commit
-Commitment is fundamental to Shopee's business operations. "We Commit" speaks to the dedication and perseverance that Shopee expects from its teams and instills in its relationships with customers, sellers, and partners. This value reinforces the idea that Shopee is committed to long-term success, not just short-term gains. It also means delivering on promises, maintaining trust, and demonstrating accountability at all levels of the organization.
+Commitment is fundamental to Shopee's business operations. "We Commit" speaks to the dedication and perseverance that Shopee expects from its teams and instils in its relationships with customers, sellers, and partners. This value reinforces the idea that Shopee is committed to long-term success, not just short-term gains. It also means delivering on promises, maintaining trust, and demonstrating accountability at all levels of the organization.
 
 5. We Stay Humble
 Despite its rapid growth and success, Shopee stresses the importance of remaining grounded. "We Stay Humble" is about maintaining a mindset of continuous learning and self-improvement, regardless of past achievements. This value encourages employees to seek feedback, recognize areas for development, and remain open to new ideas and collaboration. It fosters a collaborative culture where success is shared, and teams are reminded that there's always room to grow.
@@ -318,7 +325,7 @@ Shopee’s innovative strategies, localized approach, and customer-centric focus
 
 * Opportunities:
 
-   * Southeast Asia Expansion: Singapore serves as a strategic hub for Southeast Asia. Shopee can leverage this position to expand operations and distribution networks across neighboring markets.
+   * Southeast Asia Expansion: Singapore serves as a strategic hub for Southeast Asia. Shopee can leverage this position to expand operations and distribution networks across neighbouring markets.
    * Emerging Technologies: Adopting advanced AI and AR technologies could enhance the online shopping experience, making product recommendations and virtual try-ons more engaging for consumers.
 
 * Threats:
@@ -363,7 +370,7 @@ Overview: Shopee targets a wide demographic that includes both individual consum
 * Individual Consumers: Focused on young, tech-savvy customers who are frequent online shoppers.
 * Small to Medium-Sized Businesses (SMEs): Shopee empowers SMEs by providing an accessible platform to showcase and sell their products online, enabling them to tap into the growing e-commerce market.
 
-**Demographics, Psychographics, and Buying behaviors:**
+**Demographics, Psychographics, and Buying behaviours:**
 
 * Demographics:
 
@@ -377,7 +384,7 @@ Predominantly urban consumers with access to high-speed internet and mobile devi
    * Tech-savvy users who prefer intuitive, interactive platforms with engaging features like Shopee Live, Flash Sales, and gamified shopping experiences.
    * Environmentally conscious shoppers who increasingly seek eco-friendly products and brands.
 
-* Buying Behaviors:
+* Buying Behaviours:
 
    * Engage in frequent purchases, often driven by promotions, discounts, and seasonal sales events.
    * Heavily influenced by social media recommendations, user reviews, and KOL (Key Opinion Leader) endorsements.
@@ -548,7 +555,7 @@ Shopee Singapore utilizes a variety of methods to understand customer sentiments
 
 4. App Feedback: App reviews and feature requests provide insights into user experience, leading to updates that improve functionality and engagement.
 
-5. Data Analytics: Shopee leverages big data to analyze user behavior, such as browsing patterns and cart abandonment rates, to optimize the shopping journey.
+5. Data Analytics: Shopee leverages big data to analyse user behaviour, such as browsing patterns and cart abandonment rates, to optimize the shopping journey.
 
 Application of Feedback: Feedback is used to refine seller policies, improve logistics partnerships, enhance app features, and develop targeted marketing strategies.
 
@@ -573,7 +580,7 @@ Apart from that, loyalty programs and campaigns, such as double points days, mai
 **Financial Health:** 
 
 * Revenue Growth:
-   * Shopee has consistently demonstrated strong year-on-year revenue growth in Singapore, fueled by its dominance in the e-commerce sector and participation in key campaigns like Mega Sales.
+   * Shopee has consistently demonstrated strong year-on-year revenue growth in Singapore, fuelled by its dominance in the e-commerce sector and participation in key campaigns like Mega Sales.
    * The platform’s revenue is driven by transaction fees, advertising revenue from sellers, and logistics services.
 
 * Profitability Challenges:
