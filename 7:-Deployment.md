@@ -187,5 +187,38 @@ This FastAPI and Streamlit setup provides a user-friendly and scalable solution 
 ---
 
 # Instructions for running the Docker container
+Follow these steps to set up and run the project using Docker.
+
+## Prerequisites
+- Ensure you have [Docker](https://docs.docker.com/get-docker/) installed.
+
+## Step-by-Step Guide
+
+### Step 1: Clone the Repository
+Clone the repository to your local machine and navigate to the project directory:
+```
+git clone https://github.com/7-teens/7-teens-DSA3101-2410-Project/
+cd 7-teens-DSA3101-2410-Project
+```
+### Step 2: Build the Docker Image
+Build the Docker image by running the following command in the project directory:
+```
+docker build -t <image-name> .
+```
+Replace ```<image-name>``` with a descriptive name for the Docker image (e.g., ```project-image```).
 
 # Monitoring and maintenance considerations
+
+### Step 3: Run the Docker Container
+Run the Docker container with this command:
+```
+docker run -p 8888:8888 -v $(pwd):/app <image-name>
+```
+Explanation:
+```-p 8888:8888``` maps port ```8888``` on your local machine to port ```8888``` inside the container.
+```-v $(pwd):/app``` mounts the current directory (```$(pwd)```) to ```/app``` inside the container, allowing you to see any file changes in real-time.
+
+### Step 4: Access the Application
+Once the container is running, open a web browser and go to:
+```
+```
