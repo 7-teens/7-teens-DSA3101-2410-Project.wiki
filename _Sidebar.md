@@ -21,10 +21,8 @@
 * [Data Cleaning Processes](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/4:-Data-Preparation#data-cleaning-processes)
 * [Feature Engineering Techniques
 ](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/4:-Data-Preparation#feature-engineering-techniques)
-* [Data simulation
-](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/4:-Data-Preparation#data-simulation)
 * [SQL Queries Used for Data Transformation (with explanations)
-](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/4:-Data-Preparation#sql-queries-used-for-data-transformation-with-explanations)
+](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/4:-Data-Preparation#sql-qeries-used-for-data-transformation-with-explanations)
 
 [5: Modeling](https://github.com/7-teens/7-teens-DSA3101-2410-Project/wiki/5:-Modeling)
 * [Modeling techniques considered
