@@ -19,7 +19,7 @@ By addressing these business questions, we aim to provide actionable insights th
 # Team members and their roles
 
 ## Subgroup A
-1. Shielda Kamilia Hidajat (): Question 1
+1. Shielda Kamilia Hidajat (A0266102R): Question 1
 2. Angelie Shania Reva (A0262336H): Question 2 
 3. Tan Rui En Raine (A0257087U): Question 3
 4. Deryn Lee Yen Ping (A0258890M): Question 3
