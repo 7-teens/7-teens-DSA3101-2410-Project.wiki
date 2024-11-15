@@ -1627,7 +1627,7 @@ The discounts are generated randomly within the specified ranges using `np.rando
   * For each order that qualifies, the maximum discount is calculated as the product's price minus one (to ensure the discount does not exceed the product price), and a random discount value between 1 and this maximum is assigned.
 
 
-## SQL queries used for data transformation (with explanations)
+# SQL queries used for data transformation (with explanations)
 
 ### **SQL Queries for Marketing Channels and Campaigns dataset**
 
