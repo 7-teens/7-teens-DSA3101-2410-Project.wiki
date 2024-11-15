@@ -220,7 +220,7 @@ docker-compose down
 
 # Monitoring and maintenance considerations
 
-# Prophet model deployment
+## Prophet model deployment
 `forecast_next_n_months` was designed to extend the capabilities of the standard Prophet model for specific inventory forecasting needs. While the parameters here are placeholders, they can be adjusted to suit various forecasting scenarios, allowing flexibility in the demand modeling process.
 
 ---
